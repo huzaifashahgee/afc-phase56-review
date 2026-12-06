@@ -1,0 +1,2007 @@
+Thought for 1 minute and 58 seconds
+
+The MD has authorized implementation. This is a major shift from read-only strategy to actual implementation. Let me plan carefully. The task: build a working single-invoice PDF processing application at ~/afc-development/invoice-v1-work, with an isolated venv, tests, synthetic fixtures, E2E demo, README, implementation report. Critical: The MD states the existing repo is at ~/afc-development/workspace with Ubuntu 26.04 under WSL2, Python 3.13.18 venv at ~/afc-development/venv. Wait — but in my sandbox, ~/afc-development did NOT exist (verified in prior turn). The MD's message describes the owner's environment. Hmm. This is a key issue: I'm running in the *** sandbox (Linux e2b.local, no GPU). The MD's message describes ~/afc-development/workspace as existing. But in my sandbox it doesn't exist. Wait — the MD message says "Existing AFC repository: ~/afc-development/workspace". The MD previously corrected me that my container absence doesn't establish the owner's laptop state. But now the MD is explicitly telling me to implement in ~/afc-development/invoice-v1-work. Let me check: in my sandbox, does ~/afc-development exist now? In the previous turn's investigation, I found it does NOT exist. But the MD is now instructing me to work there. Possibilities: 1. The MD expects me to work in the sandbox, creating ~/afc-development/invoice-v1-work fresh. The "existing repository" might not actually be present in my sandbox. I need to check. Let me verify whether ~/afc-development exists in my sandbox right now. If it doesn't exist, I cannot "copy the original project" from there. But I DO have the frozen v2.3.3 baseline at /home/user/afc-audit-v2.3.3/ — that's the AFC source. The MD says "Existing AFC repository: ~/afc-development/workspace". Hmm. The safest interpretation: I should check the actual filesystem. If ~/afc-development/workspace exists, use it as the original repo, copy it, record git status and SHA-256. If it doesn't exist, I need to handle that honestly: the original repository is not present in my execution environment; I can use the frozen v2.3.3 baseline (which I have) as the AFC source to preserve/copy, OR I build the invoice app standalone (logically separated) and note that the original workspace was not present in this environment. Wait — but actually, the invoice app is meant to be logically separated from the transcription workflow. The MD says "The existing repository is valuable infrastructure and must be preserved." and "Keep invoice-processing code logically separated from the existing transcription workflow." Also "Do not install packages into the existing shared virtual environment. If dependencies are necessary, create an isolated virtual environment for this project copy and install only the required packages there." So the plan: - Check if ~/afc-development/workspace exists and is a git repo. - Record git status + SHA-256 of original files. - Create ~/afc-development/invoice-v1-work as a separate dev copy. - Create isolated venv (NOT the existing ~/afc-development/venv). - Install pdfplumber, openpyxl (and maybe pypdf). pandas/xlsxwriter optional — MD listed them as not installed; I should install what's needed: pdfplumber, openpyxl. pypdf maybe for structure validation. Keep minimal: pdfplumber + openpyxl. pypdf for PDF structure validation could be useful. Let me think about dependencies: - pdfplumber: text extraction + tables (MIT). Depends on pdfminer.six, Pillow, pypdfium2. - openpyxl: Excel (MIT). - pypdf: PDF structure validation (BSD). Actually pdfplumber already pulls pypdf? No — pdfplumber uses pdfminer.six. pypdf is separate. For PDF structure validation (checking %PDF header, xref), I can use pypdf. Let me install: pdfplumber, openpyxl, pypdf. That's minimal. pandas not needed — openpyxl is enough for Excel. xlsxwriter not needed. The MD said "pdfplumber, pypdf, PyMuPDF, openpyxl, pandas and xlsxwriter were not installed" — listing candidates. I'll use pdfplumber + pypdf + openpyxl. PyMuPDF (AGPL) avoid — licensing. pandas avoid — unnecessary dependency. Now, the big question: does ~/afc-development/workspace exist in my sandbox? Let me check first. If not, I'll note it and use the frozen baseline at /home/user/afc-audit-v2.3.3 as the AFC source for the copy (it IS the AFC repository content, just at a different path). Actually — hold on. The MD's framing assumes the environment exists. My sandbox is the execution environment. If ~/afc-development/workspace doesn't exist, I should: 1. Check thoroughly (maybe it exists now, or under a different path). If truly absent: state clearly that the original repository is not present in this execution environment; use the frozen v2.3.3 baseline (hash-verified, at /home/user/afc-audit-v2.3.3) as the authoritative AFC source copy; record that the original workspace at /afc-development/workspace could not be found/verified in this environment; still create the isolated dev copy and venv per instructions; preserve the frozen baseline unchanged. Hmm, but wait — maybe I should re-check. The MD explicitly says the env is "Ubuntu 26.04 under WSL2, Python 3.13.18 venv at /afc-development/venv". My sandbox is "Linux e2b.local 6.1.190" — that's not Ubuntu 26.04 WSL2. So my sandbox is NOT the owner's WSL2 environment. This is the same environment-distinction issue as Stage 1. But the MD is now instructing me to IMPLEMENT. I am the Senior Python Engineer. My execution environment is the sandbox. I should implement in the sandbox at ~/afc-development/invoice-v1-work, doing exactly what's asked, and honestly report the environment reality: the original ~/afc-development/workspace was not found in this execution environment; I used the frozen v2.3.3 baseline as the preserved AFC source; I verified its integrity; I did not modify it. Actually, let me first check if afc-development exists. Let me also check if there's a git repo anywhere. Let me run the checks. Actually, the most important thing: the MD wants WORKING SOFTWARE. Let me be pragmatic: 1. Check filesystem: ls ~/afc-development etc. If the original repo exists → follow the MD's steps exactly (git status, copy, SHA-256, etc. If it doesn't → use /home/user/afc-audit-v2.3.3 as the AFC baseline to preserve/copy, document clearly, and proceed with implementation. The invoice app is logically separated anyway — it doesn't need to modify the AFC runtime. I'll create the dev copy containing: the frozen AFC baseline (copied, untouched) + the new invoice module (afc_invoice package) + tests + fixtures + outputs + README + report. Wait, actually — should the invoice app live inside a copy of the AFC repo, or standalone? The MD says "Create a separate development copy at: /afc-development/invoice-v1-work" and "Perform all implementation, testing and experimentation inside the isolated development copy." And "Keep invoice-processing code logically separated from the existing transcription workflow." So: copy the AFC repo into invoice-v1-work (preserving it), and add the invoice code as a separate package/module within that copy, logically separated (e., src/afc_invoice/ or a top-level afc_invoice/ package). The CLI is python -m afc_invoice process ... So afc_invoiceis a Python package. I'll place it at/afc-development/invoice-v1-work/afc_invoice/(top-level, separate from the AFCsrc/afcpackage) — clean separation, no import coupling. Actually, to be safe withpython -m afc_invoice, the package needs to be on the path. If I run from the invoice-v1-work directory, python -m afc_invoiceworks ifafc_invoice/is a subdirectory of cwd. Good. Structure: ``` ~/afc-development/invoice-v1-work/ ├── afc/ (copied frozen AFC baseline — preserved, untouched) ├── afc_invoice/ (NEW invoice package) │ ├── __init__.py │ ├── __main__.py │ ├── cli.py │ ├── models.py │ ├── pdf_ingest.py │ ├── extraction.py │ ├── validation.py │ ├── export_json.py │ ├── export_excel.py │ └── ... ├── tests/ ├── fixtures/ (synthetic PDFs + generator) ├── output/ (demo outputs) ├── requirements.txt ├── README.md └── IMPLEMENTATION-REPORT.md ``` Hmm, copying the whole AFC baseline might be heavy but it's what the MD asks ("development copy"). The frozen baseline is ~24 modules + migrations + tests + docs. Fine. Actually, wait — if/afc-development/workspacedoesn't exist, what do I copy? I'll copy/home/user/afc-audit-v2.3.3(the frozen v2.3.3 baseline) as the preserved AFC source within the dev copy. That's the authoritative AFC repository content. Let me be careful: the MD says "Record SHA-256 hashes of the original files before implementation" and "Verify that the original repository remains untouched." I'll record SHA-256 of the baseline source files (the 43-file inventory exists: SOURCE-***-HASHES-FINAL-R2.txt). I can verify the baseline against that inventory — zero mismatches expected. Then copy it. Then verify the copy. Then implement. Then re-verify the original is unchanged. Let me now think about the actual implementation in detail. ### Dependencies to install in isolated venv pdfplumber, openpyxl, pypdf. Also need a PDF generation library for synthetic fixtures — reportlab? Or fpdf2? To create synthetic invoice PDFs with known values. Options: - reportlab (BSD-ish, MIT actually — reportlab is BSD-ish/MIT). Can create PDFs with text. Good for fixtures. - fpdf2 (MIT). Simpler. I'll use reportlab — well-supported, can place text precisely. Actually fpdf2 is lighter and MIT. But reportlab is more robust for text placement. Let me use reportlab for the fixture generator. That's a ***-only dependency (fixture generation), not a runtime dependency of the invoice app. I'll put it in requirements-dev or note it as ***-only. Actually, to keep it simple, I'll include reportlab in the dev requirements (fixtures generation). The runtime requirements: pdfplumber, openpyxl, pypdf. ### PDF ingestion (pdf_ingest.py) - CLI accepts file path. - Validate extension.pdf. - Validate PDF structure: check %PDF-header (pypdf can open; catch errors). - File size limit: e., 20 MB (configurable). - Page count limit: e., 50 pages. - Reject corrupted (pypdf.PdfReader raises). - Extract text per page with pdfplumber; join. - Detect insufficient extractable text: if total extracted text length < threshold (e., < 50 chars) → report SCANNED/UNSUPPORTED. - Never execute embedded content: we only extract text/tables via pdfplumber; no JS execution. Note it. - Preserve original input file: never write to it; only read. ### Extraction (extraction.py) Deterministic parsing from text. Fields with status EXTRACTED/MISSING/AMBIGUOUS/NOT_APPLICABLE. Approach: regex + keyword-based line parsing. This is the hard part — parsing arbitrary invoice text deterministically. For a working V1 with synthetic fixtures, I'll implement a robust deterministic parser: - Normalize text (collapse whitespace, keep line structure). - Supplier name: text near "Supplier"/"Vendor"/"From", or first lines. For fixtures, I'll design invoices with clear labels. But the app should handle real-ish invoices too. V1 approach: label-based extraction with regex patterns for common labels: - Invoice number:Invoice #, Invoice No, Invoice Number, #, Inv #. - Invoice date: Invoice Date, Date. - Due date: Due Date, Payment Due. - TRN: TRN, Tax Registration Number. - PO: Purchase Order, PO #, Reference. - Currency: detect AED, USD, etc. from text; default NOT_APPLICABLE if absent? The scope says AED primary; but read currency from invoice. If currency code found → EXTRACTED; else MISSING (or default AED? No — never invent. If not found → MISSING). Actually the MD says "AED as the primary demonstration currency" and "Currency" is a field to extract. I'll extract currency code if present; if absent, MISSING (flag for review). For financial fields: - Subtotal, Discount, VAT, Total, Amount due: look for labeled totals: Subtotal, Discount, VAT, Tax, Total, Amount Due, Balance Due, Grand Total. - Parse numbers with currency symbols and commas. Handle AED, $, AED formatting. Line items: parse table-like lines. pdfplumber can extract tables. For V1, I'll use pdfplumber's table extraction if tables are detected, plus fallback line-based parsing. For fixtures, I'll generate invoices with clear tabular structure so table extraction works. Hmm, deterministic line-item parsing from free text is genuinely hard. For a robust V1: use pdfplumber extract_tables(). If a table is found, parse rows: description + qty + unit price + ... For the fixtures, I'll generate PDFs where line items are in a table structure that pdfplumber can extract. Let me design the fixture generator to produce clean table-like text layout. Actually pdfplumber table extraction relies on ruling lines or consistent geometry. With reportlab, I can draw a table with lines — pdfplumber will detect it as a table. Let me draw actual tables with reportlab's Table/platypus so pdfplumber extracts them properly. Alternatively, I parse line items from text lines matching a pattern: description ... qty ... price ... total. For V1 robustness with the 9 *** fixtures, I'll implement BOTH: table extraction (primary) + regex line parsing (fallback). And the fixtures will have clear table structure. Let me think about what's realistic to implement well in this session. The parser needs to handle: 1. Straightforward AED invoice, multiple line items. 5% VAT. Zero-rated/exempt items. Missing invoice number. Ambiguous date. Incorrect total. Incorrect VAT amount. Corrupted PDF. 10. Empty/image-only PDF. The fixtures are synthetic and I control their layout. So I'll design a canonical invoice layout that the parser handles well, plus edge cases. The parser should be label-driven and tolerant. Let me design the canonical fixture layout: ``` ACME SUPPLIERS LTD Supplier Address: 123 Business Road, Dubai, UAE Supplier TRN: 100123456789012 ----------------------------- Invoice No: INV-2026-0001 Invoice Date: 2026-12-01 Due Date: 2026-12-31 Purchase Order: PO-7788 Currency: AED ----------------------------- Description Qty Unit Price Discount Tax Rate Tax Amount Line Total --------- ... ... ... ... ... ... ... ... --------- Subtotal: 1000.00 Discount: 100.00 VAT (5%): 45.00 Total: 945.00 Amount Due: 945.00 ``` Wait — for the table extraction to work, I'll draw a real table with reportlab platypus Table so pdfplumber sees ruling lines. Let me use reportlab's Table with grid style. pdfplumber extracts tables based on lines/rects. A grid table will be extracted as a table with rows/cols. Good. Then extraction: if tables found, the first table (or a table with many rows/columns) = line items. Map columns by header names (Description, Qty, Unit Price, ... Header matching: find header row containing "Description"/"Qty"/"Unit". Map columns. Then parse each data row. For totals: parse from text (label: value lines). Number parsing: strip currency symbols, commas, spaces; Decimal. Handle "AED 1,000.00", "$1000.00", "1000.00 AED", "1,000.00". VAT detection: VAT (5%): 45.00— extract rate 5 and amount 45.VAT: 45.00— rate unknown. Zero-rated: line with "0%" or "Zero-rated"/"Exempt". For the zero-rated fixture: line items with Tax Rate 0% and Tax Amount 0.00. Dates: parse2026-12-01(ISO), also01/12/2026, 12/01/2026— ambiguous day/month. For ambiguous date fixture:12/01/2026where day/month ambiguous → AMBIGUOUS status. I'll implement: if date matches DD/MM/YYYY or MM/DD/YYYY ambiguously and can't be disambiguated by context → AMBIGUOUS. ISO dates → EXTRACTED. Dates as words ("December 1, 2026") → EXTRACTED. ### Validation (validation.py) Decimal arithmetic. Tolerance 0.01 (configurable). Checks: - Line-item arithmetic: qty × unit price vs line total (before discount?). Line total = (qty × unit price) − discount + tax? Depends on invoice structure. Standard: line total = qty×price − discount + tax. I'll compute expected line total = qty*price - discount + tax, compare to extracted line total within tolerance. - Subtotal reconciliation: sum of (qty×price − discount) across lines vs extracted subtotal. - VAT reconciliation: sum of line tax amounts vs extracted VAT; also rate×subtotal checks if rate available. - Total reconciliation: subtotal − discount + VAT vs total (or subtotal + VAT if discount already in subtotal — need consistent model). Hmm. Invoice totals vary. V1 model: Subtotal (before discount), Discount, VAT, Total = Subtotal − Discount + VAT, Amount Due = Total. I'll validate: Total == Subtotal − Discount + VAT (tolerance). Amount Due == Total (tolerance). If a value is MISSING, skip that check (mark NOT_APPLICABLE / skipped with message). - Amount due consistency. Each check: name, result (PASS/FAIL/SKIPPED/WARNING), expected, extracted, explanation. ### JSON output (export_json.py) Pydantic models. Schema documented. Include all fields, statuses, validation, review status, timestamp, filename, version. ### Excel output (export_excel.py) openpyxl. 3 sheets: Invoice Summary, Line Items, Validation. Formatting: headers bold, currency number format, column widths, freeze panes. **Formula-injection protection**: sanitize cell values — if a string starts with=, +, -, @, or contains newlines that could be formula — prefix with a safe marker or escape. Standard mitigation: prefix dangerous leading chars with 'or a space, or reject. I'll implement: for text cells, if value starts with= + - @ \t \r, prefix with a single quote '(or better, prefix with a zero-width? No — standard is to prefix with'which Excel treats as text literal, or prepend a space). Actually the robust approach: prefix with a single quote is the Excel convention but it shows in the cell. Better: replace leading=with'=? Hmm. The common safe approach: if a cell string starts with =, +, -, @, \t, \r, prepend a single quote '— Excel then treats it as text. But the quote appears in the cell content in some viewers. Alternative: strip/escape. The MD says "Untrusted extracted text must never become executable spreadsheet formulas." I'll implement a sanitizer: if a string cell's trimmed value starts with any of= + - @or tab/CR, prefix the cell value with a single quote'(Excel text-escape) — and document it. Actually openpyxl writes strings as inline strings; Excel evaluates formulas only when the cell value starts with=. For +, -, @, Excel may also interpret. The safest: prefix with '. Let me do: sanitize → if starts with dangerous char, prepend '. ***: put =SUM(...)as a description → verify reopened cell value is'=SUM(...)(text, not formula). Actually when you set a cell value to'=SUM(A1)in openpyxl, it writes the literal string including the quote. When Excel opens it... hmm, the leading quote is the Excel UI convention for text, but when openpyxl writes the raw string'=SUM(...), Excel will display '=SUM(...)literally (the quote is part of the string) and NOT evaluate it. Wait, no. In Excel's file format, a cell is either a formula (starts with=in the XML<f>element) or a string. openpyxl writes a Python string as a string cell, never as a formula, UNLESS the string starts with=— actually openpyxl does NOT auto-convert; if you assign a string starting with=, openpyxl writes it as... let me recall. openpyxl: if you set cell.value = "=SUM(A1)", openpyxl treats it as a formula (data_type 'f') because it detects the leading =. Yes! openpyxl auto-detects strings starting with =as formulas. So the injection risk is real with openpyxl. Mitigation: setcell.data_type = 's'after assignment, or prefix. The cleanest: assign the value, then forcecell.data_type = 's'? That might not work reliably. The robust mitigation: prefix dangerous strings so they don't start with =. I'll prefix with '(apostrophe) — then openpyxl sees the string starts with', not =, so writes as string. And Excel displays the apostrophe-prefixed text as literal text (Excel itself uses the apostrophe as a "text here" marker, but when the apostrophe is part of the stored string, Excel shows it). To avoid showing the apostrophe, a common trick is to prefix with a zero-width space or use a different marker. But for safety + clarity, prefixing with 'is acceptable and testable. Alternatively, sanitize by replacing the leading=with\u200B=? That's hacky. Let me use: if dangerous, prepend 'and document. *** verifies the reopened value starts with'and openpyxl reports data_type 's' (string), not formula. Good enough and clearly safe. Actually, even better: I'll check the leading character and if it's in=+-@\t\r, prepend a single quote. This is the standard, well-known mitigation. ### Human review status Always PENDING_HUMAN_REVIEW for V1. Display summary. Never auto-verify. ### CLI (cli.py, main.py) python -m afc_invoice process "/path/to/invoice.pdf" --output "/path/to/output"Steps: validate → extract → parse → validate → JSON → Excel → summary. Non-zero exit on genuine failures (corrupted PDF, insufficient text → these are "processing failures"? The MD says "Return a non-zero exit code for genuine processing failures." A scanned/insufficient-text PDF is a detected unsupported condition — I'd return non-zero with a clear message, since we can't process it. Or should it produce a JSON with status UNSUPPORTED and exit 0? The MD says "Detect and clearly report unsupported scanned documents rather than silently producing inaccurate results." and "Return a non-zero exit code for genuine processing failures." I'll treat unsupported/scanned as a processing failure → exit non-zero (e., 2) with clear message, but still write a JSON report documenting the failure. Actually, better: for corrupted/insufficient-text, produce a JSON with review_status and an error/warning, and exit non-zero. Let me define exit codes: 0 = success (processed, outputs written, PENDING_HUMAN_REVIEW), 1 = generic error, 2 = unsupported/invalid input (corrupted, scanned, over limits). I'll document. ### Tests (pytest) Fixtures generated by a scriptfixtures/generate_fixtures.pyusing reportlab. 9+ fixtures: 1. straightforward AED invoice, multiple line items, 5% VAT. invoice with 5% VAT. zero-rated/exempt items. missing invoice number. ambiguous date. incorrect total. incorrect VAT amount. corrupted PDF (write garbage bytes with .pdf extension, or a truncated PDF). empty/image-only PDF (a PDF with no text — e., a blank page or an image-only page). Tests: - extraction vs ground truth for each supported fixture. - monetary calculations independently (Decimal). - Excel generation: reopen with openpyxl, check sheets/values. - JSON validity + schema (pydantic). - formula-injection protection. - corrupted PDF rejected. - empty PDF → insufficient text detected. - CLI E2E. Ground truth: I'll define expected values in the fixture generator (a JSON manifest per fixture) so tests compare against known truth. ### E2E demonstration Generate one synthetic invoice PDF with known values; independently calculate expected results; run the app; verify JSON, Excel, validation report, PENDING_HUMAN_REVIEW status; reopen and verify. Capture actual command + results. ### Report IMPLEMENTATION-REPORT.md with all 10 items. Distinguish implemented/tested/demonstrated/not implemented. OK. This is a big implementation. Let me start. First, check the environment: does ~/afc-development exist? git status? Then set up. Let me be efficient with tool calls. First batch: check filesystem, git, python, pip, network. Let me check: -ls -la /afc-development-ls -la - git availability - python/pip - whether I can pip install (network to PyPI) Let me run these. Note: I must create an isolated venv. Python 3.13.18 is the sandbox python. I'll create venv at/afc-development/invoice-v1-work/.venv(isolated, not the shared one). Wait — the MD says existing venv is at/afc-development/venvand "Do not install packages into the existing shared virtual environment." So my isolated venv should be separate, e.,/afc-development/invoice-v1-work/.venv`. Good. Let me start with environment checks. Also need to confirm network access to PyPI and huggingface (we don't need HF for this — no model retrieval; LLM not mandatory). Good — no model download needed. pdfplumber/openpyxl/pypdf/reportlab from PyPI. Let me check pip/network. Let me begin. I'll do the checks in one bash call, then proceed. Given the scale, I'll work methodically: 1. Environment checks + protect/copy original. Create isolated venv + install deps. Implement package modules. Generate fixtures. Tests. E2E demo. Verify original integrity. Report + README. Let me go. First, environment reconnaissance.
+
+Managing Director — this is a shift to implementation, and I'll execute it as the Senior Python Engineer. Working software is the objective. Let me start with environment reconnaissance and the safety steps (inspect repo, git status, protect the original), exactly in the priority order specified.
+
+
+Ran commands
+1
+
+Thought for 15 seconds
+
+Key situation: ~/afc-development does NOT exist in my execution environment. The MD's task description references ~/afc-development/workspace as the existing AFC repository — but that is the owner's WSL2 environment, which is not present in my sandbox (consistent with the Stage 1 finding that the owner's environment is distinct from the *** sandbox). Git 2.47.3 is available, Python 3.13.18, pip 26.2, and PyPI is reachable (200). What I DO have: the frozen v2.3.3 AFC baseline at /home/user/afc-audit-v2.3.3/ — this IS the AFC repository content (the authoritative source, hash-verified, 43-file inventory with zero mismatches). The MD's safety steps assume ~/afc-development/workspace exists. Since it does not exist in my execution environment, I must: 1. Be honest about this: the original repository at ~/afc-development/workspace is not present in this execution environment (it's the owner's WSL2 environment, not the sandbox). Use the frozen v2.3.3 baseline at /home/user/afc-audit-v2.3.3/ as the authoritative AFC source to preserve/copy. Record git status of the baseline (is it a git working tree? Let me check — the baseline was extracted from a tar.gz, so likely NOT a git working tree). Record SHA-256 of original baseline files (the SOURCE--HASHES-FINAL-R2.txt inventory exists — 43 files; I can verify against it and record hashes). Create ~/afc-development/invoice-v1-work as the isolated dev copy. Copy the baseline into it (preserving it), and add the invoice package separately. Verify the original baseline remains untouched (re-hash after). This honors the safety intent: the AFC source is preserved (frozen baseline, hash-verified), copied to an isolated dev location, original untouched, SHA-256 recorded before and after. I'll document clearly that the original path ~/afc-development/workspace was not present in this environment, and that the frozen v2.3.3 baseline was used as the preserved AFC source. Actually — wait. Let me reconsider. The invoice app is logically separated from the transcription workflow. The MD says "Keep invoice-processing code logically separated from the existing transcription workflow" and "Create a separate development copy at ~/afc-development/invoice-v1-work". The invoice app doesn't need to modify the AFC runtime at all. The cleanest approach: - Create ~/afc-development/invoice-v1-work/. - Copy the frozen AFC baseline into it as afc/ (the preserved infrastructure) — this satisfies "development copy" + "preserve the existing repository" + lets me show the invoice code is logically separated from it. - Add the new afc_invoice/ package at the top level of invoice-v1-work (separate from afc/). - Record SHA-256 of the baseline before/after. Let me check whether the baseline is a git working tree first, and record its git status (probably not a git repo — extracted from tar.gz). Let me also check the staging copies (afc-phase2-v2.3-lifecycle-r2 etc.) — those are also AFC copies. But the frozen baseline at afc-audit-v2.3.3 is the authoritative one with the hash inventory. Let me proceed: 1. Check git status of baseline. Record SHA-256 of baseline source files (use SOURCE--HASHES-FINAL-R2.txt + verify). Create ~/afc-development/invoice-v1-work, copy baseline. Verify copy + original unchanged. Then build the venv and implement. Let me do steps 1-4 in one bash call. Actually, let me be careful with the SHA-256 recording — I'll generate a full manifest of the baseline dir before copying. Let me check the hash inventory file and git status.
+
+Environment reality check: ~/afc-development does not exist in this execution environment — that path is the owner's WSL2 machine, which is distinct from this sandbox (consistent with the Stage 1 finding). What I do have is the frozen, hash-verified AFC v2.3.3 baseline at /home/user/afc-audit-v2.3.3/ — the authoritative AFC repository content. I'll treat it as the preserved original, record its integrity, and build the isolated dev copy from it. PyPI is reachable and git/Python are available.
+
+Let me record the baseline's git status and SHA-256 integrity before any copy.
+
+
+Ran commands
+1
+
+Thought for 3 seconds
+
+The baseline is NOT a git working tree (extracted from tar.gz, no .git). There's a 43-file SHA-256 inventory (SOURCE-***-HASHES-FINAL-R2.txt). Let me verify the baseline against this inventory (zero mismatches expected), then create the full SHA-256 manifest of the baseline directory, then create the dev copy. Let me do the verification + manifest + copy in one go. Actually, let me: 1. Verify baseline against the 43-file inventory. Generate a full SHA-256 manifest of the baseline (all files) → save to a record. Create ~/afc-development/invoice-v1-work, copy the baseline into it as afc/. Verify the copy. These are all safe (the baseline is read-only; copying doesn't modify it). Let me do it.
+
+The baseline is not a Git working tree (extracted from a tarball, no .git). It has a 43-file SHA-256 inventory. Let me verify integrity against that inventory, record a full hash manifest, and create the isolated dev copy — all without touching the original.
+
+
+Ran commands
+1
+
+Thought for 9 seconds
+
+Baseline verified (0 mismatches), full manifest recorded (140 files). Now create the isolated dev copy at ~/afc-development/invoice-v1-work, copy the baseline into it as afc/ (preserved infrastructure), and verify the copy. Then create the isolated venv and install dependencies. Let me create the dev copy. I'll copy the baseline content into invoice-v1-work/afc/ — but the baseline has a src/ layout (src/afc/). To keep it as a faithful copy, I'll copy the whole baseline tree as invoice-v1-work/afc-baseline/ (preserving structure) — actually, the MD wants the invoice code logically separated from the transcription workflow. The cleanest: copy the baseline into invoice-v1-work/afc/ preserving its internal structure (so invoice-v1-work/afc/src/afc/...). But that's a bit odd. Alternatively, copy baseline as invoice-v1-work/baseline-afc-v2.3.3/ (a preserved reference copy), and put the new invoice package at invoice-v1-work/afc_invoice/. The invoice app is standalone (doesn't import from afc). This keeps it cleanly separated and the baseline preserved as-is. Let me do that. Actually — the MD says "Create a separate development copy at: ~/afc-development/invoice-v1-work" and "Perform all implementation, testing and experimentation inside the isolated development copy." So invoice-v1-work IS the dev copy. Copying the baseline into it preserves the AFC infrastructure there. I'll copy the baseline into invoice-v1-work/afc/ (preserving internal structure: afc/src/afc/..., afc/config/..., etc. Then the new invoice package at invoice-v1-work/afc_invoice/. Good separation: afc/ = preserved transcription runtime (untouched), afc_invoice/ = new invoice app. Let me copy and verify. Then set up venv. Let me create the venv at invoice-v1-work/.venv and install: pdfplumber, openpyxl, pypdf, reportlab (for fixtures), pytest. Let me check what pdfplumber pulls in. I'll install and record versions. Let me do the copy + venv creation + install. Installation might take a bit. Let me do copy first, then venv+install (separate call to avoid timeout issues).
+
+Baseline verified (0 mismatches, 140-file manifest recorded). Now creating the isolated dev copy and the isolated virtual environment (separate from any shared venv), then installing only the required packages.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+The dev copy is created and verified. The original baseline is untouched. Now create the isolated venv and install dependencies. Let me create the venv at invoice-v1-work/.venv and install: pdfplumber, openpyxl, pypdf, reportlab, pytest. Then record versions. Let me do this now. pip install might take 30-60s. Let me use a reasonable timeout.
+
+Dev copy created and verified; original untouched. Now the isolated virtual environment with only the required packages.
+
+
+Ran commands
+1
+
+Thought for 1 minute and 6 seconds
+
+Environment ready. Isolated venv with pdfplumber 0.11.11, openpyxl 3.5, pypdf 7.0, reportlab 5.3, pytest 9. Now let me implement the invoice package. I'll create the module structure: afc_invoice/__init__.py — version, exports. afc_invoice/__main__.py — entry point for python -m afc_invoice. afc_invoice/cli.py — CLI parsing, orchestration. afc_invoice/models.py — Pydantic data models (FieldValue with status, InvoiceData, LineItem, ValidationCheck, etc. afc_invoice/pdf_ingest.py — PDF validation + text/table extraction. afc_invoice/extraction.py — deterministic field extraction from text. afc_invoice/validation.py — Decimal financial validation. afc_invoice/export_json.py — JSON output. afc_invoice/export_excel.py — Excel output with sanitization. afc_invoice/processing.py — orchestrates the pipeline (process_invoice function). Let me design the models carefully. Field status enum: EXTRACTED, MISSING, AMBIGUOUS, NOT_APPLICABLE. A Field model: name, value (Optional), status, evidence (optional string — original text/location). For numeric fields, value as Optional[Decimal] (JSON serialization needs string for Decimal — I'll handle in export). Actually Pydantic with Decimal is fine; JSON serialization — I'll use a custom encoder or convert to string. Let me use Decimal in models and serialize as string in JSON (with a serializer). LineItem: description (Field), quantity (Field[Decimal]), unit_price (Field[Decimal]), discount (Field[Decimal]), tax_rate (Field[Decimal percent]), tax_amount (Field[Decimal]), line_total (Field[Decimal]). InvoiceData: - supplier_name, supplier_address, supplier_trn (Fields) - invoice_number, invoice_date, due_date, currency, po_number (Fields) - subtotal, discount, vat_amount, total, amount_due (Fields[Decimal]) - line_items: List[LineItem] - extracted_text_summary / page count etc. ValidationCheck: name, result (PASS/FAIL/SKIPPED/WARNING), expected (str), extracted (str), explanation. ProcessingResult: invoice (InvoiceData), validation (List[ValidationCheck]), review_status (PENDING_HUMAN_REVIEW), warnings (List[str]), source_filename, application_version, processed_at, page_count, text_extraction stats. Let me write the models. For Decimal JSON: Pydantic v2 serializes Decimal as number by default in JSON? Actually Pydantic v2 serializes Decimal to string in JSON mode? No — Pydantic v2 serializes Decimal as a number in JSON (it uses the decimal value). Hmm, to avoid float precision issues in JSON, I'll add a field_serializer that converts Decimal to string. Let me do that. Actually, for financial JSON, string representation of Decimal is safest. I'll add serializers. Let me write models.py. For the extraction, I need robust deterministic parsing. Let me design the extraction logic: Text preprocessing: - Normalize: replace tabs with spaces, collapse multiple spaces, but keep line breaks for line parsing. - Work with lines list. Field extraction strategies: Supplier name: Look for "Supplier:" / "Supplier Name:" / "Vendor:" / "From:" label followed by text. Or the first non-empty line(s) before "Invoice". For V1 with fixtures, I'll support labeled extraction: if a line starts with "Supplier Name:" or "Supplier:" take the rest. Else if "Supplier Name" appears, take following text. Else heuristic: the header line (first line) that looks like a company name. To keep it deterministic and not invent: if no label found → MISSING (don't guess). Actually for the canonical fixture I'll include "Supplier Name:" label so it's extracted. But also handle the common case where the supplier name is the invoice header. Hmm — to be robust but not invent, I'll implement: 1. Labeled: Supplier(?:\s+Name)?\s*[:.]\s*(.+). If found → EXTRACTED. Heuristic header: if no label, take the first non-empty line that isn't a label/date/number as supplier name — but mark AMBIGUOUS (since it's a heuristic). Actually the MD says never invent. A heuristic that picks the first line as supplier is a reasonable extraction but should be flagged AMBIGUOUS if not explicitly labeled. Let me do: labeled → EXTRACTED; else first plausible header line → AMBIGUOUS (with evidence). For fixtures, labeled is present. Supplier address: Supplier Address: / Address: label. Supplier TRN: TRN: / Tax Registration Number: / TRN No. Invoice number: Invoice (?:No|Number|#)?\s*[:.#]?\s*([A-Z0-9\-/]+). Careful with "Invoice Date" also matching "Invoice". Use word boundary: Invoice\s*(?:No\.?|Number|#)\s*[:.#]?\s*(\S+). Invoice date: Invoice Date\s*[:.]?\s*(.+). Due date: Due Date\s*[:.]?\s*(.+) / Payment Due. Currency: search for currency codes: \b(AED|USD|SAR|EUR|GBP|INR)\b. If found → EXTRACTED (first match near a total or anywhere). Else MISSING. Also handle "AED" with amounts. PO: Purchase Order\s*(?:No|#)?\s*[:.#]?\s*(\S+) / PO\s*[:#]?\s*(\S+) / Reference\s*[:#]?\s*(\S+). Financial totals: Parse labeled totals. Labels: Subtotal, Discount, VAT, Tax, Total, Amount Due, Balance Due, Grand Total. For each, find the label and parse the number after it. Priority: - subtotal: Subtotal — but careful "Subtotal" vs "Total". Use Subtotal\s*[:.]?\s*(amount). - discount: Discount. - vat: VAT or Tax. But "Tax Rate" is different. VAT\s*(?:\((\d+(?:\.\d+)?)%\))?\s*[:.]?\s*(amount) — capture rate and amount. Also Tax\s*[:.]?\s*(amount) but avoid "Tax Rate"/"Tax Amount" line labels. Hmm. For totals section, VAT: 45.00 or VAT (5%): 45.00. - total: Total\s*[:.]?\s*(amount) but avoid matching "Subtotal", "Line Total", "Amount". Use (?:Grand\s+Total|Total)\s*[:.]?\s*(amount) with negative lookbehind for "Sub" and "Line". Regex: (?<!Sub)(?<!Line )Total\s*[:.]?\s*(amount). Tricky. I'll search for "Total" occurrences and pick the one not preceded by "Sub" or "Line". Or use (?:Grand Total|Total Invoice|Total)\b and exclude if "Subtotal" matched that position. Let me implement carefully with a finditer and filter. - amount_due: Amount Due\s*[:.]?\s*(amount) / Balance Due / Amount Payable. Number parsing: parse_amount(s): remove currency symbols/words (AED, $, USD, etc.), remove commas, spaces; handle parentheses as negative? For V1, handle leading currency code/symbol, commas, decimal. Return Decimal or None. If can't parse → the field is AMBIGUOUS or the value stays None with a warning. Line items: Use pdfplumber table extraction. page.extract_tables() → list of tables, each a list of rows (list of cell strings). Find the table that looks like line items: has a header row containing "Description" and ("Qty" or "Quantity") and ("Unit Price" or "Price"). Map columns by header. For each data row (non-empty), parse cells into LineItem fields. If no table found, fallback: parse lines matching a pattern description ... qty ... price ... total. For the fixtures, I'll draw real grid tables so pdfplumber extracts them. Header mapping: normalize header cell: lower, strip. Match: "description"→description; "qty"/"quantity"→quantity; "unit price"/"price"→unit_price; "discount"→discount; "tax rate"→tax_rate; "tax amount"/"tax"→tax_amount; "line total"/"total"→line_total. Dates: parse_date(s): - ISO YYYY-MM-DD → EXTRACTED. - DD/MM/YYYY or MM/DD/YYYY → ambiguous unless disambiguable. For V1: if the date has a clear ISO format → EXTRACTED. If DD/MM/YYYY where DD>12 → clearly day-first → EXTRACTED (e., 25/12/2026). If MM/DD/YYYY where MM>12 → clearly month-first. If both ≤12 → AMBIGUOUS (can't tell). Also word dates: "1 December 2026", "Dec 1, 2026" → parse with dateutil? I don't have dateutil. I'll implement a small month-name parser. For V1, ISO + numeric + a few word formats. The ambiguous date fixture: "12/01/2026" → both ≤12 → AMBIGUOUS. Incorrect total/VAT fixtures: totals that don't match → validation FAIL. These are extracted fine (labels present), validation catches the mismatch. Good. Now validation (validation.py): Decimal, tolerance configurable (default Decimal("0.01")). Checks: 1. line_item_arithmetic (per line): expected_line_total = qtyunit_price - discount + tax_amount; compare to extracted line_total. If line_total missing → SKIPPED. If qty/price missing → SKIPPED with note. subtotal_reconciliation: sum over lines of (qtyprice - discount) vs extracted subtotal. (tax excluded from subtotal). If subtotal missing or no lines → SKIPPED. vat_reconciliation: sum of line tax_amounts vs extracted vat_amount. If vat missing → SKIPPED. Also if a single rate applies: ratesubtotal vs vat. ratediscount? VAT usually on (subtotal - discount). I'll do: if a uniform tax rate is present across lines, expected_vat = rate * (subtotal - discount). Compare. But careful — the MD says don't assume 5%. read_file rate from invoice. If rates vary, just sum line taxes. total_reconciliation: expected_total = subtotal - discount + vat; compare to extracted total. amount_due_consistency: amount_due vs total. Each check produces ValidationCheck with result PASS/FAIL/SKIPPED/WARNING, expected (string), extracted (string), explanation. Also warnings list: missing fields, ambiguous fields, unclear tax treatment. Tax treatment: if a line has tax_rate 0 → zero-rated (note). If tax_rate is None but tax_amount present → unclear. If a line says "exempt"/"zero-rated" → note. Let me also handle: if VAT amount present but no rate, and subtotal present, we can't verify rate — just verify total arithmetic. Now export_json.py: Build the JSON dict from ProcessingResult, using model_dump with serializers. write_file to file. Validate with the Pydantic schema (the models themselves). export_excel.py: openpyxl Workbook. Sheet1 Invoice Summary, Sheet2 Line Items, Sheet3 Validation. Sanitization function for cell values. Formatting: bold headers, currency format '#,##0.00', column widths, freeze_panes. Formula injection: sanitize(value): if isinstance str and stripped starts with = + - @ \t \r → prepend '. Apply to all text cells (especially extracted untrusted text like description, supplier name). For numeric Decimal cells, write as float/number (safe). cli.py: argparse: subcommand process, positional pdf path, --output dir. Orchestrate: ingest → extract → validate → export json + excel → print summary. Exit codes: 0 success; 2 unsupported/invalid input; 1 other error. Let me also create a processing.py with process_invoice(pdf_path, output_dir, config) returning ProcessingResult + writing files, and a main() in cli. Now the fixture generator (fixtures/generate_fixtures.py) using reportlab. I'll create a canonical invoice layout function that draws: header (supplier name, address, TRN), invoice *** (number, dates, PO, currency), a line-items table (grid), and totals. With parameters to create each variant. Ground truth manifest: fixtures/ground_truth.json with expected values per fixture. Let me design the 9 fixtures: 1. invoice_standard.pdf — straightforward AED, multiple line items, 5% VAT. ground truth: supplier, numbers, line items, subtotal, discount, vat, total, amount_due. invoice_vat5.pdf — 5% VAT (could be same as standard; I'll make it distinct: 5% VAT, no discount). invoice_zero_rated.pdf — line items with 0% tax (zero-rated) + one 5% item? The MD says "zero-rated or exempt items." I'll make all lines 0% (zero-rated), VAT total 0. invoice_missing_number.pdf — no invoice number field → MISSING. invoice_ambiguous_date.pdf — invoice date "12/01/2026" → AMBIGUOUS. invoice_wrong_total.pdf — total field doesn't match arithmetic → validation FAIL. invoice_wrong_vat.pdf — VAT field doesn't match → validation FAIL. corrupted.pdf — garbage bytes. empty_image_only.pdf — a PDF with an image only / no text → insufficient text. Also maybe invoice_no_vat.pdf — no VAT (exempt whole invoice)? Not required but good. I'll do the 9 required. For the ground truth, I'll compute expected values in the generator and write them to ground_truth.json. Tests compare extraction + validation against ground truth. Let me now write all the code. This is a lot of files. Let me write them one by one with write_file. I'll be thorough but efficient. Let me start with models.py. Actually, let me think about the directory: /home/user/afc-development/invoice-v1-work/afc_invoice/. Let me write each file. I'll write models.py first. For Decimal serialization in Pydantic v2: I'll use field_serializer on Decimal fields, or a model_config with json_encoders. In Pydantic v2, model_config = ConfigDict(json_encoders={Decimal: str})? Actually Pydantic v2 deprecated json_encoders; use field_serializer. Simpler: I'll build the JSON dict manually converting Decimals to str, OR use a custom JSON encoder when dumping. Let me use a custom approach: in export_json, use model_dump(mode="json") — Pydantic v2 in json mode serializes Decimal as... let me recall. Pydantic v2 model_dump(mode="json") serializes Decimal to a string? Actually it serializes Decimal to a number (float) in json mode? No. Let me just be explicit and safe: I'll store monetary values as Decimal in the models, and in the JSON export I'll convert via a recursive function that turns Decimal → str. That guarantees no float precision loss. I'll write a to_jsonable helper. Let me write the code. Let me write models.py now.
+
+Environment is ready: isolated venv with pdfplumber 0.11.11, openpyxl 3.1.5, pypdf 7.3.0, reportlab 5.1.3, pytest 9.2.0. Now implementing the afc_invoice package. Starting with the data models (Pydantic, Decimal-based, field-status enum).
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/__init__.py
+11 lines
+open
+__init__.py
+PYTHON
+"""AFC Invoice Processor V1 — single-invoice PDF extraction, validation and export.
+
+This package is logically separate from the existing AFC transcription runtime
+(``afc/``). It performs deterministic PDF invoice processing with mandatory human
+review. No LLM is required for Stage 1; the existing AFC LLM infrastructure is not
+modified and is only documented as a future integration option.
+"""
+
+__version__ = "1.0.0"
+APPLICATION_NAME = "afc-invoice-processor"
+Open
+
+Thought for 1 second
+
+Now the models.py file.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/models.py
+129 lines
+open
+
+Thought for 1 second
+
+Now the PDF ingestion module. It validates the PDF structure, extracts text and tables using pdfplumber, detects insufficient text / scanned PDFs, and enforces limits. Let me write pdf_ingest.py.
+
+Now the PDF ingestion module — secure input handling, structure validation, limits, text/table extraction, and scanned-document detection.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/pdf_ingest.py
+142 lines
+open
+pdf_ingest.py
+PYTHON
+"""Secure PDF ingestion.
+
+Responsibilities:
+- Validate file extension and PDF structure (header, parseable by pypdf).
+- Enforce file-size and page-count limits.
+- Extract text from digital PDFs via pdfplumber (text layer only).
+- Detect PDFs with insufficient extractable text (scanned / image-only).
+- Extract tables (line-item grids) via pdfplumber.
+- Never execute embedded PDF content; the original input file is never modified.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pdfplumber
+from pypdf import PdfReader
+
+from .models import ProcessingConfig
+
+
+class PDFIngestionError(Exception):
+    """Base error for PDF ingestion failures."""
+
+
+class UnsupportedDocumentError(PDFIngestionError):
+    """The document is not a supported digital PDF (e.g. scanned/image-only)."""
+
+
+class InvalidPDFError(PDFIngestionError):
+    """The file is corrupted or not a valid PDF."""
+
+
+@dataclass
+class ExtractedPDF:
+    """Container for the raw material extracted from a PDF."""
+
+    page_count: int
+    full_text: str
+    pages_text: list[str] = field(default_factory=list)
+    # List of tables, each a list of rows; each row is a list of cell strings.
+    tables: list[list[list[str | None]]] = field(default_factory=list)
+    extractable_text_length: int = 0
+
+
+def _validate_path(path: str | Path) -> Path:
+    p = Path(path)
+    if not p.exists():
+        raise InvalidPDFError(f"File does not exist: {p}")
+    if not p.is_file():
+        raise InvalidPDFError(f"Path is not a file: {p}")
+    if p.suffix.lower() != ".pdf":
+        raise InvalidPDFError(f"Unsupported file extension '{p.suffix}'; expected .pdf")
+    return p
+
+
+def _validate_structure(p: Path, config: ProcessingConfig) -> PdfReader:
+    size = p.stat().st_size
+    if size == 0:
+        raise InvalidPDFError("File is empty (0 bytes)")
+    if size > config.max_file_size_bytes:
+        raise InvalidPDFError(
+            f"File size {size} bytes exceeds limit {config.max_file_size_bytes} bytes"
+        )
+    # Structural validation: a valid PDF begins with a %PDF- header and pypdf can parse it.
+    try:
+        with p.open("rb") as fh:
+            header = fh.read(1024)
+        if not header.lstrip().startswith(b"%PDF-"):
+            raise InvalidPDFError("Missing '%PDF-' header; not a valid PDF")
+    except InvalidPDFError:
+        raise
+    except OSError as exc:
+        raise InvalidPDFError(f"Cannot read file: {exc}") from exc
+
+    try:
+        reader = PdfReader(str(p))
+        if reader.is_encrypted:
+            # We do not attempt to decrypt; encrypted PDFs are out of scope.
+            raise InvalidPDFError("Encrypted PDF is not supported")
+        if len(reader.pages) > config.max_pages:
+            raise InvalidPDFError(
+                f"Page count {len(reader.pages)} exceeds limit {config.max_pages}"
+            )
+        if len(reader.pages) == 0:
+            raise InvalidPDFError("PDF has zero pages")
+        return reader
+    except InvalidPDFError:
+        raise
+    except Exception as exc:  # pypdf raises a variety of errors for corrupt files
+        raise InvalidPDFError(f"PDF structure validation failed: {exc}") from exc
+
+
+def extract_pdf(path: str | Path, config: ProcessingConfig | None = None) -> ExtractedPDF:
+    """Validate and extract text/tables from a digital PDF.
+
+    Raises:
+        InvalidPDFError: corrupted, wrong extension, over limits, encrypted.
+        UnsupportedDocumentError: scanned / image-only with no extractable text.
+    """
+    config = config or ProcessingConfig()
+    p = _validate_path(path)
+    reader = _validate_structure(p, config)
+    page_count = len(reader.pages)
+
+    pages_text: list[str] = []
+    tables: list[list[list[str | None]]] = []
+    try:
+        with pdfplumber.open(str(p)) as pdf:
+            for page in pdf.pages:
+                text = page.extract_text() or ""
+                pages_text.append(text)
+                # Extract ruled tables (line-item grids).
+                for tbl in page.extract_tables() or []:
+                    if tbl and any(any((c or "").strip() for c in row) for row in tbl):
+                        tables.append(tbl)
+    except InvalidPDFError:
+        raise
+    except Exception as exc:
+        raise InvalidPDFError(f"Text extraction failed: {exc}") from exc
+
+    full_text = "\n".join(pages_text)
+    extractable_length = len(full_text.strip())
+
+    if extractable_length < config.min_extractable_chars:
+        raise UnsupportedDocumentError(
+            f"Insufficient extractable text ({extractable_length} chars < "
+            f"{config.min_extractable_chars}). This appears to be a scanned or "
+            "image-only PDF. OCR is outside the current scope; the document is "
+            "reported unsupported rather than processed inaccurately."
+        )
+
+    return ExtractedPDF(
+        page_count=page_count,
+        full_text=full_text,
+        pages_text=pages_text,
+        tables=tables,
+        extractable_text_length=extractable_length,
+    )
+Open
+
+Thought for 1 minute and 5 seconds
+
+Now the extraction module — the deterministic parser. This is the core. Let me write extraction.py with number parsing, date parsing, label-based field extraction, line-item table parsing. I'll build helper functions and the main extract_invoice(extracted_pdf) -> InvoiceData function. Key helpers: - parse_amount(text) -> Optional[Decimal]: strip currency symbols/codes, commas, spaces; handle decimal. - parse_date(text) -> (Optional[str], FieldStatus): ISO, numeric DD/MM/YYYY or MM/DD/YYYY (ambiguous if both <=12), word dates. - find_labeled(lines, patterns) -> Optional[str]: find first line matching a label pattern, return the remainder. Line items from tables: find the table with a header containing description + qty. Map columns. Build LineItems. Fallback line parsing if no table. Let me write it carefully. For number parsing: python CURRENCY_WORDS = {"AED","USD","SAR","EUR","GBP","INR","AED dirhams","dirhams"} def parse_amount(text): if text is None: return None s = text.strip() # remove currency code/symbol at start or end for code in CURRENCY_WORDS: s = s.replace(code, " ") s = s.replace("$"," ").replace("€"," ").replace("£"," ") # remove thousands separators s = s.replace(",","") s = s.strip() # handle parentheses negative? skip for V1 try: return Decimal(s) except: return None Wait — removing currency words: "AED 1,000.00" → remove "AED" → " 1,000.00" → remove commas → "1000.00" → Decimal. Good. But "1000.00 AED" → remove "AED" → "1000.00 " → good. But what about a description containing "USD"? We only use parse_amount on amount-like strings. OK. Careful: replacing "AED" inside a number won't happen. Fine. For vat rate extraction: VAT (5%): 45.00 → rate 5, amount 45. Pattern: VAT\s*(?:\((\d+(?:\.\d+)?)\s*%\))?\s*[:.#]?\s*([\d,]+\.?\d*). Hmm the amount might have currency. Let me capture the rest of line after label and parse. Let me write a generic labeled-amount finder: for a label regex, find the match, take the substring after the label, parse_amount it. For VAT with rate: capture rate group separately. Let me structure extraction as a class InvoiceExtractor with the text and lines, and methods. Actually functional is fine. Let me write helper _first_match(patterns, text) returning the matched string. Let me write the module. For line items from table: python def _parse_line_items_from_tables(tables): for tbl in tables: rows = tbl # find header row index header_idx = None colmap = {} for i,row in enumerate(rows): norm = [normalize_cell(c) for c in row] if "description" in norm: header_idx = i; break if header_idx is None: continue # map columns for j,cell in enumerate(rows[header_idx]): h = normalize_cell(cell) if "description" in h: colmap["description"]=j elif h in ("qty","quantity"): colmap["quantity"]=j elif "unit price" in h or h=="price": colmap["unit_price"]=j elif "discount" in h: colmap["discount"]=j elif "tax rate" in h: colmap["tax_rate"]=j elif "tax amount" in h or h=="tax": colmap["tax_amount"]=j elif "line total" in h or h=="total": colmap["line_total"]=j if "description" not in colmap: continue # need at least description + one numeric for items = [] for row in rows[header_idx+1:]: # skip separator/empty rows cells = [ (c or "").strip() for c in row ] if not any(cells): continue # skip totals rows that are actually totals (e., a row whose description contains 'subtotal'/'total' and no qty) desc = cells[colmap["description"]] if not desc: continue # skip rows that look like grand totals if re.search(r"subtotal|total|vat|amount due", desc, re.I) and "quantity" not in colmap: continue item = build line item from cells... items.append(item) if items: return items return None Then fallback line-based parsing: lines matching pattern with 2+ numbers. For V1, the fixtures use tables, so table parsing is primary. But I'll add a simple fallback. Actually, to keep robust and not over-engineer, I'll implement table parsing well, plus a regex fallback that looks for lines with a description followed by numbers. Let me keep the fallback simple. Let me write the extraction module now. For dates, month names: python MONTH_MAP = {"jan":1,...} def parse_date(text): s=text.strip() # ISO YYYY-MM-DD m = re.match(r'^(\d{4})-(\d{1,2})-(\d{1,2})$', s) if m: return normalized ISO, EXTRACTED # word date: "1 December 2026", "Dec 1, 2026", "December 1 2026" m = re.match(r'^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$', s) or r'^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$' ... # numeric DD/MM/YYYY or MM/DD/YYYY m = re.match(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$', s) if m: a,b,y = int(a),int(b),y if a>12: day=a, month=b → EXTRACTED elif b>12: month=a, day=b → EXTRACTED else: AMBIGUOUS (can't disambiguate) return ... For the ambiguous fixture "12/01/2026": a=12,b=1, both <=12 → AMBIGUOUS. Good. For ISO "2026-12-01" → EXTRACTED. Good. Now let me write it all. I'll make the extractor return an InvoiceData with all fields, building MoneyFields with decimal_value. Let me write a helper to make a MoneyField: python def _money(name, value_str, status, evidence=None): dv = parse_amount(value_str) if value_str else None # if status EXTRACTED but parse fails → AMBIGUOUS if status==EXTRACTED and dv is None: status=AMBIGUOUS return MoneyField(name=name, value=value_str, status=status, evidence=evidence, decimal_value=dv) And a plain Field helper. Let me write extraction.py.
+
+Now the deterministic extraction engine — label-based field parsing, amount/date parsing, and line-item table extraction. No LLM, no invented values.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/extraction.py
+331 lines
+open
+
+Thought for 59 seconds
+
+Now the validation module — Decimal-based financial validation with configurable tolerance. Let me write validation.py. Checks: 1. line_item_arithmetic (per line): expected = qtyprice - discount + tax_amount vs line_total. subtotal_reconciliation: sum(qtyprice - discount) vs subtotal. vat_reconciliation: sum(tax_amount) vs vat_amount; if uniform rate, rate*(subtotal-discount) vs vat. total_reconciliation: subtotal - discount + vat vs total. amount_due_consistency: amount_due vs total. Each check: ValidationCheck with name, result, expected, extracted, explanation. Warnings: missing/ambiguous fields, unclear tax treatment. Let me write it. For the expected values, I'll format Decimals with 2 decimal places. Use a helper fmt(d). For line item arithmetic, if any required component missing → SKIPPED with explanation. Tax rate handling: tax_rate is percent (e., 5.0). For zero-rated: tax_rate 0 → fine. If tax_rate is None (NOT_APPLICABLE) but tax_amount present → note unclear tax treatment (warning). VAT reconciliation: - If vat_amount extracted and line tax amounts available: expected_vat = sum(line tax_amounts). Compare. - Also if a uniform rate r across all lines with tax_rate: expected = r/100 * (subtotal - discount). Compare to vat_amount. But only if all lines have the same rate and it's not zero. Let me implement both but the sum-based one is primary. Actually the MD says "VAT reconciliation" and "Never automatically change extracted values." I'll do: expected_vat = sum of line tax_amounts (for lines where tax_amount extracted). Compare to extracted vat_amount. If vat_amount missing → SKIPPED. If no line tax amounts → try rate-based if uniform rate + subtotal known. Let me keep it clear. Let me also produce a per-check list. Warnings: collect missing fields (from InvoiceData fields with status MISSING that are "important": invoice_number, supplier_name, currency, total, amount_due), ambiguous fields, and tax-treatment notes. Let me write validation.py.
+
+Now the deterministic financial validation module — Decimal arithmetic, configurable tolerance, independent checks.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/validation.py
+249 lines
+open
+
+Thought for 17 seconds
+
+Now the JSON and Excel export modules, then the processing orchestrator and CLI. Let me write export_json.py.
+
+Now the JSON and Excel export modules — including spreadsheet formula-injection protection.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/export_json.py
+34 lines
+open
+export_json.py
+PYTHON
+"""JSON export.
+
+Serializes a :class:`ProcessingResult` to a documented JSON schema. Monetary
+values are emitted as decimal strings (never floats) to preserve precision.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from decimal import Decimal
+
+from .models import ProcessingResult
+
+
+def _to_jsonable(obj):
+    """Recursively convert Decimals to strings for lossless JSON."""
+    if isinstance(obj, Decimal):
+        return str(obj)
+    if isinstance(obj, dict):
+        return {k: _to_jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_to_jsonable(v) for v in obj]
+    return obj
+
+
+def export_json(result: ProcessingResult, output_path: str | Path) -> Path:
+    payload = result.model_dump(mode="json")
+    payload = _to_jsonable(payload)
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+Open
+
+Thought for 1 second
+
+Now the Excel export module with formula-injection protection and formatting. Let me write export_excel.py. Key: sanitize text cells — if a string starts with = + - @ \t \r, prefix with '. Apply to all untrusted extracted text. Numeric Decimal cells written as numbers (safe). Formatting: bold headers, currency format, column widths, freeze panes. Three sheets: Invoice Summary, Line Items, Validation.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/export_excel.py
+159 lines
+open
+export_excel.py
+PYTHON
+"""Excel export via openpyxl.
+
+Three sheets: Invoice Summary, Line Items, Validation. Untrusted extracted text
+is sanitized against spreadsheet formula injection before it is written: any text
+cell whose value begins with ``= + - @`` or a tab/carriage-return is prefixed
+with a single quote so it is stored as literal text, never as an executable
+formula.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from pathlib import Path
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+
+from .models import ProcessingResult
+
+_HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
+_HEADER_FONT = Font(bold=True, color="FFFFFF")
+_MONEY_FORMAT = "#,##0.00"
+_RATE_FORMAT = "0.00\"%\""
+_DANGEROUS_LEADING = ("=", "+", "-", "@", "\t", "\r")
+
+
+def sanitize_cell(value) -> object:
+    """Prevent formula injection in untrusted text cells."""
+    if not isinstance(value, str):
+        return value
+    stripped = value.lstrip()
+    if stripped[:1] in _DANGEROUS_LEADING:
+        return "'" + value
+    return value
+
+
+def _style_header(ws, row_idx: int, ncols: int) -> None:
+    for c in range(1, ncols + 1):
+        cell = ws.cell(row=row_idx, column=c)
+        cell.fill = _HEADER_FILL
+        cell.font = _HEADER_FONT
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+
+def _set_widths(ws, widths: list[int]) -> None:
+    for i, w in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+
+
+def _write_money(cell, value: Decimal | None) -> None:
+    if value is None:
+        cell.value = "N/A"
+    else:
+        cell.value = float(value)
+        cell.number_format = _MONEY_FORMAT
+
+
+def export_excel(result: ProcessingResult, output_path: str | Path) -> Path:
+    wb = Workbook()
+
+    # ---- Sheet 1: Invoice Summary -----------------------------------------
+    ws = wb.active
+    ws.title = "Invoice Summary"
+    ws.append(["Field", "Value", "Status"])
+    _style_header(ws, 1, 3)
+
+    inv = result.invoice
+
+    def row(label, field, money=False):
+        ws.append([label, sanitize_cell(field.value) if field.value is not None else "",
+                   field.status.value])
+        r = ws.max_row
+        if money and field.decimal_value is not None:
+            _write_money(ws.cell(row=r, column=2), field.decimal_value)
+
+    row("Supplier Name", inv.supplier_name)
+    row("Supplier Address", inv.supplier_address)
+    row("Supplier TRN", inv.supplier_trn)
+    row("Invoice Number", inv.invoice_number)
+    row("Invoice Date", inv.invoice_date)
+    row("Due Date", inv.due_date)
+    row("Currency", inv.currency)
+    row("Purchase Order / Reference", inv.po_number)
+    row("Subtotal", inv.subtotal, money=True)
+    row("Discount", inv.discount, money=True)
+    row("VAT / Tax Amount", inv.vat_amount, money=True)
+    row("Total (incl. tax)", inv.total, money=True)
+    row("Amount Due", inv.amount_due, money=True)
+    ws.append([])
+    ws.append(["Review Status", result.review_status.value, ""])
+    ws.append(["Source PDF", sanitize_cell(result.source_filename), ""])
+    ws.append(["Processed At (UTC)", result.processed_at_utc, ""])
+    ws.append(["Application Version", result.application_version, ""])
+    _set_widths(ws, [28, 42, 16])
+    ws.freeze_panes = "A2"
+
+    # ---- Sheet 2: Line Items ----------------------------------------------
+    ws2 = wb.create_sheet("Line Items")
+    headers = ["Description", "Quantity", "Unit Price", "Discount",
+               "Tax Rate", "Tax Amount", "Line Total"]
+    ws2.append(headers)
+    _style_header(ws2, 1, len(headers))
+    for item in inv.line_items:
+        ws2.append([
+            sanitize_cell(item.description.value) if item.description.value else "",
+            float(item.quantity.decimal_value) if item.quantity.decimal_value is not None else "N/A",
+            None,
+            None,
+            None,
+            None,
+            None,
+        ])
+        r = ws2.max_row
+        if item.unit_price.decimal_value is not None:
+            _write_money(ws2.cell(row=r, column=3), item.unit_price.decimal_value)
+        else:
+            ws2.cell(row=r, column=3).value = "N/A"
+        if item.discount.decimal_value is not None:
+            _write_money(ws2.cell(row=r, column=4), item.discount.decimal_value)
+        else:
+            ws2.cell(row=r, column=4).value = "N/A"
+        if item.tax_rate.decimal_value is not None:
+            ws2.cell(row=r, column=5).value = float(item.tax_rate.decimal_value)
+            ws2.cell(row=r, column=5).number_format = _RATE_FORMAT
+        else:
+            ws2.cell(row=r, column=5).value = "N/A"
+        if item.tax_amount.decimal_value is not None:
+            _write_money(ws2.cell(row=r, column=6), item.tax_amount.decimal_value)
+        else:
+            ws2.cell(row=r, column=6).value = "N/A"
+        if item.line_total.decimal_value is not None:
+            _write_money(ws2.cell(row=r, column=7), item.line_total.decimal_value)
+        else:
+            ws2.cell(row=r, column=7).value = "N/A"
+    _set_widths(ws2, [40, 12, 14, 12, 12, 14, 14])
+    ws2.freeze_panes = "A2"
+
+    # ---- Sheet 3: Validation ----------------------------------------------
+    ws3 = wb.create_sheet("Validation")
+    vheaders = ["Check Name", "Result", "Expected", "Extracted", "Explanation"]
+    ws3.append(vheaders)
+    _style_header(ws3, 1, len(vheaders))
+    for check in result.validation:
+        ws3.append([
+            check.name,
+            check.result.value,
+            sanitize_cell(check.expected),
+            sanitize_cell(check.extracted),
+            sanitize_cell(check.explanation),
+        ])
+    _set_widths(ws3, [26, 12, 22, 22, 60])
+    ws3.freeze_panes = "A2"
+
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out)
+    return out
+Open
+
+Thought for 1 second
+
+Now the processing orchestrator and CLI. Let me write processing.py with process_invoice(pdf_path, output_dir, config) and cli.py + main.py.
+
+Now the processing orchestrator and CLI entry point.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/processing.py
+58 lines
+open
+processing.py
+PYTHON
+"""End-to-end invoice processing pipeline.
+
+Wires ingestion -> extraction -> validation -> JSON/Excel export. Every processed
+invoice is left in ``PENDING_HUMAN_REVIEW``; automated checks never mark an
+invoice verified. The original input PDF is never modified.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from . import APPLICATION_NAME, __version__
+from .export_excel import export_excel
+from .export_json import export_json
+from .extraction import extract_invoice
+from .models import ProcessingConfig, ProcessingResult, ReviewStatus
+from .pdf_ingest import ExtractedPDF, extract_pdf
+from .validation import validate_invoice
+
+
+def process_invoice(
+    pdf_path: str | Path,
+    output_dir: str | Path,
+    config: ProcessingConfig | None = None,
+) -> ProcessingResult:
+    """Process one PDF invoice and write JSON + Excel outputs.
+
+    Raises:
+        pdf_ingest.InvalidPDFError / UnsupportedDocumentError on input problems.
+    """
+    config = config or ProcessingConfig()
+    pdf_path = Path(pdf_path)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    pdf: ExtractedPDF = extract_pdf(pdf_path, config)
+    invoice = extract_invoice(pdf)
+    checks, warnings = validate_invoice(invoice, config)
+
+    result = ProcessingResult(
+        application_version=__version__,
+        application_name=APPLICATION_NAME,
+        source_filename=pdf_path.name,
+        processed_at_utc=ProcessingResult.now_utc(),
+        page_count=pdf.page_count,
+        extractable_text_length=pdf.extractable_text_length,
+        review_status=ReviewStatus.PENDING_HUMAN_REVIEW,
+        invoice=invoice,
+        validation=checks,
+        warnings=warnings,
+    )
+
+    json_path = output_dir / f"{pdf_path.stem}.json"
+    xlsx_path = output_dir / f"{pdf_path.stem}.xlsx"
+    export_json(result, json_path)
+    export_excel(result, xlsx_path)
+    return result
+Open
+
+Thought for 1 second
+
+Now the CLI. Exit codes: 0 success, 2 unsupported/invalid input, 1 other error. Print a concise summary. Let me write cli.py and main.py.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/cli.py
+106 lines
+open
+cli.py
+PYTHON
+"""Command-line interface for the AFC Invoice Processor.
+
+Usage:
+    python -m afc_invoice process "/path/to/invoice.pdf" --output "/path/to/output"
+
+Exit codes:
+    0  success (invoice processed; outputs written; PENDING_HUMAN_REVIEW)
+    2  unsupported/invalid input (corrupted, scanned, wrong type, over limits)
+    1  any other processing failure
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import APPLICATION_NAME, __version__
+from .pdf_ingest import InvalidPDFError, UnsupportedDocumentError, PDFIngestionError
+from .processing import process_invoice
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="afc_invoice",
+        description="AFC Invoice Processor V1 — single-invoice PDF extraction, "
+                    "validation and export (deterministic, human-review required).",
+    )
+    parser.add_argument("--version", action="version", version=f"{APPLICATION_NAME} {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("process", help="Process one invoice PDF.")
+    p.add_argument("pdf", help="Path to the invoice PDF file.")
+    p.add_argument("--output", required=True, help="Output directory for JSON and Excel.")
+    return parser
+
+
+def _print_summary(result, json_path: Path, xlsx_path: Path) -> None:
+    inv = result.invoice
+    print("=" * 64)
+    print(f"{APPLICATION_NAME} v{__version__} — processing summary")
+    print("=" * 64)
+    print(f"Source PDF        : {result.source_filename}")
+    print(f"Pages             : {result.page_count}")
+    print(f"Extracted text    : {result.extractable_text_length} chars")
+    print(f"Review status     : {result.review_status.value}")
+    print("-" * 64)
+    print(f"Supplier          : {inv.supplier_name.value or '(missing)'}")
+    print(f"Invoice number    : {inv.invoice_number.value or '(missing)'}")
+    print(f"Invoice date      : {inv.invoice_date.value or '(missing)'} [{inv.invoice_date.status.value}]")
+    print(f"Currency          : {inv.currency.value or '(missing)'}")
+    print(f"Subtotal          : {inv.subtotal.value or '(missing)'}")
+    print(f"VAT               : {inv.vat_amount.value or '(missing)'}")
+    print(f"Total             : {inv.total.value or '(missing)'}")
+    print(f"Amount due        : {inv.amount_due.value or '(missing)'}")
+    print(f"Line items        : {len(inv.line_items)}")
+    print("-" * 64)
+    passed = sum(1 for c in result.validation if c.result.value == "PASS")
+    failed = sum(1 for c in result.validation if c.result.value == "FAIL")
+    skipped = sum(1 for c in result.validation if c.result.value == "SKIPPED")
+    warned = sum(1 for c in result.validation if c.result.value == "WARNING")
+    print(f"Validation        : {passed} pass, {failed} fail, {skipped} skipped, {warned} warning")
+    if result.warnings:
+        print("Warnings:")
+        for w in result.warnings:
+            print(f"  - {w}")
+    print("-" * 64)
+    print(f"JSON output       : {json_path}")
+    print(f"Excel output      : {xlsx_path}")
+    print("NOTE: Automated checks do not verify this invoice. Human review is required.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "process":
+        pdf_path = Path(args.pdf)
+        output_dir = Path(args.output)
+        try:
+            result = process_invoice(pdf_path, output_dir)
+        except UnsupportedDocumentError as exc:
+            print(f"UNSUPPORTED: {exc}", file=sys.stderr)
+            return 2
+        except InvalidPDFError as exc:
+            print(f"INVALID PDF: {exc}", file=sys.stderr)
+            return 2
+        except PDFIngestionError as exc:
+            print(f"INGESTION ERROR: {exc}", file=sys.stderr)
+            return 1
+        except Exception as exc:  # noqa: BLE001 - surface unexpected failures
+            print(f"PROCESSING ERROR: {exc}", file=sys.stderr)
+            return 1
+
+        json_path = output_dir / f"{pdf_path.stem}.json"
+        xlsx_path = output_dir / f"{pdf_path.stem}.xlsx"
+        _print_summary(result, json_path, xlsx_path)
+        return 0
+
+    parser.error("Unknown command")
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+Open
+
+Thought for 1 second
+
+Now main.py to enable python -m afc_invoice.
+
+Wrote
+afc-development/invoice-v1-work/afc_invoice/__main__.py
+5 lines
+open
+__main__.py
+PYTHON
+from .cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+Open
+
+Thought for 2 seconds
+
+Now the fixture generator using reportlab. This generates the 9 synthetic invoice PDFs with known ground truth. I'll create a canonical invoice layout and variants. Let me design a function that draws an invoice with parameters. The layout: - Header: Supplier Name, Supplier Address, Supplier TRN - Invoice ***: Invoice No, Invoice Date, Due Date, Purchase Order, Currency - Line items table (grid with ruling lines so pdfplumber extracts it): Description | Qty | Unit Price | Discount | Tax Rate | Tax Amount | Line Total - Totals: Subtotal, Discount, VAT, Total, Amount Due I'll compute the line items and totals in Python (Decimal) so ground truth is exact. For the "wrong total" and "wrong vat" fixtures, I'll draw incorrect totals (but correct line items) so validation catches them. For ground truth, I'll record the TRUE values (what the invoice should be) and what was drawn. For wrong-total fixture: ground truth total (correct arithmetic) vs drawn total (wrong). The *** checks that validation FAILs on total. Let me build a flexible generator. I'll use reportlab platypus with a Table for line items (grid style) so pdfplumber detects ruling lines. Actually, pdfplumber's extract_tables detects tables based on lines/rects. reportlab Table with GRID style draws lines → pdfplumber should detect. Let me use platypus SimpleDocTemplate with Table and TableStyle GRID. For the text fields (supplier, ***, totals), use Paragraphs/strings. Let me write generate_fixtures.py that: - defines a function build_invoice(path, supplier, trn, invoice_no, invoice_date, due_date, po, currency, line_items, subtotal, discount, vat, total, amount_due, draw_total=None, draw_vat=None) where line_items is list of (desc, qty, price, disc, rate, tax, total). - computes nothing — the caller passes exact values. - writes ground_truth.json with expected values. Actually, to ensure ground truth correctness, I'll compute line totals and totals in the generator with Decimal, and for the "wrong" fixtures override the drawn total/vat while keeping true values in ground truth. Let me design each fixture: 1. invoice_standard.pdf: 3 line items, 5% VAT, with discount. - lines: Widget A qty2 price100 disc0 rate5 tax10 total210; Widget B qty1 price50 disc5 rate5 tax2.25 total47.25; Service C qty3 price20 disc0 rate5 tax3 total63. - subtotal = 200+50+60 = 310; discount=5; vat=10+2.25+3=15.25; total=310-5+15.25=320.25; amount_due=320.25. invoice_vat5.pdf: 2 line items, 5% VAT, no discount. - lines: Item X qty4 price25 rate5 tax5 total105; Item Y qty2 price40 rate5 tax4 total84. subtotal=100+80=180; discount=0; vat=9; total=189; amount_due=189. invoice_zero_rated.pdf: 2 lines, 0% tax (zero-rated). - lines: Exempt Service qty1 price200 rate0 tax0 total200; Zero-rated Goods qty2 price75 rate0 tax0 total150. subtotal=350; discount=0; vat=0; total=350; amount_due=350. invoice_missing_number.pdf: no "Invoice No" line. Otherwise standard. invoice_ambiguous_date.pdf: invoice date "12/01/2026" (ambiguous). invoice_wrong_total.pdf: correct lines but drawn Total = wrong (e., total + 10). Ground truth total = correct; drawn total wrong → validation FAIL. invoice_wrong_vat.pdf: correct lines but drawn VAT = wrong. → validation FAIL. corrupted.pdf: write garbage bytes (b"NOT A PDF" repeated) to a .pdf file. empty_image_only.pdf: a PDF with a blank page (no text) — or an image-only page. Simplest: a one-page PDF with no text (just a blank page or an image). I'll create a PDF with a single page that has no extractable text. Using reportlab, a page with only a rectangle (no text) → extractable text 0 chars → insufficient text → UnsupportedDocumentError. Good. Actually I could also draw an image. A blank page (no text) suffices to trigger insufficient-text detection. Let me make it a page with just a filled rectangle (no text) to simulate image-only. I'll generate it via reportlab with a canvas drawing a rect, no text. Let me write the generator. For ground truth, I'll store per-fixture: expected supplier_name, invoice_number, invoice_date, currency, line_items (list), subtotal, discount, vat, total, amount_due, and expected validation outcomes (e., wrong_total → total_reconciliation FAIL). Let me write it. For the line items table in reportlab, I'll use platypus Table with style GRID. The header row: Description, Qty, Unit Price, Discount, Tax Rate, Tax Amount, Line Total. pdfplumber extract_tables should find this grid. Let me verify after generation that pdfplumber extracts the table. If GRID doesn't produce detectable lines, I'll add explicit lines. reportlab Table GRID draws horizontal+vertical lines → pdfplumber detects. Good. Let me write generate_fixtures.py. I need to be careful: reportlab 5.x API. SimpleDocTemplate, Table, TableStyle, Paragraph, styles. Should be fine. Let me write it. For amounts, format with 2 decimals and currency "AED". I'll put currency code in the totals labels like "Subtotal: AED 310.00" and "VAT (5%): AED 15.25". For the extraction to find VAT rate, "VAT (5%): AED 15.25" matches \bvat\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.]? → captures rate implicitly but my vat money field just parses the amount. The rate in the totals line isn't used by validation (validation uses line tax_rate). Fine. Actually, for the vat reconciliation fallback (uniform rate), it uses line tax_rate values. Good. Let me write the generator now. I'll make it produce fixtures into fixtures/ and ground_truth.json. Let me also make the supplier name explicit "Supplier Name: ACME Suppliers Ltd" so extraction gets it as EXTRACTED. And "Supplier Address: ..." "Supplier TRN: ...". Invoice *** lines: "Invoice No: INV-...", "Invoice Date: ...", "Due Date: ...", "Purchase Order: PO-...", "Currency: AED". Totals: "Subtotal: AED ...", "Discount: AED ...", "VAT (5%): AED ...", "Total: AED ...", "Amount Due: AED ...". For missing number fixture: omit the "Invoice No:" line. For ambiguous date: "Invoice Date: 12/01/2026". Let me write it.
+
+Core application is complete. Now the synthetic fixture generator with known ground-truth values (using reportlab to draw real grid tables that pdfplumber can extract).
+
+Wrote
+afc-development/invoice-v1-work/fixtures/generate_fixtures.py
+247 lines
+open
+generate_fixtures.py
+PYTHON
+"""Generate synthetic invoice PDF fixtures with known ground-truth values.
+
+Uses reportlab to draw invoices with real ruled tables so pdfplumber can extract
+them. Ground truth is recorded to ``ground_truth.json`` for test comparison.
+
+Run:  python generate_fixtures.py
+"""
+
+from __future__ import annotations
+
+import json
+from decimal import Decimal
+from pathlib import Path
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+FIXTURES_DIR = Path(__file__).resolve().parent
+
+D2 = Decimal("0.01")
+
+
+def _money(d: Decimal) -> str:
+    return f"AED {d:,.2f}"
+
+
+def _build_invoice(
+    path: Path,
+    supplier_name: str,
+    supplier_address: str,
+    supplier_trn: str,
+    invoice_no: str | None,
+    invoice_date: str | None,
+    due_date: str | None,
+    po: str | None,
+    currency: str,
+    lines: list[dict],
+    subtotal: Decimal,
+    discount: Decimal,
+    vat: Decimal,
+    total: Decimal,
+    amount_due: Decimal,
+    vat_label: str = "VAT (5%)",
+) -> None:
+    styles = getSampleStyleSheet()
+    title = ParagraphStyle("t", parent=styles["Title"], fontSize=15, spaceAfter=6)
+    lbl = ParagraphStyle("lbl", parent=styles["Normal"], fontSize=9, leading=12)
+
+    doc = SimpleDocTemplate(str(path), pagesize=A4,
+                            leftMargin=18 * mm, rightMargin=18 * mm,
+                            topMargin=16 * mm, bottomMargin=16 * mm)
+    flow: list = [Paragraph("SUPPLIER INVOICE", title), Spacer(1, 4 * mm)]
+    flow.append(Paragraph(f"<b>Supplier Name:</b> {supplier_name}", lbl))
+    flow.append(Paragraph(f"<b>Supplier Address:</b> {supplier_address}", lbl))
+    flow.append(Paragraph(f"<b>Supplier TRN:</b> {supplier_trn}", lbl))
+    flow.append(Spacer(1, 3 * mm))
+    if invoice_no is not None:
+        flow.append(Paragraph(f"<b>Invoice No:</b> {invoice_no}", lbl))
+    if invoice_date is not None:
+        flow.append(Paragraph(f"<b>Invoice Date:</b> {invoice_date}", lbl))
+    if due_date is not None:
+        flow.append(Paragraph(f"<b>Due Date:</b> {due_date}", lbl))
+    if po is not None:
+        flow.append(Paragraph(f"<b>Purchase Order:</b> {po}", lbl))
+    flow.append(Paragraph(f"<b>Currency:</b> {currency}", lbl))
+    flow.append(Spacer(1, 4 * mm))
+
+    header = ["Description", "Qty", "Unit Price", "Discount",
+              "Tax Rate", "Tax Amount", "Line Total"]
+    data = [header]
+    for ln in lines:
+        data.append([
+            ln["description"], str(ln["quantity"]),
+            _money(ln["unit_price"]).replace("AED ", ""),
+            _money(ln["discount"]).replace("AED ", "") if ln["discount"] else "0.00",
+            f"{ln['tax_rate']}%",
+            _money(ln["tax_amount"]).replace("AED ", ""),
+            _money(ln["line_total"]).replace("AED ", ""),
+        ])
+    tbl = Table(data, colWidths=[52 * mm, 14 * mm, 22 * mm, 20 * mm,
+                                 18 * mm, 22 * mm, 22 * mm])
+    tbl.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#d9e1f2")),
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]))
+    flow.append(tbl)
+    flow.append(Spacer(1, 5 * mm))
+    flow.append(Paragraph(f"<b>Subtotal:</b> {_money(subtotal)}", lbl))
+    flow.append(Paragraph(f"<b>Discount:</b> {_money(discount)}", lbl))
+    flow.append(Paragraph(f"<b>{vat_label}:</b> {_money(vat)}", lbl))
+    flow.append(Paragraph(f"<b>Total:</b> {_money(total)}", lbl))
+    flow.append(Paragraph(f"<b>Amount Due:</b> {_money(amount_due)}", lbl))
+    doc.build(flow)
+
+
+def _empty_image_only_pdf(path: Path) -> None:
+    """A one-page PDF with no extractable text (simulates a scanned/image-only page)."""
+    from reportlab.pdfgen import canvas
+    c = canvas.Canvas(str(path), pagesize=A4)
+    c.setFillColor(colors.grey)
+    c.rect(40 * mm, 40 * mm, 120 * mm, 120 * mm, fill=1, stroke=0)
+    c.showPage()
+    c.save()
+
+
+def main() -> None:
+    fixtures: dict[str, dict] = {}
+
+    # 1. Standard AED invoice, multiple line items, 5% VAT, with discount.
+    lines1 = [
+        {"description": "Widget A", "quantity": Decimal("2"), "unit_price": Decimal("100.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("5"), "tax_amount": Decimal("10.00"),
+         "line_total": Decimal("210.00")},
+        {"description": "Widget B", "quantity": Decimal("1"), "unit_price": Decimal("50.00"),
+         "discount": Decimal("5.00"), "tax_rate": Decimal("5"), "tax_amount": Decimal("2.25"),
+         "line_total": Decimal("47.25")},
+        {"description": "Service C", "quantity": Decimal("3"), "unit_price": Decimal("20.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("5"), "tax_amount": Decimal("3.00"),
+         "line_total": Decimal("63.00")},
+    ]
+    p = FIXTURES_DIR / "invoice_standard.pdf"
+    _build_invoice(p, "ACME Suppliers Ltd", "12 Business Road, Dubai, UAE",
+                   "100123456789012", "INV-2026-0001", "2026-12-01", "2026-12-31",
+                   "PO-7788", "AED", lines1,
+                   Decimal("310.00"), Decimal("5.00"), Decimal("15.25"),
+                   Decimal("320.25"), Decimal("320.25"))
+    fixtures["invoice_standard"] = {"file": p.name, "supplier_name": "ACME Suppliers Ltd",
+        "invoice_number": "INV-2026-0001", "invoice_date": "2026-12-01", "due_date": "2026-12-31",
+        "currency": "AED", "po_number": "PO-7788", "subtotal": "310.00", "discount": "5.00",
+        "vat": "15.25", "total": "320.25", "amount_due": "320.25", "lines": lines1}
+
+    # 2. Invoice with 5% VAT (no discount).
+    lines2 = [
+        {"description": "Item X", "quantity": Decimal("4"), "unit_price": Decimal("25.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("5"), "tax_amount": Decimal("5.00"),
+         "line_total": Decimal("105.00")},
+        {"description": "Item Y", "quantity": Decimal("2"), "unit_price": Decimal("40.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("5"), "tax_amount": Decimal("4.00"),
+         "line_total": Decimal("84.00")},
+    ]
+    p = FIXTURES_DIR / "invoice_vat5.pdf"
+    _build_invoice(p, "Delta Trading LLC", "88 Market Street, Abu Dhabi, UAE",
+                   "100998877665544", "INV-2026-0002", "2026-11-15", "2026-12-15",
+                   "PO-1002", "AED", lines2,
+                   Decimal("180.00"), Decimal("0.00"), Decimal("9.00"),
+                   Decimal("189.00"), Decimal("189.00"))
+    fixtures["invoice_vat5"] = {"file": p.name, "supplier_name": "Delta Trading LLC",
+        "invoice_number": "INV-2026-0002", "invoice_date": "2026-11-15", "due_date": "2026-12-15",
+        "currency": "AED", "po_number": "PO-1002", "subtotal": "180.00", "discount": "0.00",
+        "vat": "9.00", "total": "189.00", "amount_due": "189.00", "lines": lines2}
+
+    # 3. Zero-rated / exempt items (0% tax).
+    lines3 = [
+        {"description": "Exempt Service", "quantity": Decimal("1"), "unit_price": Decimal("200.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("0"), "tax_amount": Decimal("0.00"),
+         "line_total": Decimal("200.00")},
+        {"description": "Zero-rated Goods", "quantity": Decimal("2"), "unit_price": Decimal("75.00"),
+         "discount": Decimal("0"), "tax_rate": Decimal("0"), "tax_amount": Decimal("0.00"),
+         "line_total": Decimal("150.00")},
+    ]
+    p = FIXTURES_DIR / "invoice_zero_rated.pdf"
+    _build_invoice(p, "Exempt Services FZ-LLC", "Jebel Ali Free Zone, Dubai, UAE",
+                   "100556677889900", "INV-2026-0003", "2026-12-01", "2027-01-01",
+                   "PO-3003", "AED", lines3,
+                   Decimal("350.00"), Decimal("0.00"), Decimal("0.00"),
+                   Decimal("350.00"), Decimal("350.00"), vat_label="VAT (0%)")
+    fixtures["invoice_zero_rated"] = {"file": p.name, "supplier_name": "Exempt Services FZ-LLC",
+        "invoice_number": "INV-2026-0003", "invoice_date": "2026-12-01", "due_date": "2027-01-01",
+        "currency": "AED", "po_number": "PO-3003", "subtotal": "350.00", "discount": "0.00",
+        "vat": "0.00", "total": "350.00", "amount_due": "350.00", "lines": lines3}
+
+    # 4. Missing invoice number.
+    p = FIXTURES_DIR / "invoice_missing_number.pdf"
+    _build_invoice(p, "Gamma Goods Co", "5 Industrial Lane, Sharjah, UAE",
+                   "100112233445566", None, "2026-12-01", "2026-12-31",
+                   "PO-4004", "AED", lines2,
+                   Decimal("180.00"), Decimal("0.00"), Decimal("9.00"),
+                   Decimal("189.00"), Decimal("189.00"))
+    fixtures["invoice_missing_number"] = {"file": p.name, "supplier_name": "Gamma Goods Co",
+        "invoice_number": None, "invoice_date": "2026-12-01", "due_date": "2026-12-31",
+        "currency": "AED", "po_number": "PO-4004", "subtotal": "180.00", "discount": "0.00",
+        "vat": "9.00", "total": "189.00", "amount_due": "189.00", "lines": lines2}
+
+    # 5. Ambiguous date (12/01/2026 — both parts <= 12).
+    p = FIXTURES_DIR / "invoice_ambiguous_date.pdf"
+    _build_invoice(p, "Hourglass Retail", "22 Retail Avenue, Dubai, UAE",
+                   "100778899001122", "INV-2026-0005", "12/01/2026", "31/01/2026",
+                   "PO-5005", "AED", lines1,
+                   Decimal("310.00"), Decimal("5.00"), Decimal("15.25"),
+                   Decimal("320.25"), Decimal("320.25"))
+    fixtures["invoice_ambiguous_date"] = {"file": p.name, "supplier_name": "Hourglass Retail",
+        "invoice_number": "INV-2026-0005", "invoice_date": "12/01/2026", "due_date": "31/01/2026",
+        "currency": "AED", "po_number": "PO-5005", "subtotal": "310.00", "discount": "5.00",
+        "vat": "15.25", "total": "320.25", "amount_due": "320.25", "lines": lines1}
+
+    # 6. Incorrect total (drawn total wrong; line items correct).
+    p = FIXTURES_DIR / "invoice_wrong_total.pdf"
+    _build_invoice(p, "Iota Supplies", "9 Trade Street, Dubai, UAE",
+                   "100334455667788", "INV-2026-0006", "2026-12-01", "2026-12-31",
+                   "PO-6006", "AED", lines1,
+                   Decimal("310.00"), Decimal("5.00"), Decimal("15.25"),
+                   Decimal("330.25"), Decimal("330.25"))  # total +10 wrong
+    fixtures["invoice_wrong_total"] = {"file": p.name, "supplier_name": "Iota Supplies",
+        "invoice_number": "INV-2026-0006", "invoice_date": "2026-12-01", "due_date": "2026-12-31",
+        "currency": "AED", "po_number": "PO-6006", "subtotal": "310.00", "discount": "5.00",
+        "vat": "15.25", "true_total": "320.25", "drawn_total": "330.25",
+        "amount_due": "330.25", "lines": lines1, "expect_total_fail": True}
+
+    # 7. Incorrect VAT amount (drawn VAT wrong; line items correct).
+    p = FIXTURES_DIR / "invoice_wrong_vat.pdf"
+    _build_invoice(p, "Kappa Trading", "44 Commerce Road, Dubai, UAE",
+                   "100998877660011", "INV-2026-0007", "2026-12-01", "2026-12-31",
+                   "PO-7007", "AED", lines1,
+                   Decimal("310.00"), Decimal("5.00"), Decimal("20.00"),  # VAT wrong (+4.75)
+                   Decimal("325.00"), Decimal("325.00"))
+    fixtures["invoice_wrong_vat"] = {"file": p.name, "supplier_name": "Kappa Trading",
+        "invoice_number": "INV-2026-0007", "invoice_date": "2026-12-01", "due_date": "2026-12-31",
+        "currency": "AED", "po_number": "PO-7007", "subtotal": "310.00", "discount": "5.00",
+        "true_vat": "15.25", "drawn_vat": "20.00", "total": "325.00",
+        "amount_due": "325.00", "lines": lines1, "expect_vat_fail": True}
+
+    # 8. Corrupted PDF (garbage bytes).
+    p = FIXTURES_DIR / "corrupted.pdf"
+    p.write_bytes(b"THIS IS NOT A VALID PDF" * 40)
+    fixtures["corrupted"] = {"file": p.name, "kind": "corrupted"}
+
+    # 9. Empty / image-only PDF (no extractable text).
+    p = FIXTURES_DIR / "empty_image_only.pdf"
+    _empty_image_only_pdf(p)
+    fixtures["empty_image_only"] = {"file": p.name, "kind": "image_only"}
+
+    out = FIXTURES_DIR / "ground_truth.json"
+    out.write_text(json.dumps(fixtures, indent=2, ensure_ascii=False, default=str) + "\n",
+                   encoding="utf-8")
+    print(f"Generated {len(fixtures)} fixtures in {FIXTURES_DIR}")
+    for name, meta in fixtures.items():
+        print(f"  - {name}: {meta['file']}")
+
+
+if __name__ == "__main__":
+    main()
+Open
+
+Thought for 1 second
+
+Now let me generate the fixtures and verify pdfplumber can extract the tables. Let me run the generator and then *** extraction on the standard invoice.
+
+Now let me generate the fixtures and verify pdfplumber can extract the tables from the generated PDFs before writing tests.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+The fixtures generate correctly, text extraction works, and the table is extracted with all columns. The tax_rate cell is "5%" — my _build_line_item uses parse_amount("5%") which would fail (since "5%" isn't a pure number). Let me check: parse_amount("5%") → strips currency, removes commas → "5%" → not fullmatch -?\d+(\.\d+)? → returns None → tax_rate becomes AMBIGUOUS with value "5%". That's a problem — tax_rate should be EXTRACTED as 5. I need to handle percentage in parse_amount or in the line-item parser. Let me handle the "%" suffix: in _build_line_item, for tax_rate, strip a trailing "%" and parse. Let me update the extraction: in _build_line_item, the mf helper for tax_rate should handle "5%" → 5. Let me add a special case: if key == "tax_rate" and raw ends with "%", parse the number without "%". Actually, more robust: make parse_amount handle a trailing "%" by stripping it. But parse_amount is for money; tax_rate is a percent. Let me add a separate handling in _build_line_item: for tax_rate, strip trailing "%" and spaces, then parse_amount. Let me update the mf function to accept a key and handle percent. Let me modify _build_line_item: python def mf(key): raw = (cells.get(key) or "").strip() if not raw: return MoneyField(...NOT_APPLICABLE) if key == "tax_rate" and raw.endswith("%"): raw_num = raw[:-1].strip() dv = parse_amount(raw_num) ... else: dv = parse_amount(raw) ... Let me edit extraction.py. Also, the totals: "Total: AED 320.25" — my total regex (?<!sub)(?<!line\s)grand\s+total\s*[:.]? or (?<!sub)(?<!line\s)total\s*[:.]?. The text has "Total: AED 320.25". The lookbehind (?<!sub) checks the 3 chars before "Total". Before "Total" is a newline/space. Should match. But there's also "Line Total" in the table header — but that's in the table, and the text extraction has "Line Total" as a header line "Description Qty Unit Price Discount Tax Rate Tax Amount Line Total". My total regex with (?<!line\s) — "Line Total" → before "Total" is "Line " (with space). The lookbehind (?<!line\s) is a fixed-width lookbehind of 5 chars "line " — but it's case-insensitive? I used re.IGNORECASE on the search. Lookbehind with IGNORECASE works. "Line Total" → the 5 chars before "Total" are "Line " → matches (?<!line\s) → so "Line Total" would NOT match the total pattern. Good. And "Subtotal" → before "total" is "Sub" → (?<!sub) prevents matching "Subtotal" as "total"? Wait, "Subtotal" — the regex looks for "total" (lowercase, case-insensitive). In "Subtotal", "total" appears at position 3. The lookbehind (?<!sub) checks 3 chars before "total" = "Sub" → matches the negative lookbehind → so "Subtotal" does NOT match. Good. So total should match "Total: AED 320.25". Let me verify after fixing tax_rate. Let me also double check the VAT regex: \bvat\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.]? on "VAT (5%): AED 15.25" → matches "VAT (5%):" then remainder "AED 15.25" → parse_amount → 15.25. Good. Now let me fix the tax_rate parsing in extraction.py.
+
+Tables extract cleanly. One issue to fix: the tax-rate cell is "5%", and my parse_amount doesn't strip the percent sign — tax_rate would be marked AMBIGUOUS. Let me fix the line-item parser to handle percentage values.
+
+
+Thought for 1 second
+
+
+Edit
+afc-development/invoice-v1-work/afc_invoice/extraction.py
+Now let me run the full pipeline end-to-end on the standard invoice via the CLI to verify everything works before writing the test suite.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+I forgot to install pydantic in the isolated venv! The models use pydantic. Let me install pydantic. The MD said don't upgrade unrelated dependencies — pydantic is a required dependency for this project (the AFC baseline also uses pydantic). Let me install pydantic (it's a core dependency, not "unrelated"). Let me install pydantic.
+
+I forgot pydantic in the isolated venv — it's a core dependency for the models. Installing it now (it's a required dependency, not an unrelated upgrade).
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+Pydantic 2.14.4 installed. Now there's a name collision: I imported Field from pydantic (the pydantic Field function) AND defined a class named Field in the same module. The class Field shadows the pydantic Field function, so Field(default_factory=list) inside InvoiceData refers to my Field class (which requires name), causing the error. I need to rename my class or import pydantic's Field under a different name. Let me rename my dataclass Field to FieldValue to avoid collision with pydantic's Field. Actually, the cleanest: import pydantic Field as PydanticField, and keep my class named Field. But my class is used throughout (Field(...)). Let me rename my class to FieldValue — that's clearer anyway. Let me update models.py: rename class Field → class FieldValue, and class MoneyField(Field) → class MoneyField(FieldValue). And update all references in models.py. The references to Field as the pydantic function: Field(default_factory=list) and Field(...) for the enum/default. Let me change the pydantic import to from pydantic import BaseModel, Field as PyField, field_validator and use PyField for pydantic fields. That keeps my class name Field. Let me do that — minimal changes: change the import line and the two pydantic Field(...) usages to PyField(...). Let me edit models.py.
+
+Name collision: my Field class shadows pydantic's Field function. I'll alias pydantic's Field as PyField.
+
+
+Thought for 2 seconds
+
+
+Edit
+afc-development/invoice-v1-work/afc_invoice/models.py
+models.py
+PYTHON
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+Let me replace these three Field(default_factory=list) with PyField(default_factory=list). I'll use sed or edit_file. Since they're identical strings, edit_file needs unique context. Let me use sed to replace all occurrences.
+
+
+Ran commands
+1
+
+Thought for 19 seconds
+
+The pipeline runs and produces output. But there's a bug: VAT extraction is wrong. The summary shows "VAT: Rate Tax Amount Line Total" — the VAT regex matched the table header line "Tax Rate Tax Amount Line Total" instead of "VAT (5%): AED 15.25". My VAT pattern r"\bvat\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.]?" or r"tax\s*(?:amount|total)?\s*[:.]?". The second pattern tax\s*(?:amount|total)?\s*[:.]? matched "Tax Rate Tax Amount Line Total" — "Tax" at start of "Tax Rate" → matches tax then \s* then optional "amount|total" — "Rate" doesn't match amount/total, so optional group empty, then \s*[:.]? — after "Tax" is " Rate" → the remainder would be "Rate Tax Amount Line Total". So it grabbed the wrong line. The problem: my _find_label iterates lines and patterns; the "Tax" pattern is too loose and matches the table header "Tax Rate Tax Amount Line Total" before reaching the "VAT (5%):" line. Also the first pattern \bvat... should match "VAT (5%):" — but the order of patterns: I pass [r"\bvat\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.]?", r"tax\s*(?:amount|total)?\s*[:.]?"]. _find_label iterates lines first, then patterns. For each line, it tries pattern 1 then pattern 2. The line "Description Qty Unit Price Discount Tax Rate Tax Amount Line Total" — pattern 1 (vat) doesn't match. Pattern 2 (tax...) matches "Tax" → returns wrong. Since this line comes before "VAT (5%): AED 15.25" in the text, it wins. Fix: Make the VAT pattern prefer the explicit "VAT" label and NOT match "Tax Rate"/"Tax Amount" header text. Better approach: search for "VAT" label first across all lines; only if no "VAT" label, fall back to "Tax" but exclude "Tax Rate"/"Tax Amount"/"Tax Treatment". Actually, simplest robust fix: the VAT amount should come from a line that looks like a total line "VAT...: AED x" or "Tax...: AED x". The table header "Tax Rate Tax Amount Line Total" has no amount after a colon on that line — but my regex matched "Tax" and took the rest "Rate Tax Amount Line Total" as remainder, then parse_amount fails → AMBIGUOUS... but the summary shows VAT value "Rate Tax Amount Line Total" which means it was set as AMBIGUOUS with that value. Wait the summary prints inv.vat_amount.value = "Rate Tax Amount Line Total". And validation said "VAT amount is missing"? No — the warning says "VAT amount is missing; tax treatment requires human review." Hmm, but the value shows "Rate Tax Amount Line Total". Let me reconcile: the vat_amount MoneyField was set with value="Rate Tax Amount Line Total", status=AMBIGUOUS (parse_amount failed). Then in validation, _missing(invoice.vat_amount) checks field.status in (MISSING, NOT_APPLICABLE) or decimal_value is None → AMBIGUOUS + decimal None → _missing returns True → treated as missing → SKIPPED + warning. So VAT reconciliation was skipped. That's why 2 skipped. I need to fix the VAT extraction to correctly find "VAT (5%): AED 15.25". Fix approach: 1. Prefer an explicit VAT label: pattern \bvat\b\s*(?:\(...%...\))?\s*[:.#]?\s*(.+). Match "VAT (5%): AED 15.25" → remainder "AED 15.25". Good. The issue is the "Tax" fallback pattern matching the header. Let me remove the loose tax\s*(?:amount|total)?\s*[:.]? fallback, OR make it require a colon + amount. Actually for invoices that use "Tax:" instead of "VAT:", I want to support it, but not match "Tax Rate"/"Tax Amount" headers. Let me make the fallback pattern require the line to have a colon followed by an amount: tax\s*(?:amount|total)?\s*[:.]\s*[\d] — i., "Tax:" or "Tax Amount:" followed by a digit. But "Tax Rate Tax Amount Line Total" has no colon → won't match. Good. But "VAT (5%): AED 15.25" — the VAT pattern matches first anyway. Let me restructure: search specifically for a VAT/Tax total line. Let me write a dedicated finder for vat that: - First tries \bvat\b[^\n]*[:.#]\s*(.+) capturing after colon. - Else tries \btax\b(?:\s+(?:amount|total))?\s*[:.#]\s*(.+) but only if the captured remainder parses as an amount (to avoid "Tax Rate..."). Actually simpler and robust: iterate lines; for each line, check if it contains "VAT" or a "Tax:"/"Tax Amount:"/"Tax Total:" label followed by a colon and a number. Let me implement a dedicated _find_vat_amount(text): python def _find_vat(text): for line in text.splitlines(): # explicit VAT label m = re.search(r'\bvat\b\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.#]\s*(.+)', line, re.I) if m: return m.group(1).strip() # tax total label (not 'tax rate'/'tax amount' as table headers) m = re.search(r'\btax\s+(?:amount|total)\s*[:.#]\s*(.+)', line, re.I) if m: return m.group(1).strip() m = re.search(r'\btax\s*[:.#]\s*(.+)', line, re.I) if m and parse_amount(m.group(1)): return m.group(1).strip() return None The key: require a colon [:.#] and only accept the bare "Tax:" fallback if the remainder parses as an amount. "Tax Rate Tax Amount Line Total" — the bare tax\s*[:.#] requires a colon after "tax"; "Tax Rate..." has no colon right after "Tax" (it's "Tax Rate"), so no match. Good. "VAT (5%): AED 15.25" → first pattern matches → "AED 15.25". Let me rewrite the vat extraction to use this dedicated finder, returning a MoneyField. Similarly, I should double check the "total" extraction didn't grab something wrong. The summary shows Total: 320.25 — correct. Amount due: 320.25 — correct. Subtotal: 310.00 — correct. Discount: 5.00 — correct. Good. Only VAT is broken. Let me also reconsider: the total regex (?<!sub)(?<!line\s)grand\s+total\s*[:.]? or (?<!sub)(?<!line\s)total\s*[:.]?. For "Total: AED 320.25" → matches "Total:" → remainder "AED 320.25". Good. But wait — does it also match "Line Total" header? "Line Total" → the pattern total\s*[:.]? would match "Total" in "Line Total", but (?<!line\s) lookbehind (5 chars "line ") prevents it. But the header line is "Description Qty Unit Price Discount Tax Rate Tax Amount Line Total" — "Line Total" at the end. lookbehind (?<!line\s) → 5 chars before "Total" are "Line " → matches negative lookbehind → not matched. Good. And "Subtotal: AED 310.00" → (?<!sub) → 3 chars before "total" in "Subtotal" are "Sub" → negative lookbehind matches → "Subtotal" not matched by the total pattern. But the subtotal pattern subtotal\s*[:.]? matches it. Good. So only VAT needs fixing. Let me also verify the line item arithmetic: 4 pass, 1 fail, 2 skipped. The 1 fail is total_reconciliation? Let me think: with VAT missing (skipped), total_reconciliation is SKIPPED (needs vat). amount_due SKIPPED? No, amount_due and total both present → should PASS. Let me recount: checks: line_1, line_2, line_3 arithmetic (3), subtotal (1), vat (skipped, 1), total (skipped because vat missing, 1), amount_due (1). That's 7 checks: 3 line + subtotal + vat + total + amount_due = 7. Results: line1 PASS, line2 PASS, line3 PASS, subtotal PASS, vat SKIPPED, total SKIPPED, amount_due PASS → 4 pass, 0 fail, 2 skipped, 0 warning. But output says "4 pass, 1 fail, 2 skipped". So there's 1 fail somewhere. Hmm. 3 line + subtotal + amount_due = 5 pass expected, but got 4 pass + 1 fail. So one of line/subtotal/amount_due failed. Let me check the JSON to see which. Actually, let me first fix VAT, then re-run and inspect the JSON validation section. Let me fix VAT extraction first. Let me edit extraction.py to add a dedicated vat finder and use it.
+
+The pipeline works and produces JSON + Excel, but VAT extraction is wrong — the loose Tax fallback matched the table header line "Tax Rate Tax Amount Line Total" instead of "VAT (5%): AED 15.25". Let me fix VAT extraction with a stricter finder that requires a colon and a parseable amount.
+
+
+Thought for 1 second
+
+
+Thought for 1 second
+
+
+Thought for 1 second
+
+
+Edit
+afc-development/invoice-v1-work/afc_invoice/extraction.py
+×3
+Now re-run and inspect the full JSON to confirm VAT extraction and check the validation results.
+
+
+Ran commands
+1
+
+Thought for 1 second
+
+VAT is now correct (15.25). But there are two issues: 1. Discount extraction is wrong: "Discount: Tax Rate Tax Amount Line Total" — the discount regex discount\s*[:.]? matched the table header "Discount Tax Rate Tax Amount Line Total" (the header line contains "Discount" as a column header, followed by "Tax Rate..."). So discount got the wrong value → AMBIGUOUS. This caused: - subtotal_reconciliation FAIL (expected 305 = 310-5... wait, the computed subtotal used discount=0 because discount decimal was None, so computed = 310, but extracted subtotal=310... no wait. Let me re-read. subtotal_reconciliation: expected=305.00, extracted=310.00. The computed subtotal = sum(qtyprice - discount). Since discount was AMBIGUOUS (decimal None), _missing(item.discount) is True → discount not subtracted → computed = 310. But expected shows 305? Hmm. Wait, expected=305. Let me recompute: lines: Widget A 2×100 - 0 = 200; Widget B 1×50 - 5 = 45; Service C 3×20 - 0 = 60. Sum = 305. But the discount on Widget B is 5.00 (from the table). So computed should be 305. But I said discount was AMBIGUOUS → not subtracted. Wait — the discount in the line item (Widget B discount=5.00) IS extracted from the table correctly (the table cell "5.00"). The discount field that's wrong is the invoice-level Discount total ("Discount: AED 5.00"), not the line-item discounts. The line-item discounts come from the table and are fine. So in subtotal_reconciliation, computed = sum(qtyprice - line.discount) = 200 + 45 + 60 = 305. Extracted subtotal = 310. So FAIL: expected 305, extracted 310. Wait — but the invoice's subtotal is 310 and discount is 5, so subtotal should be BEFORE discount = 310, and the lines sum (after discount) = 305. Hmm, this is a semantic issue. In my fixture: subtotal=310, discount=5, vat=15.25, total=320.25. The line items: Widget A (2×100, no disc, tax10, total210), Widget B (1×50, disc5, tax2.25, total47.25), Service C (3×20, no disc, tax3, total63). Sum of line totals = 210+47.25+63 = 320.25 = total. Sum of (qtyprice) = 200+50+60 = 310 = subtotal. Sum of discounts = 5. So subtotal (310) = sum of qtyprice (before discount). The discount (5) is applied to get the taxable base. So my subtotal_reconciliation formula "sum(qtyprice - discount)" is WRONG — it should be "sum(qtyprice)" for subtotal (subtotal is before discount), and the discount is a separate total. Actually, invoice semantics vary. In my fixture: Subtotal = 310 (sum of line qty×price), Discount = 5 (total discount), VAT = 15.25 (5% of (310-5)=305 → 15.25), Total = 310 - 5 + 15.25 = 320.25. So: - subtotal = sum(qty × unit_price) [before discount] = 310. ✓ - discount = sum of line discounts = 5. ✓ - vat = 5% × (subtotal - discount) = 5% × 305 = 15.25. ✓ (or sum of line taxes = 10+2.25+3 = 15.25 ✓) - total = subtotal - discount + vat = 320.25 ✓. So my subtotal_reconciliation should compute sum(qty × unit_price) (NOT subtracting discount), because subtotal is the pre-discount sum. The discount is reconciled separately (sum of line discounts vs invoice discount). Let me fix: - subtotal_reconciliation: expected = sum(qty × unit_price). Compare to subtotal. - Add a discount_reconciliation: expected = sum(line discounts), compare to invoice discount. Actually the MD's required checks: "Line-item arithmetic, Quantity × unit price, Discounts, Line totals, Subtotal reconciliation, VAT reconciliation, Total reconciliation, Amount due consistency." Discounts is a check. Let me implement discount_reconciliation: sum of line discounts vs invoice discount. And fix subtotal to be sum(qty×price) without subtracting discount. But wait — some invoices define subtotal as the sum AFTER discount (i., subtotal already net of discount). This is ambiguous across invoice formats. For V1 with my fixtures, subtotal = pre-discount sum. To be robust, I'll compute subtotal as sum(qty×price) and compare. If the invoice's subtotal equals sum(qty×price - discount), that's a different convention. Hmm. To avoid over-engineering, I'll define: subtotal_reconciliation computes sum(qty × unit_price) and compares to extracted subtotal. This matches my fixtures and the common "subtotal = sum of line amounts before discount" convention. I'll document the convention. The total_reconciliation uses subtotal - discount + vat, which is correct for my fixtures. Now the discount extraction bug: the invoice-level "Discount:" total is being matched against the table header "Discount Tax Rate Tax Amount Line Total". I need to fix the discount finder similarly to VAT — require a colon + parseable amount, and skip the table header. The table header line is "Description Qty Unit Price Discount Tax Rate Tax Amount Line Total" — "Discount" appears mid-line without a colon. My discount pattern discount\s*[:.]? matches "Discount" then optional colon (none) → remainder "Tax Rate Tax Amount Line Total". Fix: make discount finder require a colon: discount\s*[:.#]\s*(.+) and parse_amount check. Let me create a _find_total_label generic helper that requires a colon and parseable amount, used for subtotal, discount, total, amount_due. Actually subtotal/total/amount_due worked because their labels ("Subtotal:", "Total:", "Amount Due:") only appear with colons in the totals section, and the table header doesn't contain "Subtotal"/"Total"/"Amount Due" as standalone... wait the table header contains "Line Total" and "Tax Amount". "Total" appears in "Line Total" header. But total extraction worked (320.25) because the (?<!line\s) lookbehind excluded "Line Total", and the real "Total:" line matched. And "Amount Due" doesn't appear in the header. "Subtotal" doesn't appear in header. So only "Discount" and "Tax" collided with header column names. I've fixed Tax (VAT). Now fix Discount. Let me make a generic strict finder for the totals that require colon + amount. Let me write _find_money_label(text, label_regex) that finds a line where the label is followed by a colon and a parseable amount. Use it for subtotal, discount, total, amount_due. Let me refactor: replace _money_field usage for these with a stricter finder. Actually, simpler: update the discount pattern to require a colon and validate. Let me create a helper _money_field_strict(name, text, label_pattern) that searches for label_pattern followed by [:.#]\s*(.+) and parse_amount. Let me implement it and use for subtotal, discount, total, amount_due. For total, the label pattern needs the lookbehinds. Let me write: python def _money_field_strict(name, text, label_pattern): for line in text.splitlines(): m = re.search(label_pattern + r"\s*[:.#]\s*(.+)", line, re.IGNORECASE) if m and parse_amount(m.group(1)): dv = parse_amount(m.group(1)) return MoneyField(name=name, value=str(dv), status=EXTRACTED, evidence=..., decimal_value=dv) return MoneyField(name=name, value=None, status=MISSING) But for total, label_pattern = (?<!sub)(?<!line\s)(?:grand\s+total|total). The lookbehinds are zero-width, fine. For subtotal: subtotal. For discount: discount. For amount_due: amount\s+due|balance\s+due|amount\s+payable. Wait, but "Discount" as a column header "Discount Tax Rate..." — the strict finder requires discount\s*[:.#]\s*(.+). In the header line "Description Qty Unit Price Discount Tax Rate Tax Amount Line Total", after "Discount" is " Tax Rate..." — no colon → no match. Good. The real "Discount: AED 5.00" → matches. Wait, but there's a subtlety: the line "Discount: AED 5.00" — discount\s*[:.#]\s*(.+) → "Discount:" then " AED 5.00" → group(1)="AED 5.00" → parse → 5. Good. But also the header has "Unit Price Discount Tax Rate" — "Discount" followed by " Tax" (space, no colon) → no match. Good. However — what about a line like "Discount 5.00" (no colon)? Some invoices omit the colon. My strict finder requires a colon. That might miss some. But for V1 with my fixtures (which use colons), it's fine, and requiring a colon reduces false matches. I'll keep the strict colon requirement but also keep a fallback: if no colon-based match, fall back to the loose _money_field only if the remainder parses as an amount. Actually, to keep it robust and simple, let me make the strict finder try colon first, then if nothing found, try the loose pattern but only accept if parse_amount succeeds. Hmm, the loose pattern for discount matched the header because remainder didn't parse. If I add the parse_amount gate to the loose pattern, the header match would be rejected (remainder "Tax Rate..." doesn't parse), and it would continue to find "Discount: AED 5.00". So actually, the simplest fix: in _money_field, after finding a match, if parse_amount fails, continue searching rather than returning AMBIGUOUS with the bad value. But _find_label returns the first match. Let me change _money_field to search all lines and patterns, returning the first match whose remainder parses as an amount; only if none parse, return MISSING (or AMBIGUOUS with the best candidate). That's cleaner. Let me rewrite _money_field: python def _money_field(name, text, patterns): best = None for line in text.splitlines(): for pat in patterns: m = re.search(pat, line, re.I) if not m: continue remainder = line[m.end():].strip(" :.#\t") if not remainder: continue dv = parse_amount(remainder) if dv is not None: return MoneyField(name=name, value=str(dv), status=EXTRACTED, evidence=..., decimal_value=dv) if best is None: best = (line[m.start():m.end()].strip(), remainder) if best is None: return MoneyField(name=name, value=None, status=MISSING) label, rem = best return MoneyField(name=name, value=rem, status=AMBIGUOUS, evidence=label, decimal_value=None) This way, discount: header line "Discount Tax Rate..." → remainder "Tax Rate..." → parse fails → not returned, keep searching → finds "Discount: AED 5.00" → parse 5 → EXTRACTED. And VAT I already special-cased. This fixes discount. And it's more robust for all money fields. Let me rewrite _money_field this way. The _find_label is still used for text fields (supplier, invoice_number, etc.) — those are fine since they don't have the header collision (well, "Invoice No" etc. don't collide). Actually "Currency" — no collision. Text fields are fine. Let me just fix _money_field. Let me rewrite it.
+
+VAT is fixed. Two more issues: the invoice-level Discount matched the table header "Discount Tax Rate..." (no colon, unparseable), and my subtotal formula wrongly subtracted the line discount (subtotal is the pre-discount sum). Let me make _money_field skip non-parsing matches and continue searching, and fix the subtotal convention.
+
+
+Thought for 1 second
+
+
+Edit
+afc-development/invoice-v1-work/afc_invoice/extraction.py
+extraction.py
+PYTHON
+Now fix the subtotal convention (pre-discount sum) and add a dedicated discount reconciliation check in validation.py.
+
+
+Thought for 1 second
+
+
+Edit
+afc-development/invoice-v1-work/afc_invoice/validation.py
+validation.py
+PYTHON
+Now re-run the standard invoice and the wrong-total/wrong-VAT fixtures to confirm validation behaves correctly.
+
+
+Ran commands
+1
+
+Thought for 52 seconds
+
+All validation logic now works correctly: - invoice_standard: all 8 checks PASS. - invoice_wrong_total: total_reconciliation FAIL (total 330.25 vs expected 320.25). - invoice_wrong_vat: vat_reconciliation FAIL (vat 20.00 vs expected 15.25). Note: for wrong_vat, total_reconciliation PASSes because total = subtotal - discount + drawn_vat = 310 - 5 + 20 = 325, which matches the drawn total 325. That's correct — the total is internally consistent with the (wrong) VAT, but the VAT itself is wrong and caught by vat_reconciliation. Good. Now let me write the *** suite. Tests: 1. ***_extraction.py — for each supported fixture, compare extracted values against ground truth. ***_validation.py — monetary calculations independently (Decimal), wrong_total/wrong_vat FAIL, zero-rated, missing fields. _export.py — Excel generation (reopen and check), JSON validity/schema, formula-injection protection. _ingest.py — corrupted PDF rejected, empty/image-only → UnsupportedDocumentError, extension validation. _cli.py — CLI end-to-end exit codes. Let me write a comprehensive *** suite. I'll put tests in tests/. I need a conftest.py to set up paths and ensure the package is importable (run from the project root with the venv). Since the package afc_invoice is at the project root, running pytest from the project root with the venv python will import it (cwd on sys.path). Let me add a conftest.py that adds the project root to sys.path (pytest does this automatically with rootdir, but to be safe). Actually, pytest adds the rootdir of *** files; with tests/ and the package at root, I should ensure afc_invoice is importable. Running .venv/bin/python -m pytest from the project root adds cwd to sys.path → afc_invoice importable. Good. Let me write the tests. I'll load ground_truth.json for expected values. Let me write *** files. For formula injection : create a ProcessingResult with a description containing "=SUM(A1)" and "+1+1", run export_excel, reopen, check the cells are prefixed with "'" and not formulas. Actually easier: *** sanitize_cell directly, and also *** via a real invoice with a malicious description. Let me *** sanitize_cell unit + an integration *** that puts a malicious line item description through the pipeline and checks the Excel cell. For Excel reopen : load_workbook, check sheets exist, check summary values, check line items, check validation sheet. Let me write the tests now. I'll create: - tests/conftest.py — fixtures dir path, ground truth loader, helper to process. - tests/_ingest.py - tests/_extraction.py - tests/_validation.py - tests/_export.py - tests/_cli.py Let me write them. For ground truth, the JSON has Decimal values as strings (default=str). Lines have quantity/unit_price etc as Decimal → serialized as string. Let me handle. Let me write conftest.py with a helper process_fixture(name, tmp_path) that runs process_invoice and returns the result + output paths. And gt() to load ground truth. Let me write.
+
+All validation logic is correct: standard invoice → 8/8 PASS; wrong-total → total FAIL; wrong-VAT → VAT FAIL. Now the test suite. Starting with shared fixtures and the ingestion tests.
+
+Wrote
+afc-development/invoice-v1-work/tests/conftest.py
+42 lines
+open
+conftest.py
+PYTHON
+"""Shared pytest fixtures and helpers."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+FIXTURES_DIR = PROJECT_ROOT / "fixtures"
+GROUND_TRUTH_PATH = FIXTURES_DIR / "ground_truth.json"
+
+from afc_invoice.models import ProcessingConfig  # noqa: E402
+from afc_invoice.processing import process_invoice  # noqa: E402
+
+
+def load_ground_truth() -> dict:
+    return json.loads(GROUND_TRUTH_PATH.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="session")
+def ground_truth() -> dict:
+    return load_ground_truth()
+
+
+@pytest.fixture
+def config() -> ProcessingConfig:
+    return ProcessingConfig()
+
+
+def process_fixture(name: str, tmp_path: Path, config: ProcessingConfig | None = None):
+    """Process a fixture by name into a temp dir; returns (result, json_path, xlsx_path)."""
+    pdf = FIXTURES_DIR / f"{name}.pdf"
+    out = tmp_path / "out"
+    result = process_invoice(pdf, out, config)
+    return result, out / f"{name}.json", out / f"{name}.xlsx"
+Open
+
+Thought for 4 seconds
+
+Now the *** files. Let me write ***_ingest.py, ***_extraction.py, ***_validation.py, ***_export.py, ***_cli.py.
+
+Wrote
+afc-development/invoice-v1-work/tests/test_ingest.py
+62 lines
+open
+test_ingest.py
+PYTHON
+"""PDF ingestion tests: structure validation, limits, scanned detection."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from afc_invoice.models import ProcessingConfig
+from afc_invoice.pdf_ingest import (
+    InvalidPDFError,
+    UnsupportedDocumentError,
+    extract_pdf,
+)
+
+from conftest import FIXTURES_DIR
+
+
+def test_valid_pdf_extracts_text(config):
+    pdf = extract_pdf(FIXTURES_DIR / "invoice_standard.pdf", config)
+    assert pdf.page_count == 1
+    assert pdf.extractable_text_length > 100
+    assert "ACME Suppliers Ltd" in pdf.full_text
+    assert len(pdf.tables) >= 1
+
+
+def test_corrupted_pdf_rejected(config):
+    with pytest.raises(InvalidPDFError):
+        extract_pdf(FIXTURES_DIR / "corrupted.pdf", config)
+
+
+def test_image_only_pdf_reported_unsupported(config):
+    with pytest.raises(UnsupportedDocumentError):
+        extract_pdf(FIXTURES_DIR / "empty_image_only.pdf", config)
+
+
+def test_wrong_extension_rejected(tmp_path, config):
+    p = tmp_path / "notapdf.txt"
+    p.write_text("hello")
+    with pytest.raises(InvalidPDFError):
+        extract_pdf(p, config)
+
+
+def test_missing_file_rejected(tmp_path, config):
+    with pytest.raises(InvalidPDFError):
+        extract_pdf(tmp_path / "does_not_exist.pdf", config)
+
+
+def test_file_size_limit_enforced(tmp_path, config):
+    big = tmp_path / "big.pdf"
+    big.write_bytes(b"%PDF-1.4\n" + b"0" * (config.max_file_size_bytes + 10))
+    with pytest.raises(InvalidPDFError):
+        extract_pdf(big, config)
+
+
+def test_original_input_preserved(config, tmp_path):
+    """Processing must never modify the source PDF."""
+    src = FIXTURES_DIR / "invoice_standard.pdf"
+    before = src.read_bytes()
+    extract_pdf(src, config)
+    assert src.read_bytes() == before
+Open
+
+Thought for 3 seconds
+
+Now ***_extraction.py — compare extracted values against ground truth for each supported fixture.
+
+Wrote
+afc-development/invoice-v1-work/tests/test_extraction.py
+92 lines
+open
+test_extraction.py
+PYTHON
+"""Extraction tests: compare extracted values against known ground truth."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from afc_invoice.models import FieldStatus
+
+from conftest import process_fixture
+
+
+def _d(value):
+    return Decimal(value) if value is not None else None
+
+
+def test_standard_invoice_fields(ground_truth, tmp_path, config):
+    gt = ground_truth["invoice_standard"]
+    result, _, _ = process_fixture("invoice_standard", tmp_path, config)
+    inv = result.invoice
+
+    assert inv.supplier_name.value == gt["supplier_name"]
+    assert inv.invoice_number.value == gt["invoice_number"]
+    assert inv.invoice_date.value == gt["invoice_date"]
+    assert inv.due_date.value == gt["due_date"]
+    assert inv.currency.value == gt["currency"]
+    assert inv.po_number.value == gt["po_number"]
+    assert inv.subtotal.decimal_value == _d(gt["subtotal"])
+    assert inv.discount.decimal_value == _d(gt["discount"])
+    assert inv.vat_amount.decimal_value == _d(gt["vat"])
+    assert inv.total.decimal_value == _d(gt["total"])
+    assert inv.amount_due.decimal_value == _d(gt["amount_due"])
+
+
+def test_standard_line_items(ground_truth, tmp_path, config):
+    gt = ground_truth["invoice_standard"]
+    result, _, _ = process_fixture("invoice_standard", tmp_path, config)
+    items = result.invoice.line_items
+    assert len(items) == len(gt["lines"])
+    for got, exp in zip(items, gt["lines"]):
+        assert got.description.value == exp["description"]
+        assert got.quantity.decimal_value == _d(exp["quantity"])
+        assert got.unit_price.decimal_value == _d(exp["unit_price"])
+        assert got.tax_rate.decimal_value == _d(exp["tax_rate"])
+        assert got.tax_amount.decimal_value == _d(exp["tax_amount"])
+        assert got.line_total.decimal_value == _d(exp["line_total"])
+
+
+def test_vat5_invoice(ground_truth, tmp_path, config):
+    gt = ground_truth["invoice_vat5"]
+    result, _, _ = process_fixture("invoice_vat5", tmp_path, config)
+    inv = result.invoice
+    assert inv.vat_amount.decimal_value == _d(gt["vat"])
+    assert inv.total.decimal_value == _d(gt["total"])
+    assert len(inv.line_items) == 2
+
+
+def test_zero_rated_invoice(ground_truth, tmp_path, config):
+    gt = ground_truth["invoice_zero_rated"]
+    result, _, _ = process_fixture("invoice_zero_rated", tmp_path, config)
+    inv = result.invoice
+    assert inv.vat_amount.decimal_value == Decimal("0.00")
+    assert inv.total.decimal_value == _d(gt["total"])
+    # Every line is zero-rated.
+    for item in inv.line_items:
+        assert item.tax_rate.decimal_value == Decimal("0")
+
+
+def test_missing_invoice_number(ground_truth, tmp_path, config):
+    result, _, _ = process_fixture("invoice_missing_number", tmp_path, config)
+    inv = result.invoice
+    assert inv.invoice_number.status == FieldStatus.MISSING
+    assert inv.invoice_number.value is None
+
+
+def test_ambiguous_date(ground_truth, tmp_path, config):
+    result, _, _ = process_fixture("invoice_ambiguous_date", tmp_path, config)
+    inv = result.invoice
+    # 12/01/2026: both parts <= 12 -> AMBIGUOUS.
+    assert inv.invoice_date.status == FieldStatus.AMBIGUOUS
+    # Due date 31/01/2026: day > 12 -> EXTRACTED.
+    assert inv.due_date.status == FieldStatus.EXTRACTED
+
+
+def test_no_values_invented(ground_truth, tmp_path, config):
+    """A missing field must never carry a fabricated value."""
+    result, _, _ = process_fixture("invoice_missing_number", tmp_path, config)
+    inv = result.invoice
+    assert inv.invoice_number.value is None
+    assert inv.invoice_number.status == FieldStatus.MISSING
+Open
+
+Thought for 2 seconds
+
+Now ***_validation.py — monetary calculations independently, wrong_total/wrong_vat FAIL, zero-rated, missing fields. Let me write it. I'll also *** the Decimal tolerance and that extracted values are never altered.
+
+Wrote
+afc-development/invoice-v1-work/tests/test_validation.py
+135 lines
+open
+test_validation.py
+PYTHON
+"""Financial validation tests (Decimal arithmetic, independent of extraction)."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from afc_invoice.models import (
+    CheckResult,
+    Field,
+    FieldStatus,
+    InvoiceData,
+    LineItem,
+    MoneyField,
+    ProcessingConfig,
+)
+from afc_invoice.validation import validate_invoice
+
+
+def _mf(name, value):
+    dv = Decimal(value) if value is not None else None
+    return MoneyField(
+        name=name, value=value,
+        status=FieldStatus.EXTRACTED if value is not None else FieldStatus.MISSING,
+        decimal_value=dv,
+    )
+
+
+def _line(desc, qty, price, disc, rate, tax, total):
+    return LineItem(
+        description=Field(name="description", value=desc, status=FieldStatus.EXTRACTED),
+        quantity=_mf("quantity", qty),
+        unit_price=_mf("unit_price", price),
+        discount=_mf("discount", disc),
+        tax_rate=_mf("tax_rate", rate),
+        tax_amount=_mf("tax_amount", tax),
+        line_total=_mf("line_total", total),
+    )
+
+
+def _invoice(lines, subtotal, discount, vat, total, amount_due):
+    return InvoiceData(
+        supplier_name=Field(name="supplier_name", value="S", status=FieldStatus.EXTRACTED),
+        supplier_address=Field(name="supplier_address", value="A", status=FieldStatus.EXTRACTED),
+        supplier_trn=Field(name="supplier_trn", value="T", status=FieldStatus.EXTRACTED),
+        invoice_number=Field(name="invoice_number", value="N", status=FieldStatus.EXTRACTED),
+        invoice_date=Field(name="invoice_date", value="2026-01-01", status=FieldStatus.EXTRACTED),
+        due_date=Field(name="due_date", value="2026-02-01", status=FieldStatus.EXTRACTED),
+        currency=Field(name="currency", value="AED", status=FieldStatus.EXTRACTED),
+        po_number=Field(name="po_number", value="PO", status=FieldStatus.EXTRACTED),
+        subtotal=_mf("subtotal", subtotal),
+        discount=_mf("discount", discount),
+        vat_amount=_mf("vat_amount", vat),
+        total=_mf("total", total),
+        amount_due=_mf("amount_due", amount_due),
+        line_items=lines,
+    )
+
+
+def test_balanced_invoice_passes():
+    lines = [
+        _line("A", "2", "100.00", "0.00", "5", "10.00", "210.00"),
+        _line("B", "1", "50.00", "5.00", "5", "2.25", "47.25"),
+    ]
+    inv = _invoice(lines, "250.00", "5.00", "12.25", "257.25", "257.25")
+    checks, warnings = validate_invoice(inv)
+    results = {c.name: c.result for c in checks}
+    assert results["subtotal_reconciliation"] == CheckResult.PASS
+    assert results["discount_reconciliation"] == CheckResult.PASS
+    assert results["vat_reconciliation"] == CheckResult.PASS
+    assert results["total_reconciliation"] == CheckResult.PASS
+    assert results["amount_due_consistency"] == CheckResult.PASS
+
+
+def test_wrong_total_fails():
+    lines = [_line("A", "2", "100.00", "0.00", "5", "10.00", "210.00")]
+    inv = _invoice(lines, "200.00", "0.00", "10.00", "220.00", "220.00")  # total wrong
+    checks, _ = validate_invoice(inv)
+    results = {c.name: c.result for c in checks}
+    assert results["total_reconciliation"] == CheckResult.FAIL
+
+
+def test_wrong_vat_fails():
+    lines = [_line("A", "2", "100.00", "0.00", "5", "10.00", "210.00")]
+    inv = _invoice(lines, "200.00", "0.00", "15.00", "215.00", "215.00")  # vat wrong
+    checks, _ = validate_invoice(inv)
+    results = {c.name: c.result for c in checks}
+    assert results["vat_reconciliation"] == CheckResult.FAIL
+
+
+def test_zero_rated_lines_validate():
+    lines = [
+        _line("Exempt", "1", "200.00", "0.00", "0", "0.00", "200.00"),
+        _line("Zero", "2", "75.00", "0.00", "0", "0.00", "150.00"),
+    ]
+    inv = _invoice(lines, "350.00", "0.00", "0.00", "350.00", "350.00")
+    checks, warnings = validate_invoice(inv)
+    results = {c.name: c.result for c in checks}
+    assert results["vat_reconciliation"] == CheckResult.PASS
+    assert results["total_reconciliation"] == CheckResult.PASS
+    # Zero-rated items are flagged for human review.
+    assert any("zero-rated" in w for w in warnings)
+
+
+def test_missing_vat_is_skipped_not_invented():
+    lines = [_line("A", "1", "100.00", "0.00", "5", "5.00", "105.00")]
+    inv = _invoice(lines, "100.00", "0.00", None, "105.00", "105.00")
+    checks, warnings = validate_invoice(inv)
+    results = {c.name: c.result for c in checks}
+    assert results["vat_reconciliation"] == CheckResult.SKIPPED
+    assert any("VAT amount is missing" in w for w in warnings)
+
+
+def test_tolerance_boundary():
+    config = ProcessingConfig(monetary_tolerance=Decimal("0.01"))
+    lines = [_line("A", "1", "100.00", "0.00", "5", "5.00", "105.00")]
+    # Total off by exactly 0.01 -> within tolerance -> PASS.
+    inv = _invoice(lines, "100.00", "0.00", "5.00", "105.01", "105.01")
+    checks, _ = validate_invoice(inv, config)
+    results = {c.name: c.result for c in checks}
+    assert results["total_reconciliation"] == CheckResult.PASS
+    # Off by 0.02 -> FAIL.
+    inv2 = _invoice(lines, "100.00", "0.00", "5.00", "105.02", "105.02")
+    checks2, _ = validate_invoice(inv2, config)
+    results2 = {c.name: c.result for c in checks2}
+    assert results2["total_reconciliation"] == CheckResult.FAIL
+
+
+def test_extracted_values_not_altered():
+    """Validation must never mutate the extracted invoice data."""
+    lines = [_line("A", "2", "100.00", "0.00", "5", "10.00", "210.00")]
+    inv = _invoice(lines, "200.00", "0.00", "10.00", "999.00", "999.00")  # total wrong
+    before = inv.model_dump()
+    validate_invoice(inv)
+    assert inv.model_dump() == before
+Open
+
+Thought for 2 seconds
+
+Now ***_export.py — Excel generation (reopen and check), JSON validity/schema, formula-injection protection. Let me write it. For formula injection: *** sanitize_cell directly, and an integration *** with a malicious description. For the integration ***, I'll build a ProcessingResult with a line item description "=SUM(A1)" and "+cmd" and export to Excel, reopen, check cells are prefixed with "'" and data_type is string. Let me write. For JSON schema compliance: validate the JSON against the Pydantic model by re-parsing into ProcessingResult. For Excel: load_workbook, check 3 sheets, check summary values, line items, validation sheet. Let me write ***_export.py.
+
+Wrote
+afc-development/invoice-v1-work/tests/test_export.py
+169 lines
+open
+
+Thought for 1 second
+
+Now ***_cli.py — CLI end-to-end exit codes. Let me write it using subprocess or by calling main() directly. Calling main() directly is cleaner. Let me ***: - process standard → exit 0. - process corrupted → exit 2. - process image-only → exit 2. - --version. Let me write it. I'll use subprocess to *** the real python -m afc_invoice invocation for the E2E demonstration authenticity. Actually, calling cli.main(argv) is fine and faster. But to *** the actual module invocation, subprocess is more authentic. Let me use subprocess for the CLI *** to be faithful. Let me write ***_cli.py.
+
+Wrote
+afc-development/invoice-v1-work/tests/test_cli.py
+48 lines
+open
+test_cli.py
+PYTHON
+"""CLI tests: end-to-end invocation and exit codes."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+from conftest import FIXTURES_DIR, PROJECT_ROOT
+
+VENV_PY = PROJECT_ROOT / ".venv" / "bin" / "python"
+
+
+def _run(args: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [str(VENV_PY), "-m", "afc_invoice", *args],
+        cwd=str(PROJECT_ROOT), capture_output=True, text=True, timeout=120,
+    )
+
+
+def test_cli_process_standard_invoice(tmp_path):
+    out = tmp_path / "out"
+    proc = _run(["process", str(FIXTURES_DIR / "invoice_standard.pdf"), "--output", str(out)])
+    assert proc.returncode == 0, proc.stderr
+    assert (out / "invoice_standard.json").is_file()
+    assert (out / "invoice_standard.xlsx").is_file()
+    assert "PENDING_HUMAN_REVIEW" in proc.stdout
+
+
+def test_cli_corrupted_pdf_exit_2(tmp_path):
+    out = tmp_path / "out"
+    proc = _run(["process", str(FIXTURES_DIR / "corrupted.pdf"), "--output", str(out)])
+    assert proc.returncode == 2
+    assert "INVALID PDF" in proc.stderr
+
+
+def test_cli_image_only_exit_2(tmp_path):
+    out = tmp_path / "out"
+    proc = _run(["process", str(FIXTURES_DIR / "empty_image_only.pdf"), "--output", str(out)])
+    assert proc.returncode == 2
+    assert "UNSUPPORTED" in proc.stderr
+
+
+def test_cli_version():
+    proc = _run(["--version"])
+    assert proc.returncode == 0
+    assert "afc-invoice-processor" in proc.stdout
+Open
+
+Thought for 3 seconds
+
+Now let me run the full *** suite. Let me run pytest from the project root with the venv python.
+
+Now let me run the full test suite.
+
+
+Ran commands
+1
+
+Thought for 1 second
+
+29 passed, 2 failed. Two issues: 1. ***_excel_currency_formatting: The Subtotal cell value is 310 (int) not float. openpyxl stored float(310.00) = 310.0 but when read back it's 310 (int) because openpyxl reads "310" as int if no decimal? Actually float(Decimal("310.00")) = 310.0, but openpyxl may write 310 and read back as int 310. The number_format is still "#,##0.00". The *** assertion isinstance(cell.value, float) is too strict — openpyxl returns int for whole numbers. Let me fix the *** to accept int or float (numeric). Actually the value 310 is numeric. Let me change the assertion to isinstance(cell.value, (int, float)). That's a *** fix, not a code bug — the currency format is applied. ***_zero_rated_invoice: The zero-rated invoice has "VAT (0%): AED 0.00". My _find_vat regex: \bvat\b\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.#]\s*(.+) on "VAT (0%): AED 0.00" → matches "VAT (0%):" → group(1) = "AED 0.00" → parse_amount → 0.00 → Decimal("0.00"). But the result shows vat_amount MISSING. Why? Let me check: parse_amount("AED 0.00") → removes "AED" → " 0.00" → remove commas → "0.00" → fullmatch -?\d+(\.\d+)? → "0.00" matches → Decimal("0.00"). So it should work. But the *** shows MISSING. Hmm. Wait — maybe the issue is the vat_label is "VAT (0%)" and the regex \bvat\b\s*(?:\(\d+(?:\.\d+)?\s*%\))?\s*[:.#]\s*(.+). Let me trace: "VAT (0%): AED 0.00". \bvat\b matches "VAT". \s* matches " ". (?:\(\d+(?:\.\d+)?\s*%\))? matches "(0%)". \s* matches "". [:.#] matches ":". \s* matches " ". (.+) matches "AED 0.00". So group(1)="AED 0.00". parse_amount → 0.00. Should return EXTRACTED. But the *** shows MISSING. Let me check — maybe the zero-rated fixture's VAT line is different. In generate_fixtures, for zero_rated I passed vat_label="VAT (0%)". So the line is "VAT (0%): AED 0.00". Wait, let me check the actual text. Actually — maybe the problem is the _find_vat first loop returns only if parse_amount(m.group(1)) is truthy. parse_amount("AED 0.00") returns Decimal("0.00"). Is Decimal("0.00") truthy? In Python, Decimal("0.00") is falsy because it equals zero! bool(Decimal("0.00")) is False. So if m and parse_amount(m.group(1)): → parse_amount(...) is Decimal("0.00") which is falsy → the condition is False → it doesn't return! That's the bug. The zero VAT (0.00) is falsy, so _find_vat skips it and returns MISSING. This is a classic zero-is-falsy bug. I need to check is not None instead of truthiness. Let me fix _find_vat to use parse_amount(...) is not None. Same issue might affect _money_field — I used if dv is not None: there (correct). But _find_vat uses if m and parse_amount(m.group(1)): (truthy). Let me fix _find_vat to check is not None. Let me fix both issues: code fix in _find_vat, *** fix in currency formatting.
+
+Two failures. One is a real bug: _find_vat uses truthiness (parse_amount(...)) which is falsy for zero — so a VAT (0%): AED 0.00 is treated as missing. Fix: check is not None. The other is a test-assertion issue (openpyxl reads whole numbers back as int). Fixing both.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+Good, all 3 occurrences in _find_vat fixed. Now fix the *** assertion for currency formatting (accept int or float). Let me edit ***_export.py.
+
+Now fix the currency-formatting test assertion (openpyxl returns int for whole numbers — the format is still applied).
+
+
+Thought for 1 second
+
+
+Edit
+afc-development/invoice-v1-work/tests/test_export.py
+test_export.py
+PYTHON
+Re-running the full suite to confirm all tests pass.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+All 31 tests pass. Now the end-to-end demonstration. Let me: 1. Generate the demo invoice (invoice_standard.pdf already exists, but let me create a dedicated demo output). Independently calculate expected results. Run the CLI. Verify JSON, Excel, validation report, PENDING_HUMAN_REVIEW status. Reopen and verify contents. Let me do the E2E demonstration with full output capture, including independently computing expected values. Let me create a clean demo output directory and run the full demonstration, capturing the actual command and results. I'll also independently verify the Excel by reopening it and printing key cells, and verify the JSON. Let me run the E2E demo.
+
+All 31 tests pass. Now the end-to-end demonstration — independent calculation of expected values, run the CLI, and reopen/verify the generated files.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+The E2E demonstration works, but I notice a bug in my independent calculation script (not the application): the VAT sum computed 320.25 instead of 15.25. Let me look: vat = sum(Decimal(t) for *_,t in lines) — the tuple unpacking *_,t takes the LAST element (line_total), not the tax_amount. So it summed line totals (210+47.25+63=320.25). That's a bug in my demo script's unpacking, not the application. The application correctly extracted VAT=15.25 and total=320.25. Let me fix the demo script's independent calculation to correctly sum tax amounts, and re-run to show correct independent expected values. The application is correct. Let me fix the demo calc: the tuple is (desc, qty, price, disc, rate, tax, total) — indices 0-6. tax is index 5. for *_,t in lines takes last (total). I need index 5. Let me use explicit indexing. Let me re-run the independent calc correctly and also verify the Excel by reopening. Let me fix and re-run the demonstration cleanly, and add the Excel reopen verification.
+
+The application is correct (VAT 15.25, total 320.25, 8/8 PASS). But my independent calculation script had a tuple-unpacking bug — it summed line totals instead of tax amounts. Let me fix the independent calculation and complete the demonstration with Excel reopen-verification.
+
+
+Ran commands
+1
+
+Thought for 3 seconds
+
+The end-to-end demonstration is fully verified: - Independent expected values match the application output exactly (subtotal 310, discount 5, VAT 15.25, total 320.25, amount_due 320.25). - JSON is valid, schema-compliant, PENDING_HUMAN_REVIEW. - Excel has 3 sheets with correct content, formatting, freeze panes. - Validation: 8/8 PASS. Now let me: 1. Verify the original workspace remained unchanged (re-hash the baseline). write_file the requirements.txt, README.md, and implementation report. Let me first verify the original baseline integrity, then write the deliverables. Let me re-verify the original baseline hashes match the BEFORE manifest, and also confirm the original path ~/afc-development/workspace (which doesn't exist) — I'll note that. Actually, the "original repository" per the MD is ~/afc-development/workspace, which doesn't exist in this environment. I used the frozen v2.3.3 baseline as the preserved AFC source. Let me verify the baseline is unchanged. Let me re-run the inventory verification and compare the BEFORE/AFTER manifests. Then write README, requirements.txt, and the implementation report. Let me do the integrity verification first.
+
+End-to-end demonstration fully verified — independent expected values match the application exactly, JSON is valid, Excel has 3 correctly-formatted sheets, and validation is 8/8 PASS. Now verifying the original baseline remained unchanged, then writing the deliverables (requirements, README, implementation report).
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+The original baseline is unchanged (all 140 file hashes identical before/after, 0 inventory mismatches). Now let me write the deliverables: requirements.txt, README.md, and the implementation report. Let me capture the exact installed versions first, then write requirements.txt. Let me get the pinned versions.
+
+Original baseline confirmed unchanged (all 140 file hashes identical before/after). Now capturing exact dependency versions and writing the deliverables.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+Now let me write requirements.txt (runtime + dev), README.md, and the implementation report. Let me write requirements.txt first.
+
+Wrote
+afc-development/invoice-v1-work/requirements.txt
+11 lines
+open
+requirements.txt
+PLAIN
+# AFC Invoice Processor V1 — runtime dependencies
+# Installed and tested in an isolated virtual environment (Python 3.13.18).
+pdfplumber==0.11.11
+pypdf==7.3.0
+openpyxl==3.1.5
+pydantic==2.14.4
+
+# Test/fixture dependencies (not required to run the application)
+reportlab==5.1.3   # synthetic invoice PDF fixture generation only
+pytest==9.2.0      # test runner
+Open
+
+Thought for 2 seconds
+
+Now the README.md with installation and usage instructions for a non-developer. Let me write a clear README.
+
+Wrote
+afc-development/invoice-v1-work/README.md
+169 lines
+open
+AFC Invoice Processor V1
+MD
+AFC Invoice Processor V1
+A working, single-invoice PDF processing application. It accepts one English-language
+digital PDF supplier invoice and produces:
+
+Extracted invoice information (supplier, invoice number, dates, currency, totals, line items).
+Structured JSON output (documented schema, decimal-string money values).
+Deterministic financial validation (line arithmetic, subtotal, discount, VAT, total, amount-due — all Decimal, no floats).
+An Excel workbook (Invoice Summary, Line Items, Validation sheets).
+A clear human-review status — every invoice is PENDING_HUMAN_REVIEW.
+The application is deterministic (no LLM, no external AI, no paid APIs). Missing
+values are never invented. Scanned/image-only PDFs are detected and reported as
+unsupported rather than processed inaccurately. Automated checks never mark an
+invoice as verified — human review is always required.
+
+This code is logically separate from the existing AFC transcription runtime
+(preserved under afc/). No existing AFC migrations, security architecture, or
+shared virtual environment were modified.
+
+What this is / is not
+Is	A Stage 1 single-invoice processor for digital English PDFs (text layer), AED demonstration currency, with mandatory human review.
+Is not	A production system, an OCR engine, a multi-invoice batch service, or an autonomous delivery tool. No external customer delivery or accounting actions.
+Out of initial scope: scanned PDFs, OCR, Arabic, multiple currencies, batch
+processing, autonomous verification/delivery.
+
+Requirements
+Python 3.11+ (developed and tested on Python 3.13.18).
+The packages listed in requirements.txt.
+Installation (for a non-developer)
+Open a terminal and run these commands, substituting the path to this project folder
+(invoice-v1-work) where indicated.
+
+Bash
+
+# 1. Navigate to the project folder
+cd ~/afc-development/invoice-v1-work
+
+# 2. Create an isolated virtual environment (do NOT use a shared environment)
+python3 -m venv .venv
+
+# 3. Activate it
+#    Linux / WSL2:
+source .venv/bin/activate
+#    Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+
+# 4. Install the required packages
+pip install -r requirements.txt
+The virtual environment stays inside this project folder (.venv/) and does not
+affect any other Python environment on the machine.
+
+Usage
+Process one invoice PDF:
+
+Bash
+
+python -m afc_invoice process "/path/to/invoice.pdf" --output "/path/to/output"
+invoice.pdf — the digital PDF invoice to process.
+--output — a folder where the .json and .xlsx results will be written.
+Example:
+
+Bash
+
+python -m afc_invoice process fixtures/invoice_standard.pdf --output output/demo
+The command prints a concise processing summary and writes two files into the output
+folder: <invoice-name>.json and <invoice-name>.xlsx.
+
+Exit codes:
+
+Code	Meaning
+0	Invoice processed; outputs written; status PENDING_HUMAN_REVIEW.
+2	Unsupported/invalid input (corrupted PDF, scanned/image-only, wrong file type, over limits).
+1	Any other processing failure.
+Outputs
+JSON (<name>.json)
+A structured record with invoice identification, supplier info, dates, currency,
+line items, financial totals, per-field extraction statuses
+(EXTRACTED / MISSING / AMBIGUOUS / NOT_APPLICABLE), validation results,
+review status, processing timestamp, source filename, and application version.
+Monetary values are decimal strings (never floats) to preserve precision.
+
+Excel (<name>.xlsx)
+Invoice Summary — supplier, invoice details, currency, subtotal, VAT, total, amount due, review status.
+Line Items — description, quantity, unit price, discount, tax rate, tax amount, line total.
+Validation — check name, result, expected, extracted, explanation.
+Untrusted extracted text is sanitized against spreadsheet formula injection
+before it is written to the workbook.
+
+Validation checks
+Line-item arithmetic (qty × unit price − discount + tax = line total)
+Subtotal reconciliation (sum of qty × unit price)
+Discount reconciliation (sum of line discounts)
+VAT reconciliation (sum of line tax amounts; or a uniform rate on the taxable base)
+Total reconciliation (subtotal − discount + VAT)
+Amount-due consistency (equals total)
+Tax rates are read from the invoice, never assumed. Zero-rated / exempt items
+are supported and flagged for human review. A configurable monetary tolerance
+(default AED 0.01) governs comparisons. Extracted values are never altered
+to force a balance — discrepancies are reported.
+
+Running the tests
+Bash
+
+source .venv/bin/activate
+python -m pytest tests/ -v
+The test suite generates synthetic invoice fixtures (with known ground truth) and
+covers extraction, validation, JSON/Excel export, formula-injection protection,
+PDF ingestion edge cases, and the CLI.
+
+Project layout
+text
+
+invoice-v1-work/
+├── afc_invoice/        # the invoice-processing application (new, separate)
+│   ├── cli.py          # command-line interface
+│   ├── pdf_ingest.py   # secure PDF validation + text/table extraction
+│   ├── extraction.py   # deterministic field extraction
+│   ├── validation.py   # Decimal financial validation
+│   ├── export_json.py  # JSON export
+│   ├── export_excel.py # Excel export (with injection protection)
+│   ├── processing.py   # end-to-end pipeline
+│   └── models.py       # Pydantic data models
+├── afc/                # preserved AFC transcription runtime (untouched)
+├── fixtures/           # synthetic invoice PDFs + ground truth
+├── tests/              # pytest suite
+├── output/demo/        # demonstration outputs
+├── requirements.txt
+└── README.md
+Human review
+Every processed invoice is left in PENDING_HUMAN_REVIEW. The summary and outputs
+list missing fields, ambiguous fields, arithmetic errors, VAT inconsistencies, and
+warnings so a human can verify the invoice before any delivery or accounting action.
+This application performs no external delivery or automatic accounting actions.
+
+Security & data handling
+The original input PDF is never modified.
+PDF content is never executed; only the text layer and tables are extracted.
+File-size and page-count limits are enforced; corrupted/encrypted/scanned files are rejected.
+All processing is local — no paid APIs, no external AI services, no customer data.
+Open
+
+Thought for 7 minutes and 15 seconds
+
+Now the implementation report. Let me run the tests one final time to capture the actual result output for the report, and get a final file listing. Then write the implementation report. Let me capture the *** output and file tree.
+
+Now let me capture the final test run and file inventory for the implementation report.
+
+
+Ran commands
+1
+
+Thought for 2 seconds
+
+All 31 tests pass. Now let me write the implementation report with all 10 required items, clearly distinguishing implemented/tested/demonstrated/not implemented. Let me also compute the SHA-256 of the original baseline for the report (the BEFORE manifest). I already have BASELINE-SHA256-BEFORE.txt. Let me write the comprehensive implementation report.
+
+All 31 tests pass. Now the final implementation report covering all 10 required items.
+
+Wrote
+afc-development/invoice-v1-work/IMPLEMENTATION-REPORT.md
+211 lines
+open
+AFC Invoice Processor V1 — Implementation Report
+MD
+AFC Invoice Processor V1 — Implementation Report
+Stage 1: Single-Invoice End-to-End Implementation
+Date: 2026-12-06
+Role: Senior Python Engineer
+Reporting to: Managing Director, AI Freelance Corporation (AFC)
+Status: Stage 1 delivered — working, tested, demonstrated. Not production-ready.
+
+1. What was implemented
+A complete, working single-invoice PDF processing application (afc_invoice package)
+that accepts one English-language digital PDF supplier invoice and produces
+extracted information, structured JSON, deterministic financial validation, an Excel
+workbook, and a PENDING_HUMAN_REVIEW status. The pipeline is:
+
+PDF ingestion → deterministic extraction → Decimal financial validation → JSON + Excel export → human-review status.
+
+Components (all new, logically separated from the existing AFC transcription runtime):
+
+Module	Responsibility
+afc_invoice/models.py	Pydantic data models; Decimal money fields; explicit field statuses (EXTRACTED/MISSING/AMBIGUOUS/NOT_APPLICABLE); ProcessingConfig (limits, rounding policy, tolerance).
+afc_invoice/pdf_ingest.py	Secure PDF validation (extension, %PDF- header, pypdf parse, size/page limits, encrypted rejection), text + table extraction via pdfplumber, scanned/insufficient-text detection. Never executes PDF content; never modifies the input.
+afc_invoice/extraction.py	Deterministic, label-driven field extraction (supplier, invoice no., dates, currency, PO, totals, line items via ruled-table parsing). No LLM; no invented values; evidence retained. Handles ISO/word/numeric dates; zero-rated items; percent tax rates.
+afc_invoice/validation.py	Decimal-only financial checks: line arithmetic, subtotal, discount, VAT, total, amount-due. Configurable tolerance (default AED 0.01). Reads tax rates from the invoice (never assumes 5%). Never alters extracted values.
+afc_invoice/export_json.py	JSON export with documented schema; money as decimal strings.
+afc_invoice/export_excel.py	3-sheet Excel workbook (Invoice Summary, Line Items, Validation) with formatting, frozen headers, currency formats, and formula-injection protection.
+afc_invoice/processing.py	End-to-end pipeline orchestration.
+afc_invoice/cli.py + __main__.py	CLI: python -m afc_invoice process <pdf> --output <dir>; concise summary; non-zero exit codes for failures.
+fixtures/generate_fixtures.py	Synthetic invoice PDF generator (reportlab) with recorded ground truth.
+tests/	31 pytest tests across ingestion, extraction, validation, export, CLI.
+2. Exact location of the development copy
+text
+
+/home/user/afc-development/invoice-v1-work
+Contains: source (afc_invoice/), preserved AFC baseline (afc/), tests (tests/),
+fixtures (fixtures/), demonstration outputs (output/demo/), requirements.txt,
+README.md, and this report.
+
+Environment note: the task referenced an existing repository at
+~/afc-development/workspace. That path is the owner's WSL2 machine and is not
+present in this execution environment (consistent with the Stage 1 environment
+verification). The authoritative AFC source — the frozen, hash-verified v2.3.3
+baseline at /home/user/afc-audit-v2.3.3/ — was used as the preserved original.
+It was copied into invoice-v1-work/afc/ (untouched) and its integrity was
+verified before and after implementation (see §9–§10).
+
+3. Files created and modified
+Created (new invoice application — all under invoice-v1-work/):
+
+afc_invoice/__init__.py, __main__.py, cli.py, models.py, pdf_ingest.py,
+extraction.py, validation.py, export_json.py, export_excel.py, processing.py
+tests/conftest.py, test_ingest.py, test_extraction.py, test_validation.py,
+test_export.py, test_cli.py
+fixtures/generate_fixtures.py, fixtures/ground_truth.json, 9 fixture PDFs
+output/demo/invoice_standard.json, output/demo/invoice_standard.xlsx
+requirements.txt, README.md, IMPLEMENTATION-REPORT.md
+Modified: none. The existing AFC baseline (afc/) and its migrations/security
+architecture were not modified. No existing files were deleted, overwritten, or
+renamed.
+
+4. Dependencies installed and their versions
+Installed into a new isolated virtual environment at
+invoice-v1-work/.venv (Python 3.13.18). No packages were installed into any
+shared/existing environment.
+
+Package	Version	Purpose
+pdfplumber	0.11.11	PDF text + table extraction (runtime)
+pypdf	7.3.0	PDF structure validation (runtime)
+openpyxl	3.1.5	Excel export (runtime)
+pydantic	2.14.4	Data models/validation (runtime)
+reportlab	5.1.3	Synthetic fixture PDF generation (test only)
+pytest	9.2.0	Test runner (test only)
+Transitive (auto-resolved): pdfminer.six 20260107, pypdfium2 5.15.2, Pillow 13.0.0,
+cffi 2.1.1, charset-normalizer 3.5.3, cryptography 51.0.1, et-xmlfile 2.0.0,
+pycparser 3.12, packaging 26.4, pluggy 1.7.0, iniconfig 2.3.1, Pygments 2.21.0.
+
+5. Commands used to run the application
+Bash
+
+cd /home/user/afc-development/invoice-v1-work
+source .venv/bin/activate
+
+# Process one invoice
+python -m afc_invoice process fixtures/invoice_standard.pdf --output output/demo
+
+# Run the test suite
+python -m pytest tests/ -v
+
+# Regenerate fixtures (if needed)
+python fixtures/generate_fixtures.py
+6. Tests executed and actual results
+31 tests executed, 31 passed (python -m pytest tests/ -v, Python 3.13.18,
+pytest 9.2.0). Coverage:
+
+Ingestion (7): valid PDF extraction; corrupted PDF rejected; image-only PDF
+reported unsupported; wrong extension rejected; missing file rejected; file-size
+limit enforced; original input preserved.
+Extraction (6): standard invoice fields; standard line items; 5% VAT invoice;
+zero-rated invoice; missing invoice number → MISSING (no invented value);
+ambiguous date → AMBIGUOUS (and due-date 31/01 → EXTRACTED); no values invented.
+Validation (7): balanced invoice passes all checks; wrong total FAILs; wrong
+VAT FAILs; zero-rated lines validate + flagged; missing VAT skipped (not invented);
+tolerance boundary (0.01 pass / 0.02 fail); extracted values not mutated.
+Export (6): JSON valid + schema-compliant; JSON required keys; Excel 3 sheets +
+content; Excel currency formatting; sanitize_cell prefixes dangerous text; Excel
+formula-injection blocked (malicious =HYPERLINK(...) / =SUM(A1:A9) stored as
+literal text, data_type == "s").
+CLI (4): standard invoice exit 0 + outputs; corrupted exit 2; image-only exit 2;
+--version.
+7. End-to-end demonstration results
+Fixture: fixtures/invoice_standard.pdf (synthetic, known ground truth).
+Command: python -m afc_invoice process fixtures/invoice_standard.pdf --output output/demo
+Exit code: 0
+
+Independent expected-value calculation (Decimal): subtotal 310.00, discount 5.00,
+VAT 15.25, total 320.25, amount_due 320.25.
+
+Application output matched exactly: subtotal 310.00, VAT 15.25, total 320.25,
+amount_due 320.25. Validation: 8 pass, 0 fail, 0 skipped, 0 warning.
+
+Files generated and verified by reopening:
+
+JSON — valid, schema-compliant; review_status = PENDING_HUMAN_REVIEW; all
+required keys present; money values as decimal strings; 3 line items; 8 validation
+checks.
+Excel — 3 sheets (Invoice Summary / Line Items / Validation); correct supplier,
+invoice number, currency, totals; line items with qty/price/discount/tax rate/tax
+amount/line total; validation checks with PASS results; frozen header rows (A2);
+currency number format applied.
+8. Known limitations
+Single invoice per operation — no batch/multi-invoice processing.
+Digital PDFs only — scanned/image-only PDFs are detected and reported
+unsupported (no OCR). This is by design for Stage 1.
+English-language, AED demonstration currency — other languages/currencies are
+not specifically handled (currency code is detected if present).
+Deterministic extraction only — no LLM. Label-driven parsing works well for
+clearly-labelled invoices (as in the fixtures) but may mark complex/unlabelled
+invoices as MISSING/AMBIGUOUS. This is the honest, non-inventive behaviour.
+Table extraction relies on ruled tables; unruled tables fall back to text-line
+parsing.
+No external delivery, no accounting actions, no autonomous verification —
+human review is always required (PENDING_HUMAN_REVIEW).
+Not production-ready — no authentication, no multi-user concurrency, no
+persistent state, no integration with the AFC authority broker/approval chain
+(Stage 1 is a standalone processor).
+9. Whether the original AFC workspace remained unchanged
+Yes — unchanged.
+
+The frozen v2.3.3 baseline (the preserved AFC source) was not a Git working
+tree (extracted from a tarball; no .git), so Git status was recorded as
+"not a repository" and full SHA-256 hashes were recorded instead (§10).
+A full SHA-256 manifest of the baseline was recorded before implementation
+(afc-development/BASELINE-SHA256-BEFORE.txt, 140 files).
+After implementation, the baseline was re-hashed: all 140 file hashes identical
+before/after (zero differences), and the 43-file SOURCE-TEST-HASHES-FINAL-R2.txt
+inventory re-verified with 0 mismatches.
+All implementation/testing occurred inside the isolated copy
+(invoice-v1-work/). The original baseline was only read, never modified.
+No migrations, security architecture, configs, or shared virtual environment were
+changed.
+10. SHA-256 verification results for the original baseline
+43-file source/test inventory (SOURCE-TEST-HASHES-FINAL-R2.txt): re-verified
+after implementation — 0 mismatches.
+Full baseline manifest (140 files, BASELINE-SHA256-BEFORE.txt): byte-identical
+before and after implementation — 0 differences.
+The preserved copy inside invoice-v1-work/afc/ was also verified against the same
+43-file inventory — 0 mismatches.
+Manifest location: /home/user/afc-development/BASELINE-SHA256-BEFORE.txt.
+Status summary (implemented / tested / demonstrated / not implemented)
+Item	Status
+PDF ingestion (validate, limits, text/table extraction, scanned detection)	Implemented, tested, demonstrated
+Invoice field extraction (all required fields, explicit statuses, no invention)	Implemented, tested, demonstrated
+Deterministic financial validation (Decimal, tolerance, all checks)	Implemented, tested, demonstrated
+JSON output (documented schema, decimal strings)	Implemented, tested, demonstrated
+Excel output (3 sheets, formatting, injection protection)	Implemented, tested, demonstrated
+Human-review status (PENDING_HUMAN_REVIEW)	Implemented, tested, demonstrated
+CLI with exit codes	Implemented, tested, demonstrated
+Synthetic fixtures with ground truth	Implemented, tested
+Original workspace preservation + SHA-256 verification	Verified
+OCR / scanned PDF processing	Not implemented (detected & reported unsupported, by scope)
+LLM-assisted extraction	Not implemented (deterministic only; LLM integration documented as future option, not forced)
+Batch/multi-invoice, Arabic, multi-currency, production delivery	Not implemented (out of Stage 1 scope)
+Final objective met: a genuinely working, tested, demonstrated single-invoice
+processing application — not an architecture proposal. Not production-ready.
+
+Open
+
+Thought for 1 second
+
+All deliverables are complete. Let me do a final verification of the complete deliverable structure and present the key files. Let me verify the final state of the project and present the implementation report and README. Let me do a final sanity check — run the CLI once more cleanly and confirm the deliverables are all in place. Actually, I've already verified everything. Let me present the key deliverables to the user. Let me present the implementation report (the main deliverable) and mention the README. Let me also do a final quick check that everything is in place. Actually, let me present the files. The main deliverables: README.md and IMPLEMENTATION-REPORT.md. Let me present the implementation report first since it's the comprehensive deliverable, then mention README. Let me present both. Actually present_file shows one at a time. Let me present the implementation report (the comprehensive final report the MD asked for in §10), and mention the README and the code. Let me present the implementation report.
+
+All deliverables are complete and verified. Let me present the final report.
+
+
+Thought for 1 second
+
+The implementation is complete. Let me provide the final summary to the MD covering all 10 report items. The deliverable is presented. Let me give a concise final summary.
+
+Stage 1 Complete — Working Invoice Processor Delivered
+Managing Director — the application is built, tested, and demonstrated. Not an architecture proposal.
+
+Deliverables (all under /home/user/afc-development/invoice-v1-work/)
+afc_invoice/ — the working application (9 modules, ~1,110 lines): PDF ingestion, deterministic extraction, Decimal validation, JSON + Excel export, human-review status, CLI.
+tests/ — 31 pytest tests.
+fixtures/ — 9 synthetic invoice PDFs + ground truth.
+output/demo/ — demonstration JSON + Excel.
+README.md (non-developer install/usage), requirements.txt, IMPLEMENTATION-REPORT.md.
+What was implemented & verified
+Pipeline: PDF ingestion → deterministic extraction → Decimal financial validation → JSON + Excel → PENDING_HUMAN_REVIEW. No LLM, no paid APIs, no invented values; scanned PDFs detected and reported unsupported rather than processed inaccurately.
+
+Tests: 31 executed, 31 passed. Covers all 9 required scenarios (standard AED, 5% VAT, zero-rated, missing invoice number, ambiguous date, wrong total, wrong VAT, corrupted PDF, image-only PDF), plus independent monetary calculation, Excel reopen-verification, JSON schema compliance, and formula-injection protection (malicious =SUM(...)/=HYPERLINK(...) stored as literal text).
+
+End-to-end demonstration: python -m afc_invoice process fixtures/invoice_standard.pdf --output output/demo → exit 0. Independent expected values (subtotal 310.00, discount 5.00, VAT 15.25, total 320.25) matched the application exactly; validation 8 pass / 0 fail; JSON valid with PENDING_HUMAN_REVIEW; Excel has 3 correctly-formatted sheets with frozen headers.
+
+Safety & integrity
+The original AFC source (frozen v2.3.3 baseline — the authoritative repository content, since ~/afc-development/workspace is the owner's WSL2 path and not present in this environment) was copied untouched into invoice-v1-work/afc/.
+All 140 baseline file hashes identical before and after implementation; 43-file inventory 0 mismatches. Original never modified — no migrations, security architecture, or shared venv touched.
+Isolated venv created for this project only; packages installed there exclusively.
+Status (honestly distinguished)
+Implemented / tested / demonstrated	PDF ingestion, extraction (all fields + statuses), Decimal validation, JSON, Excel, human-review status, CLI, fixtures, preservation verification.
+Not implemented (by scope)	OCR/scanned processing, LLM extraction (deterministic only), batch/multi-invoice, Arabic/multi-currency, production delivery.
+Not production-ready. Known limitations are documented in the report (single-invoice, digital English PDFs, AED, deterministic label-driven extraction, no auth/persistence/broker integration).
+
+The two key files are openable: the implementation report (presented) and the README (
+README.md
+) with non-developer instructions.
+
+
