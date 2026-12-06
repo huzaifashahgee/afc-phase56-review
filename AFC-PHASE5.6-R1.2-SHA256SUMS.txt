@@ -1,0 +1,20 @@
+AFC Phase 5.6 — R1.2 SHA-256 Manifest
+=======================================
+Project: AFC — Phase 5.6 Synthetic Pilot Design
+Revision: R1.2 — Final Consolidated Correction Round
+Date: 2026-12-06
+Mode: DOCUMENTATION CORRECTIONS ONLY — no pilot executed, no code written, no Drive/GitHub changes.
+
+This manifest contains the actual SHA-256 hashes of all six R1.2 Markdown deliverables.
+Format: <SHA-256>  <filename>   (compatible with the `sha256sum -c` verification command)
+
+b02dadb663dce243b42f6f34d293b3c5f6b0ab2d6de8bb0ba5796c0cf57307db  AFC-PHASE5.6-SYNTHETIC-PILOT-DESIGN-R1.2.md
+7a0295e7d15ffee670015bd1601e5f37c8e9858195c112aff2db327002ab6bc5  AFC-PHASE5.6-DATASET-AND-GROUND-TRUTH-SPECIFICATION-R1.2.md
+cb956160e4d1ce1d12250f7d6d167ecec8aae29f5aef23af57ff3bc269ffe0ad  AFC-PHASE5.6-PILOT-ACCEPTANCE-CRITERIA-R1.2.md
+855615884bca130ba01ded9cf1e97ff25c755bad534a58b068f7d0c770d785bd  AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN-R1.2.md
+37656e863187d620253690fe65508cbcfb1ede6dc68e23fe46682647ef1b8db4  AFC-PHASE5.6-R1.2-CORRECTION-LOG.md
+75d04a2db13713a3e0fdb3596682a5c3c6d7ba88c5b646828f4d81d6358cc353  AFC-PHASE5.6-R1.2-CROSS-DOCUMENT-CONSISTENCY-MATRIX.md
+
+Verification: run `sha256sum -c AFC-PHASE5.6-R1.2-SHA256SUMS.txt` in the directory containing these files.
+
+Note: The four R1.1 original documents are preserved unchanged and are NOT part of this manifest.
