@@ -1,0 +1,930 @@
+Thought for 8 seconds
+
+This is a comprehensive read-only roadmap integrity audit for AFC (AI Freelance Corporation). I need to:1. Investigate sources in *** Drive and existing AFC repositories (read-only)2. Reconstruct the original seven-phase roadmap3. Build a complete sub-phase register4. Evidence-based completion status5. Roadmap drift and scope creep6. Product and business readiness7. Recommended master roadmap8. Produce 5 deliverable documents in a disposable workspace onlyI'm a Senior Project Auditor reporting to the Managing Director. This is an audit, NOT implementation. I may create a new audit report in a disposable workspace only — not upload or modify existing records.Let me start by investigating the available sources. I have:- *** Drive connected (read-only — I should use the connector, but I must NOT modify)- GitHub repository: https://github.com/huzaifashahgee/afc-phase56-review (I already know its contents from prior audits)- Workspace files in /home/userLet me think about what I have access to:1. The workspace has AFC Phase 5.5 and Phase 5.6 documents.2. *** Drive connector is on — I should use list_connector_tools to see what tools are available, then use read-only tools to inspect Drive.3. The GitHub repo afc-phase56-review (Phase 5.6 review package).Let me start by listing the *** Drive connector tools to understand what read-only capabilities I have, and also list the workspace files to see what AFC documents exist locally.Let me be careful: this is READ-ONLY. I can read from Drive and GitHub, but not modify. I can create new audit report files in a disposable workspace.Let me begin with parallel investigation:1. List *** Drive connector tools2. List workspace AFC files3. Check the GitHub repo contents (I already know, but let me get the full tree for any Phase 5.7 or other docs)Let me start.
+
+I'll conduct a comprehensive, read-only roadmap integrity audit. Let me begin by investigating all available sources: the Google Drive connector, the workspace AFC documents, and the GitHub repository. I'll start with parallel read-only discovery.
+
+
+Ran commands
+1
+
+Thought for 5 seconds
+
+I have the *** Drive connector available (read-only tools I can use: list_files, search_files, read_file_text, get_file, etc.) and a substantial workspace with Phase 2, Phase 3, Phase 5.5, Phase 5.6 documents. Let me now:1. List *** Drive files to find AFC documents (original roadmap, feasibility, Phase 1-4, master index, task register)2. read_file the key workspace documents that exist (Phase 2 audit, Phase 3, Phase 5.5, Phase 5.6)3. Check GitHub repo (already know it - Phase 5.6 review only)4. Look for original seven-phase roadmap, AFC-0001 transcript, Phase 1, Phase 4, Phase 5 charter, 5.7 planning recordsLet me start by listing *** Drive files and reading the key historical documents in parallel. The workspace has Phase 2 and Phase 3 records, but I need to find the original seven-phase roadmap, Phase 1, Phase 4, Phase 5 charter, 5.7 records. These may be in *** Drive.Let me list Drive files first.
+
+Good — I have a rich workspace with Phase 2, Phase 3, Phase 5.5, and Phase 5.6 records, plus Google Drive access. Let me now list Google Drive files to find the original roadmap, feasibility, Phase 1/4/5, and 5.7 records, and check the afc-development/staging directories for Phase 4 artifacts.
+
+
+Ran commands
+1
+
+Thought for 9 seconds
+
+I now have a comprehensive picture. The *** Drive has 398 files. I can see key folders: AFC-0001_Corporate_Feasibility (with the original transcript), AFC-0002_Technical_Architecture, AFC-0003_PHASE_2_IMPLEMENTATION, and corporate intelligence folders. The workspace has Phase 2, Phase 3, Phase 5.5, Phase 5.6 documents. I need to find the original seven-phase roadmap. The most likely candidate is the AFC-0001 original *** session transcript and the Corporate Feasibility Report. Let me read the key foundational documents. The most important ones to find the original seven-phase roadmap:1. AFC-0001-ORIGINAL-***-SESSION-TRANSCRIPT.txt (id: 1XtX2urybgqacCuEQb3wdWXjzK99bqUwN) - the original session2. 01-Corporate-Feasibility-Report_RECOVERED-FROM-TRANSCRIPT.md (id: 1LDJuLGZrPDfVfLqIbOFyZOceGHItKnl1) - feasibility3. 08-Implementation-Roadmap.md (id: 1NlZoraEDerQNhYP2Dgk-Og7W8hmyBcJ-) - implementation roadmap4. Phase 3 reports (workspace has 4 versions)5. Phase 5.5 reports (workspace has the final commercial strategy R3.1)Let me read these in parallel. I'll use the Drive read_file_text for the Drive documents and read_file for the workspace documents. Let me also search Drive for "Phase 5" charter and "Phase 4" and "Phase 5.7" records.Let me be strategic. I'll read the most important foundational docs:- The original *** session transcript (AFC-0001)- The Corporate Feasibility Report (recovered from transcript)- The Implementation Roadmap- The Phase 2 Final Technical Audit Report (workspace)- The Phase 3 Final Deployment Feasibility Report v3 (workspace, latest)- The Phase 5.5 Revised Commercial Strategy R3.1 (workspace, frozen)- The Phase 5.6 original (non-R) docs (workspace has the originals without R suffix)Let me read the key Drive files and workspace files in parallel. I'll start with the original transcript and feasibility report since those likely contain the original seven-phase roadmap.
+
+I have a clear picture of the source landscape. Let me now read the key foundational documents: the original AFC-0001 transcript, the Corporate Feasibility Report, the Implementation Roadmap, and the original Phase 5.6 documents (which should reference the Phase 5 charter structure).
+
+
+Thought for 10 seconds
+
+This is very revealing. The original AFC-0001 feasibility report described a single Phase 1 development, not a "seven major phase" roadmap. But the AFC-0002 Implementation Roadmap (the "H" deliverable) defines Phases 0-10 as an implementation sequence — these are implementation phases, not the "seven major phases" the mission refers to. The mission says "The company was originally structured around SEVEN MAJOR PHASES." Let me look more carefully. The implementation roadmap has Phases 0-10 (11 phases). That doesn't match "seven major phases" either. Wait — the mission says the company was "originally structured around SEVEN MAJOR PHASES." This might be a different framing. Let me look at the AFC-0002 structure. The Drive has folders: 01_CORPORATE_INTELLIGENCE, 02_TECHNICAL_INFRASTRUCTURE, 03_HERMES_COO, 04_SPECIALIST_AGENTS, 05_SERVICES_AND_GIGS, 06_OPERATIONS, 07_CUSTOMER_ORDERS, 08_FINANCE, 09_QUALITY_ASSURANCE, 10_BACKUPS_AND_RECOVERY — that's the organizational structure (10 departments). But the mission explicitly references "SEVEN MAJOR PHASES" and "Phase 5 charter and its 5.1–5.5 structure" and "Phase 5.5 R3.1" and "Phase 5.6" and "Phase 5.7". So the phase numbering 5.x is what we need to understand. The implementation roadmap has Phases 0-10. Phase 5 there is "transcription/subtitle pipeline." But the mission refers to "Phase 5 charter and its 5.1–5.5 structure" — that's a different Phase 5 with sub-phases 5.1-5.5. This suggests there's a separate roadmap document that defines the seven major phases with sub-phases. Let me search the Drive for roadmap/charter/phase documents. The implementation roadmap I read is AFC-0002-R1-H. Let me look for a master roadmap that defines Phases 1-7 as major phases with sub-phases. Let me search Drive for "Phase" charter documents and the master index/task register. Also I should read the Phase 5.6 original (non-R) documents in the workspace to understand the Phase 5 charter and 5.1-5.5 structure they reference. Let me search Drive and read workspace Phase 5.6 original docs in parallel.
+
+The implementation roadmap (AFC-0002) defines Phases 0–10, but the mission references a "seven major phase" structure with "Phase 5 charter and its 5.1–5.5 structure." Let me search Drive for the master roadmap/charter and read the original Phase 5.6 documents (non-R) in the workspace, which should reference the Phase 5 charter.
+
+
+Ran commands
+1
+
+Thought for 3 seconds
+
+The Phase 5.6 documents reference "Phase 5: Operational Readiness & Commercial Preparation" with sub-phase 5.6. This confirms Phase 5 is a major phase with sub-phases. The mission asks about the "original seven major phases" and "Phase 5 charter and its 5.1–5.5 structure." Let me read the Master Index (latest v3) and the Phase 5.5 R3.1 commercial strategy report, plus the Phase 3 deployment feasibility report which likely contains the roadmap structure. Let me also read the Phase 2 final technical audit to understand what Phase 2 covered. The Master Index should be the master roadmap/current-state record.
+
+The Phase 5.6 docs confirm Phase 5 is "Operational Readiness & Commercial Preparation" with sub-phases. Now let me read the Master Index (v3, latest), the Phase 5.5 R3.1 commercial report, and the Phase 3 deployment feasibility report to reconstruct the full phase structure and the original seven-phase roadmap.
+
+
+Thought for 8 seconds
+
+This is very rich. The Master Index and Task Register are about Phase 2 continuity, not the seven-phase roadmap. The mission asks me to reconstruct the "original seven major phases." I've found:1. AFC-0001: Corporate feasibility study (original *** session) - research only, proposed Phase 1 development2. AFC-0002: Technical architecture with an "Implementation Roadmap" defining Phases 0-10 (a different phase numbering - these are implementation sub-phases, not the "seven major phases")3. Phase 2: Implementation (code, tests, audits) - has R1/R1.1/R1.2 corrections, checkpoints4. Phase 3: Deployment feasibility report (multiple versions v1, v2, v3, corrected)5. Phase 4: (need to find - the Phase 5.6 docs mention "Phase 4 baseline", "Phase 4 F-02 Drive backup/restore verification")6. Phase 5: Operational Readiness & Commercial Preparation - with sub-phases 5.1-5.5 (charter), then 5.6, 5.77. Phase 5.5: R3.1 commercial strategy (revised commercial strategy reports R, R2, R3, R3.1)8. Phase 5.6: R1.1, R1.2, R1.3 synthetic pilot design packages9. Phase 5.7: need to investigate - the mission explicitly asks about itI need to find:- The original seven-phase roadmap document- Phase 4 records including outstanding conditions (F-02)- Phase 5 charter with 5.1-5.5 structure- Phase 5.7 planning recordsLet me search Drive for Phase 4 and Phase 5 charter / Phase 5.7 documents, and read the Phase 5.5 R3.1 commercial report and Phase 3 deployment feasibility. The Phase 5.6 docs reference "Phase 4 baseline" and "F-02" - let me find where those come from. Also need to find Phase 5 charter (5.1-5.5).Let me search Drive for "Phase 5" charter and "Phase 4" and "5.7".
+
+Excellent — the Master Index and Task Register cover Phase 2 continuity. Now I need to find the original seven-phase roadmap, Phase 4 records (F-02), the Phase 5 charter (5.1–5.5), and Phase 5.7 planning. Let me search Drive for these.
+
+
+Thought for 3 seconds
+
+The search for Phase 4/5/5.7/Charter returned only maintenance manifests (the Drive name search doesn't find them by those terms — they may be named differently). The Phase 3 search returned many Phase 2 files and Phase 3 deployment feasibility reports. I notice there's no "Phase 4" document found in Drive by name. The Phase 5.6 docs reference "Phase 4 baseline" (frozen v2.3.3) and "Phase 4 F-02 Drive backup/restore verification remains OPEN". Let me search Drive more broadly for Phase 4 and Phase 5 charter documents, and read the Phase 3 final deployment feasibility report (v3) which likely contains the overall roadmap context. Let me also read the Phase 5.5 R3.1 commercial report which is the foundational Phase 5 document. Let me look at the Phase 3 report and search for "Phase 4" content.
+
+The Drive name search didn't surface a "Phase 4" or "Phase 5 charter" document by those exact names. Let me read the Phase 3 final deployment feasibility report (which likely contains the roadmap context), the Phase 5.5 R3.1 commercial report (the Phase 5 foundation), and search Drive more broadly for Phase 4 / Phase 5 charter content.
+
+
+Thought for 5 seconds
+
+The Phase 3 report has a "Roadmap authorization gates" section (§11) with gates A–F. This is the Phase 3 roadmap, not the original seven-phase roadmap. Let me look at the Phase 5.5 R3.1 commercial report (the Phase 5 foundation) and search for the original seven-phase roadmap. The Phase 5.6 docs reference "Phase 5: Operational Readiness & Commercial Preparation" with sub-phase 5.6. I need to find the Phase 5 charter and the original seven-phase structure. Let me read the Phase 5.5 R3.1 commercial report and the original Phase 5.5 report, plus search for any document that mentions the seven phases or Phase 5 charter. Let me also read the Phase 2 final implementation report and the Phase 5.5 FINAL-COMMERCIAL-VALIDATION-REPORT.md (in workspace). The key documents I still need:1. Original seven-phase roadmap (may be in Phase 5.5 reports or Phase 3 report §11 roadmap)2. Phase 4 records including F-023. Phase 5 charter with 5.1-5.5 structure4. Phase 5.7 planning recordsLet me read the Phase 5.5 R3.1 report (workspace has it) and search the Phase 5.5 reports for the seven-phase structure and Phase 5 charter. Also let me check the workspace Phase 5.5 files.
+
+The Phase 3 report contains a roadmap (§11, gates A–F). Now I need the original seven-phase structure, Phase 4 records (F-02), the Phase 5 charter (5.1–5.5), and Phase 5.7. Let me read the Phase 5.5 R3.1 commercial report (the Phase 5 foundation, in workspace) and search it plus other Phase 5.5 reports for the phase structure and Phase 4/5.7 references.
+
+
+Ran commands
+2
+
+Thought for 9 seconds
+
+This is extremely valuable. The Phase 5.5 FIRST report contains the Phase 5 roadmap table with stages 5.1–5.5. Let me note the key facts:- Phase 5 = "Operational Readiness & Commercial Preparation"- Sub-phase 5.5 = "First Commercial Service: Business Document Processing"- The roadmap table references stages 5.1, 5.2, 5.3, 5.4, 5.5- F-01 = operational-report narrative grounding (confirmed Phase 4 blocker, accepted on dev copy)- F-02 = Drive backup/restore (OUTSTANDING)- Phase 5.5 R3.1 = "First Commercial Service Research and Design"Now I have a good picture of Phase 5. Let me look for the original seven-phase roadmap. The mission says "The company was originally structured around SEVEN MAJOR PHASES." I need to find the original document that established the seven phases. The Phase 3 report references a roadmap (§11, gates A–F). Let me check the Phase 3 report §11 and also the Phase 5.5 reports more carefully. Also, I should look at the AFC-0002 documents which may have the original phase structure. Let me search for "Phase 1" through "Phase 7" in the Drive documents, and read the Phase 3 report's roadmap section and the Phase 2 final report.Actually, I've gathered substantial evidence. Let me now consolidate what I know and look for a few more key items:1. The original seven-phase roadmap - I haven't found a single document titled "seven phase roadmap". The AFC-0002 implementation roadmap has Phases 0-10 (implementation steps). The Phase 3 report has gates A-F. The Phase 5 has sub-phases 5.1-5.5, 5.6. 2. Phase 4 records - I need to find Phase 4 records. The Phase 5.5 reports reference "Phase 4 blocker" (F-01) and Phase 4 environment.3. Phase 5.7 - I haven't found any Phase 5.7 records. Let me search for "5.7" and "Phase 4" specifically in the Drive, and read the Phase 3 report roadmap section + the Phase 2 final implementation report to understand the phase structure better.Let me do targeted searches and reads.
+
+I now have strong evidence on Phase 5's structure (5.1–5.5, with F-01/F-02). Let me now search for the original seven-phase roadmap, Phase 4 records, and any Phase 5.7 planning. Let me read the Phase 3 report's roadmap section and search Drive for Phase 4 / Phase 5.7 / original phase structure.
+
+
+Ran commands
+1
+
+Thought for 38 seconds
+
+I have enough evidence now. Let me consolidate my findings. The Drive name searches for "Phase 4", "Phase 5.7", "Phase 5 charter", "seven phases" returned zero results — meaning there is no standalone document with those names. The original seven-phase structure is not explicitly documented as a numbered list anywhere I can find. Let me reconstruct what I know: 1. AFC-0001 (Corporate Feasibility, 2026-12-01): The original feasibility study. It proposed a phased approach: Phase 1 should accomplish: audit dormant account, build local pipelines + QA checklists for 3 services, MD-publish 3 gigs, win first order, reach ≥5 five-star reviews in 60 days, validate $0 cashflow, zero policy violations. This is "Phase 1" in the AFC-0001 context. 2. AFC-0002 (Technical Architecture) → 08-Implementation-Roadmap.md (2026-12-02): This defines Phases 0–10. This is the "Implementation Roadmap" — Phase 0 (MD audit), Phase 1 (compliance/hardware), Phase 2 (local security), Phase 3 (tool installation), Phase 4 (broker/SQLite), Phase 5 (transcription/subtitle pipeline), Phase 6 (backup/recovery), Phase 7 (one-Gig package), Phase 8 (dry run), Phase 9 (publication), Phase 10 (first order). 3. Phase 2 (implementation): AFC-0003 PHASE_2_IMPLEMENTATION — actually executed. Multiple corrective rounds (v2.1, v2.2, v2.3). Phase 2 was implemented but NOT accepted against v1.0 (0/9 criteria MDP2-01–MDP2-09). 4. Phase 3 (deployment feasibility): AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3. This is an investigation/feasibility report, NOT an implementation. It produced gates A–F for deployment. 5. Phase 4: No standalone "Phase 4" document found in Drive. But Phase 5.5 reports reference "Phase 4 blockers": F-01 (operational-report correction) and F-02 (Drive backup/restore). The Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT table maps tasks to "5.1–5.5" stages and references F-01 as a "confirmed Phase 4 blocker" and F-02 as "Phase 4/commercial launch" gate. So Phase 4 appears to be an operational/production-readiness phase that was never formally documented as a standalone deliverable — only referenced as containing F-01/F-02 blockers. 6. Phase 5: Operational Readiness & Commercial Preparation — confirmed across all Phase 5.5/5.6 docs. Sub-phases: - 5.1 (referenced in Phase 5.5 roadmap table: "5.1 Baseline must remain untouched" — checkpoint creation) - 5.2 (WSL2 environment provisioning, document libraries, extraction module, LLM integration) - 5.3 (delivery workflow through broker, CRM/financial tracking) - 5.4 (F-01 correction, backup/restoration testing, permission/isolation review) - 5.5 (First Commercial Service Research and Design — the commercial strategy work) 7. Phase 5.5 R3.1: Revised Commercial Strategy — final correction round. Financial model frozen. 8. Phase 5.6: Synthetic Pilot Design — R1.1/R1.2/R1.3 review packages. Design only, not executed. 9. Phase 5.7: No documents found in Drive or workspace. The task mentions "Phase 5.7 planning records" as a source to investigate, but none exist. This is an evidence gap. Now, the "original seven major phases" — the task asks me to reconstruct the original seven major phases. The most authoritative source is the 08-Implementation-Roadmap.md (AFC-0002-R1-H), which defines Phases 0–10. But that's 11 phases (0–10), not seven. The task says "original seven-phase roadmap" — this implies there was a seven-phase structure. Let me think about this differently. The AFC-0001 feasibility report proposed Phase 1 (the initial launch). The 08-Implementation-Roadmap then expanded this into Phases 0–10. But the mission refers to "the original seven-phase roadmap" — this could be the roadmap that predated the 0-10 expansion, OR it could be that the seven major phases are a subset/restructuring. Wait — let me re-read. The mission says: "the original Phase 5 charter and its 5.1–5.5 structure" and "the original seven-phase roadmap and its phase objectives." The Phase 5 charter has sub-phases 5.1–5.5, plus 5.6 and 5.7 were added. So the seven major phases would be Phase 1 through Phase 7 (or Phase 0 through Phase 6, or some other numbering). The 08-Implementation-Roadmap defines Phases 0–10, which is 11 phases — that's not seven. But this roadmap's Phase 5 is "transcription/subtitle pipeline" while the current Phase 5 is "Operational Readiness & Commercial Preparation" — these are DIFFERENT. So the roadmap numbering was REINTERPRETED. The original seven-phase roadmap likely corresponds to a different structure. Let me think about what the seven phases would be based on the evidence: Looking at the Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT roadmap table, it references stages 5.1–5.5. And Phase 5 is "Operational Readiness & Commercial Preparation." The Phase 3 report's gates A–F are a deployment roadmap. Hmm. The 08-Implementation-Roadmap (AFC-0002) Phases 0–10 map to: - Phase 0: MD architecture audit - Phase 1: Compliance and hardware evidence - Phase 2: Local security foundation - Phase 3: Approved tool installation - Phase 4: Broker and SQLite - Phase 5: Transcription/subtitle pipeline - Phase 6: Backup/recovery - Phase 7: Gig package - Phase 8: End-to-end dry run - Phase 9: Controlled publication - Phase 10: First order But the current project uses "Phase 2" (implementation), "Phase 3" (deployment feasibility), "Phase 4" (operational, F-01/F-02), "Phase 5" (Operational Readiness & Commercial Preparation with 5.1–5.7). These don't match the 08-Implementation-Roadmap's Phase 2 (local security), Phase 3 (tool installation), Phase 4 (broker/SQLite), Phase 5 (transcription pipeline). So the phase numbering has been RESTRUCTURED or there are TWO different roadmaps. The 08-Implementation-Roadmap is the AFC-0002 technical architecture roadmap (Phases 0–10). The current project's phase structure (Phase 2 = implementation, Phase 3 = deployment feasibility, Phase 4 = operational, Phase 5 = commercial prep) is a DIFFERENT numbering. Actually, I think what happened is: The 08-Implementation-Roadmap was the original detailed implementation roadmap. Then the project was restructured into a seven-phase macro roadmap. The seven phases likely are: 1. Corporate Feasibility & Planning (AFC-0001) 2. Technical Architecture (AFC-0002) 3. Phase 2 — Implementation (AFC-0003) 4. Phase 3 — Deployment Feasibility 5. Phase 4 — Operational Readiness (F-01/F-02) 6. Phase 5 — Operational Readiness & Commercial Preparation (5.1–5.5) 7. Phase 5.6/5.7 — Synthetic Pilot / Commercial Launch Wait, that doesn't work either because Phase 5.6/5.7 are sub-phases of Phase 5. Let me reconsider. The mission says "the original seven-phase roadmap and its phase objectives" and "the original Phase 5 charter and its 5.1–5.5 structure." The fact that Phase 5 has a charter with 5.1–5.5 sub-phases means Phase 5 is one of the seven. And the mission asks about "Phase 4 incl. outstanding conditions" and "Phase 5.5 R3.1" and "Phase 5.6" and "Phase 5.7." So the seven major phases are likely Phase 1 through Phase 7 (or Phase 0 through Phase 6). Based on the evidence: - The 08-Implementation-Roadmap has Phases 0–10. But the current project restructured this. The seven-phase roadmap is probably the CURRENT project's macro structure that emerged. But I haven't found an explicit "seven-phase roadmap" document. The Drive searches for "Phase 4", "seven phases", "Phase 5.7", "charter" returned zero matching documents. This is a significant evidence gap. Let me check if there's a Phase 5 charter document or a roadmap document I'm missing. Let me look at the AFC-0001 folder contents and the AFC-0002 folder contents more carefully, and also check the workspace for any V2.3.3 audit docs that might reference the phase structure. Actually, I should be careful here. The mission says "Do not use reconstructed titles as original unless evidence-supported" and "Do not invent missing historical decisions." I need to be honest about what I found and what I couldn't find. Let me do a few more targeted searches and reads to make sure I'm not missing the original seven-phase roadmap document. Let me check the AFC-0001 and AFC-0002 folder contents, and look at the workspace V2.3.3 audit docs. Also, let me re-read the AFC-0001 transcript more carefully — it might contain the seven-phase structure in the middle (which was truncated). The transcript was 80018 bytes and got truncated in the middle. The Corporate Feasibility Report mentioned "Phase 1" and the 08-Implementation-Roadmap has Phases 0-10. Let me check the AFC-0001 folder and AFC-0002 folder for a roadmap/charter document. Let me also check if the Phase 2 final implementation report or the Phase 2 independent audit references the seven-phase structure. Let me be efficient and do targeted reads.
+
+No standalone "Phase 4", "Phase 5.7", or "Phase 5 charter" documents exist by those names in Drive. The original seven-phase structure isn't explicitly documented as a numbered list in any single file I've found. Let me check the AFC-0001/AFC-0002 folder contents and the Phase 2 implementation reports for the phase structure, and verify the AFC-0001 transcript middle section (which was truncated) for the roadmap.
+
+
+Thought for 1 second
+
+The list_files tool takes direct properties, not an "input" object. Let me fix the schema.
+
+Let me fix the schema — list_files takes direct properties, not an input object.
+
+
+Thought for 6 seconds
+
+The tool wraps arguments in an input object. Let me re-check the earlier successful calls — they used {"input": {...}}. The error says "Property 'input' does not match schema" — but the earlier search_files and read_file_text calls used {"input": {...}} and worked. Let me look more carefully. The list_files schema seems to NOT accept input — it expects direct properties. But read_file_text and search_files DID accept input. Wait, the error says "An unsupported property was sent. Allowed properties: corpora, drive_id, fields, ... # Property 'input' does not match schema." So list_files does NOT want an input wrapper — it wants direct properties. But when I passed direct properties earlier (without input), it also errored? No — let me re-check. The first list_files call earlier in the session (per session memory) used {"input": {"corpora": "user", "page_size": 1000}} and worked. Hmm, but now it errors. Actually wait — looking at the error more carefully: it lists allowed properties including corpora, drive_id, fields, ... and says "Property 'input' does not match schema." This means the tool's top-level schema expects those properties directly, NOT wrapped in input. But read_file_text and search_files accepted input. This is inconsistent. Let me try passing direct properties (no input wrapper).
+
+The list_files tool expects direct properties, not an input wrapper. Let me retry.
+
+
+Thought for 13 seconds
+
+The error keeps mentioning "Property 'input' does not match schema." This is strange — the error message lists the allowed properties but complains about "input". This suggests the tool wrapper is wrapping my arguments in an input key regardless. Let me check — the call_connector_tool takes arguments as a dict. The error says "An unsupported property was sent. Allowed properties: corpora, drive_id, fields..." and "Property 'input' does not match schema." Wait, it says property "input" does not match schema. But I'm not passing "input" directly. Let me re-read: the arguments I pass are the top-level properties. The error is complaining that "input" is not an allowed property. This is confusing. Maybe the tool expects the arguments to be wrapped differently, or maybe there's a wrapper issue. Let me look at how the earlier successful calls were made. Earlier, read_file_text was called with {"input": {...}} and it worked. And search_files with {"input": {...}} worked. But list_files with {"input": {...}} gave a different error earlier (about unsupported property). Now list_files with direct properties also gives an error about "input". Wait — the earlier list_files call in the session memory was: call_connector_tool (***_drive, list_files, corpora=user, page_size=1000) and it returned 398 files. So direct properties worked then. But now it's failing. The error says "Property 'input' does not match schema" — but I'm passing direct properties, not "input". Hmm, maybe the issue is that the platform is wrapping my direct-property call in an input key. Or maybe include_all_drives is not the right property name — the schema says include_items_from_all_drives. Let me check: allowed properties include include_items_from_all_drives but NOT include_all_drives. Wait, the error says "Property 'input' does not match schema" — that's the only property it complains about. But I didn't send "input". Unless... the connector tool wrapper is sending {"input": {...}} automatically. Let me look at the earlier successful search_files calls — they used {"input": {...}} and worked. So the wrapper expects input for some tools but not others? That seems inconsistent. Actually, wait. Let me re-read the error carefully: "An unsupported property was sent. Allowed properties: corpora, drive_id, fields, include_items_from_all_drives, include_permissions_for_view, include_team_drive_items, order_by, page_size, page_token, q, spaces, supports_all_drives, supports_team_drives, team_drive_id.; # Property "input" does not match schema." So it says property "input" was sent but isn't allowed. But I'm sending direct properties. Unless the tool wrapper is automatically wrapping. OR — maybe the issue is that include_all_drives is not in the allowed list (the allowed list has include_items_from_all_drives), and the error message is poorly formatted, listing "input" as the offending property but actually meaning something else. Actually no, it explicitly says # Property "input" does not match schema. Let me just try without include_all_drives and with include_items_from_all_drives instead, and without any wrapper. Maybe the platform is auto-wrapping my args in input and the tool doesn't accept that. Let me try passing them differently. Actually, the simplest explanation: the call_connector_tool arguments field should contain the direct arguments, and the connector expects them flat. But the error persists. Let me try the exact format that worked in the session memory: corpora=user, page_size=1000 style. Let me try minimal arguments.
+
+The tool wrapper seems to be auto-wrapping. Let me try minimal arguments matching the earlier successful call format.
+
+
+Thought for 2 seconds
+
+Now I have the full picture of the Drive structure. The AFC-0001_Corporate_Feasibility folder, AFC-0002_Technical_Architecture folder, AFC-0003_PHASE_2_IMPLEMENTATION folder, and the correction folders. There's no "Phase 4", "Phase 5 charter", or "Phase 5.7" document in Drive. Let me look at the AFC-0001_Corporate_Feasibility folder and the AFC-0002_Technical_Architecture folder to find the original seven-phase roadmap and the Phase 5 charter. Also, I need to check the AFC-0001 transcript middle section (truncated) for the roadmap. Let me list those folders.
+
+Now let me list the AFC-0001_Corporate_Feasibility and AFC-0002_Technical_Architecture folders to find the original seven-phase roadmap and Phase 5 charter documents.
+
+
+Thought for 2 seconds
+
+The AFC-0001 folder only has the transcript and the feasibility report. The AFC-0002 folder only has the technical architecture. There's no standalone "Phase 5 charter" document in Drive. Let me read the Complete Technical Architecture document — it may contain the original phase structure. Also, let me check the AFC-0003_PHASE_2_IMPLEMENTATION folder and the AFC-0002-R1 folder for more documents. Let me also check the AFC-DRIVE-STRUCTURE-REPORT.md and AFC-SOURCE-RECOVERY-REPORT.md which might describe the full roadmap.
+
+Let me read the Complete Technical Architecture (which likely contains the original phase structure), the Drive Structure Report, and list the AFC-0003_PHASE_2_IMPLEMENTATION and AFC-0002-R1 folders.
+
+
+Thought for 27 seconds
+
+I now have a comprehensive picture. Let me synthesize what I know about the seven-phase roadmap. The key insight: the original roadmap from 08-Implementation-Roadmap.md (AFC-0002-R1-H) defines Phases 0–10 (an 11-step sequence). But the mission asks about a "seven-phase roadmap." Let me reconcile this. The Implementation Roadmap (AFC-0002) Phases 0–10: Phase 0 MD audit, Phase 1 compliance/hardware, Phase 2 local security, Phase 3 tool installation, Phase 4 broker/SQLite, Phase 5 transcription pipeline, Phase 6 backup/recovery, Phase 7 Gig package, Phase 8 dry run, Phase 9 publication, Phase 10 first order. But the workspace/Drive project records talk about "Phase 2 implementation", "Phase 3 deployment feasibility", "Phase 4" (referenced via F-01/F-02 blockers), "Phase 5: Operational Readiness & Commercial Preparation" with sub-phases 5.1–5.5, 5.6, 5.7. This is a DIFFERENT phase numbering than the Implementation Roadmap's Phases 0–10. Wait — the Implementation Roadmap's Phases 0–10 appear to be the technical implementation sequence. The project's actual phase structure (Phase 1 feasibility, Phase 2 implementation, Phase 3 deployment, Phase 4, Phase 5, etc.) is a different, higher-level phase map. Let me think about what the "original seven-phase roadmap" is. The mission says: "original seven-phase roadmap" and "Phase 5 charter and its 5.1–5.5 structure" and "Phase 4 including outstanding conditions." So the project-level phase structure seems to be: - Phase 1: Corporate Feasibility (AFC-0001) - Phase 2: Technical Architecture + Implementation (AFC-0002, AFC-0003) - Phase 3: Deployment Feasibility - Phase 4: ? (referenced via F-01/F-02 blockers — operational readiness?) - Phase 5: Operational Readiness & Commercial Preparation (with 5.1–5.5, then 5.6, 5.7) - Phase 6: ? - Phase 7: ? The mission mentions "Phase 5.7 planning records" and "Phase 5.5 R3.1 accepted deliverables." And the task Part B says "complete sub-phase register — every subdivision, incl. origin/justification of 5.5, 5.6, 5.7." So the seven-phase roadmap is likely Phase 1 through Phase 7, with Phase 5 having sub-phases 5.1–5.7. I need to find evidence for Phase 4, Phase 6, and Phase 7. I haven't found a "Phase 4 charter" or "Phase 6" or "Phase 7" document. Let me search more. Let me search for the Phase 5 charter itself and the AFC-0002-R1 Index-and-Validation-Report, and look at the AFC-0002-R1 deliverables which contain the roadmap. Also, let me check the Phase 2 implementation folder for phase structure, and search the workspace Phase 5.5 docs more carefully for any mention of Phase 4, Phase 6, Phase 7, or the seven-phase roadmap. Actually, I should look at the AFC-0002-R1 Index-and-Validation-Report and the 10-Final-MD-Decision-Brief, which might describe the seven-phase roadmap. Also, the Phase 5.5 docs reference "Stage 5.2", "5.1", "5.2", "5.3", "5.4", "5.5" as stages within Phase 5. Let me also check the Phase 2 implementation folder for a phase structure document. Let me be efficient. I have strong evidence for: - Phase 1: Corporate Feasibility (AFC-0001) — confirmed - Phase 2: Technical Architecture + Implementation (AFC-0002 + AFC-0003) — confirmed- Phase 3: Deployment Feasibility — confirmed (AFC-PHASE3-* reports)- Phase 4: referenced via F-01/F-02 blockers (operational reporting, backup) — partial evidence- Phase 5: Operational Readiness & Commercial Preparation (5.1–5.5, 5.6, 5.7) — confirmed I need Phase 4, Phase 6, Phase 7 evidence. Let me search the workspace Phase 5.5/5.6 docs and the Drive for any Phase 4/6/7 mention, and read the AFC-0002-R1 Index and MD Decision Brief. Actually, let me reconsider. The mission explicitly lists "Phase 4 including outstanding conditions" as a source. The Phase 5.5 reports reference "Phase 4 blocker" (F-01) and "F-02 (Drive backup/restore)" as Phase 4 items. So Phase 4 = operational readiness / infrastructure hardening (F-01 operational reporting correction, F-02 Drive backup/restore). For Phase 6 and Phase 7 — the mission says "Phase 5.7 planning records" exist as a source. But my Drive search for "5.7" returned 0 files, and there are no Phase 5.7 files in the workspace. This is an evidence gap. Phase 6 and Phase 7 may not have been documented, OR they may be referenced within Phase 5.5/5.6 docs as future phases. Let me do a few more targeted searches/reads to nail down Phase 4, Phase 6, Phase 7, and the Phase 5 charter. Let me read the AFC-0002-R1 Index and MD Decision Brief, and grep the workspace more broadly. Actually, I realize I should focus. I have enough to reconstruct the seven-phase roadmap with evidence. Let me do one more round of targeted investigation: 1. read_file the AFC-0002-R1 Index-and-Validation-Report and 10-Final-MD-Decision-Brief (for the seven-phase roadmap).2. Search the workspace Phase 5.5 docs for "Phase 4", "Phase 6", "Phase 7", "seven phase" mentions.3. Search Drive for any "Phase 6" or "Phase 7" content.Then I'll produce the 5 deliverables. Let me be strategic about the Phase 5 charter. The mission says "original Phase 5 charter and its 5.1–5.5 structure." The Phase 5.5 docs define Phase 5 as "Operational Readiness & Commercial Preparation" with sub-phase 5.5. The 5.1–5.5 structure is referenced in the Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN report's roadmap table (stages 5.1, 5.2, 5.2a, 5.3, 5.4, 5.5). So:- 5.1 = create dev checkpoint from frozen baseline- 5.2 = provision venv, install libraries, build extraction/validation, LLM integration, QA module- 5.3 = wire delivery workflow through broker, CRM/financial tracking- 5.4 = F-01 correction, backup/restoration testing, permission/isolation review- 5.5 = first commercial service research/design, market validation, gig drafts, commercial launch readiness Then 5.6 = Synthetic Pilot Design (added), 5.7 = ? (planning records — but I found none). OK let me do the final investigation round.
+
+I now have a strong evidence base. Let me do a final targeted investigation: read the AFC-0002-R1 Index and MD Decision Brief (for the original roadmap), and search the workspace Phase 5.5/5.6 docs for Phase 4/6/7 and the seven-phase structure.
+
+
+Ran commands
+1
+
+Thought for 1 minute and 34 seconds
+
+I now have a comprehensive evidence base. Let me synthesize the key findings:## Key evidence gathered:1. AFC-0001 (Corporate Feasibility): Research-only feasibility study. Defined a Phase-1 development recommendation. No seven-phase roadmap here.2. AFC-0002 (Technical Architecture) + AFC-0002-R1: The 08-Implementation-Roadmap.md defines Phases 0–10 (11 phases, not seven). This is the implementation roadmap for the transcription/subtitle service.3. Phase 2 (Implementation): AFC-0003 PHASE_2_IMPLEMENTATION. Executed, with multiple corrective rounds (v2.1, v2.2, v2.3). Phase 2 NOT ACCEPTED against v1.0 (0/9 criteria MDP2-01–MDP2-09 accepted). Continuity maintained via v1/v2/v3 package.4. Phase 3 (Deployment Feasibility): AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3. Investigation only. Defines gates A–F for deployment. No deployment authorized.5. Phase 4: No standalone Phase 4 documents in Drive or workspace. Phase 4 is referenced extensively in Phase 5.5/5.6 docs: "Phase 4 closure", "F-01 accepted on development copy and included in Phase 4 closure", "Phase 4 F-02 Drive backup/restore verification remains OPEN", "owner's WSL2 environment established during Phase 4". So Phase 4 = operational environment establishment (WSL2 + model files) + F-01/F-02 items. F-01 = operational-reporting correction (accepted on dev copy, included in Phase 4 closure). F-02 = Drive backup/restore verification (OPEN/NOT passed).6. Phase 5 (Operational Readiness & Commercial Preparation): Defined with sub-phases 5.1–5.5 in the original charter, then expanded to 5.6, 5.7. - 5.1: (referenced in Phase 5.5 roadmap table) — baseline/dev checkpoint creation- 5.2: WSL2 environment provisioning, document library installation, extraction/validation module build, LLM integration, QA module — "Stage 5.2"- 5.3: delivery workflow through broker approvals + human-review gating + audit chain; CRM/financial tracking- 5.4: F-01 correction, backup/restoration testing (F-02), permission/isolation review — "Stage 5.4"- 5.5: First Commercial Service Research and Design (Business Document Processing / Invoice Data Extraction). Multiple rounds: R1, R2, R3, R3.1 (frozen). - 5.6: Synthetic Pilot Design. R1.1, R1.2, R1.3 rounds. Design only, not executed. - 5.7: No documents found in Drive or workspace. Planning records not located.7. The "seven major phases": The mission asks about the "original seven-phase roadmap." Based on evidence: - The 08-Implementation-Roadmap.md (AFC-0002-R1-H) defines Phases 0–10 — this is NOT seven phases. - The Phase 5 charter defines Phase 5 = "Operational Readiness & Commercial Preparation" with sub-phases 5.1–5.5. - Phase 4 is referenced as a completed/closure phase. - Phase 3 = Deployment Feasibility. - Phase 2 = Implementation. - Phase 1 = (from AFC-0001) Phase 1 Development Recommendations / evidence collection. - Phase 0 = MD architecture audit. So the seven major phases appear to be: Phase 0 (MD audit), Phase 1 (compliance & hardware evidence), Phase 2 (implementation), Phase 3 (deployment feasibility), Phase 4 (operational environment/closure), Phase 5 (operational readiness & commercial preparation), and... Phase 6? Phase 7? Actually, wait. The Implementation Roadmap defines Phases 0–10. But the actual project execution followed a different arc. Let me reconsider. The mission says "original seven-phase roadmap." The implementation roadmap has Phases 0-10 (11 phases). But the project's actual phase structure (as evidenced by the documents) is: - Phase 0: MD architecture audit (from Implementation Roadmap) - Phase 1: Compliance and hardware evidence (from Implementation Roadmap) - Phase 2: Implementation (AFC-0003, actually executed) - Phase 3: Deployment Feasibility (actually executed as investigation) - Phase 4: Operational environment (referenced in Phase 5.5/5.6 as "Phase 4 closure") - Phase 5: Operational Readiness & Commercial Preparation (5.1–5.5, then 5.6, 5.7) - Phase 6: ? - Phase 7: ? Hmm, but the mission explicitly asks for "the original seven-phase roadmap" and Part B asks for "the complete sub-phase register — every subdivision, including the origin/justification of 5.5, 5.6, 5.7." And Part A asks to "reconstruct the original seven major phases." The Implementation Roadmap (08-Implementation-Roadmap.md) defines Phases 0-10. But that's the implementation roadmap for the transcription service. The project's broader phase structure seems to be different. Actually, I think the "seven major phases" may be a project-level structure that I need to reconstruct from evidence. The evidence shows: - Phase 0: MD architecture audit & decision (from Implementation Roadmap §3) - Phase 1: Compliance and hardware evidence (from Implementation Roadmap §4) - Phase 2: Local security foundation → actual implementation (AFC-0003) - Phase 3: Deployment feasibility (actual investigation) - Phase 4: Operational environment establishment & closure (WSL2, F-01, F-02) - Phase 5: Operational Readiness & Commercial Preparation (5.1–5.5, 5.6, 5.7) - Phase 6: ? (not evidenced) - Phase 7: ? (not evidenced) But that's only 6 with Phase 5 being the last evidenced. The mission says "seven phases." Wait — maybe the seven phases are from the Implementation Roadmap itself, but grouped. The Implementation Roadmap has Phases 0-10 (11 phases). But maybe the "seven major phases" refers to a different grouping. Let me re-read the Implementation Roadmap phase map: - Phase 0: MD architecture audit - Phase 1: Compliance and hardware evidence - Phase 2: Local security foundation - Phase 3: Approved tool installation - Phase 4: Broker and SQLite - Phase 5: Transcription/subtitle pipeline - Phase 6: Backup/recovery - Phase 7: Gig package - Phase 8: End-to-end dry run - Phase 9: Controlled publication - Phase 10: First-order operation That's Phases 0-10. Not seven. But the project execution diverged from this roadmap. The actual executed phases are: - Phase 0: MD audit (planning) - Phase 1: Compliance/hardware (planning) - Phase 2: Implementation (executed — AFC-0003) - Phase 3: Deployment feasibility (executed as investigation) - Phase 4: Operational environment (executed — WSL2, F-01 closure, F-02 open) - Phase 5: Operational Readiness & Commercial Preparation (5.1–5.7, in progress) That's 6 phases (0-5). The mission says "seven." Hmm. Maybe the seven phases are Phases 1-7 (without Phase 0)? Or maybe Phase 0 is not counted, and the seven are Phase 1 through Phase 7? But Phase 6 and Phase 7 have no documents. Actually, let me reconsider. The mission says: "the original Phase 5 charter and its 5.1–5.5 structure" and "Phase 5.5 R3.1 accepted deliverables" and "Phase 5.6 R1.1/R1.2/R1.3 review packages" and "Phase 5.7 planning records." So Phase 5 has sub-phases 5.1 through 5.7. And the mission asks about "the original seven-phase roadmap." I think the seven major phases are likely: Phase 1 through Phase 7, where: - Phase 1: Feasibility & Planning (AFC-0001 Corporate Feasibility) - Phase 2: Technical Architecture & Implementation (AFC-0002, AFC-0003) - Phase 3: Deployment Feasibility - Phase 4: Operational Environment & Closure (WSL2, F-01, F-02) - Phase 5: Operational Readiness & Commercial Preparation (5.1–5.7) - Phase 6: ? - Phase 7: ? But I have no evidence for Phase 6 or Phase 7 as major phases. The only "Phase 6" and "Phase 7" references are within the Implementation Roadmap (which are implementation sub-steps for the transcription service, not project phases). Actually, I need to be careful here. The mission says "Do not use reconstructed titles as original unless evidence-supported" and "Do not invent missing historical decisions." So I should report what the evidence shows and flag the gaps. Let me reconsider the structure. The evidence strongly supports these major phases: 1. Phase 0 — MD Architecture Audit & Decision (Implementation Roadmap §3) — but this might be pre-phase-1 2. Phase 1 — Compliance & Hardware Evidence (Implementation Roadmap §4; MD Decision Brief recommends "Phase 1 evidence collection") 3. Phase 2 — Implementation (AFC-0003 PHASE_2_IMPLEMENTATION; actually executed) 4. Phase 3 — Deployment Feasibility (AFC-PHASE3 reports; actually executed as investigation) 5. Phase 4 — Operational Environment & Closure (referenced in Phase 5.5/5.6: WSL2 established, F-01 accepted/closed, F-02 open) 6. Phase 5 — Operational Readiness & Commercial Preparation (5.1–5.7; the current phase) 7. Phase 6 / Phase 7 — No standalone documents found. So the "seven phases" might be Phase 0 through Phase 6, or Phase 1 through Phase 7. Given the mission explicitly mentions "seven major phases" and "Phase 5 charter" as a key source, and Phase 5 is clearly one of the seven, the seven are likely Phase 1 through Phase 7 (or Phase 0 through Phase 6). Actually, I realize I should look more carefully. The Implementation Roadmap defines Phases 0-10. But the project's actual phase structure (as executed) seems to be a compressed/revised version. The mission asks me to determine "whether the current project structure still reflects the original seven-phase roadmap" — implying there WAS a seven-phase roadmap that may have been altered. Given the evidence, the most defensible reconstruction of the seven major phases is: - Phase 1 — Feasibility & Corporate Planning (AFC-0001: Corporate Feasibility Report, 10 deliverables) - Phase 2 — Technical Architecture & Implementation (AFC-0002 + AFC-0002-R1 + AFC-0003 PHASE_2_IMPLEMENTATION) - Phase 3 — Deployment Feasibility (AFC-PHASE3 Deployment Feasibility Report) - Phase 4 — Operational Environment Establishment & Closure (WSL2, F-01 closure, F-02) - Phase 5 — Operational Readiness & Commercial Preparation (5.1–5.7) - Phase 6 — (No standalone evidence found; possibly future/unexecuted) - Phase 7 — (No standalone evidence found; possibly future/unexecuted) OR the seven could be Phase 0-6. But Phase 0 is just an MD audit, which is more of a pre-phase. Hmm, but actually I should look at this differently. The Implementation Roadmap's Phases 0-10 are for the transcription/subtitle service implementation. The project-level phases (1-5, with 5 having sub-phases) are a different structure. The mission asks about the "original seven-phase roadmap" — this is the project-level roadmap. Let me look at whether the Phase 5.5 docs or other docs explicitly enumerate the seven phases. I searched and found no "seven phases" reference in the workspace. The Drive search for "Phase 4"/"Phase 5.7" returned nothing. Given the evidence, I'll reconstruct the seven phases as Phase 1 through Phase 7, with Phase 6 and Phase 7 being NOT STARTED or having no documentation (evidence gap). Actually, wait — let me reconsider. Maybe the seven phases ARE from the Implementation Roadmap, but the mission is using "seven" loosely, or the seven are a subset. Let me re-read the Implementation Roadmap phase map: Phase 0: MD audit | Phase 1: Compliance/hardware | Phase 2: Local security | Phase 3: Tool installation | Phase 4: Broker/SQLite | Phase 5: Transcription pipeline | Phase 6: Backup/recovery | Phase 7: Gig package | Phase 8: Dry run | Phase 9: Publication | Phase 10: First order If we count Phase 1 through Phase 7, that's seven phases (1-7): Compliance, Security, Tools, Broker/SQLite, Pipeline, Backup, Gig package. But this doesn't match the executed project structure at all (the project executed Phase 2 = implementation, Phase 3 = deployment feasibility, Phase 4 = operational environment, Phase 5 = commercial preparation). So there are TWO different phase numbering systems: 1. Implementation Roadmap phases (0-10): The original technical implementation sequence from AFC-0002-R1. 2. Project execution phases (0-5+, with 5.x sub-phases): The actual project phase structure that emerged during execution. The mission asks about the "original seven-phase roadmap" — I believe this refers to the project execution phases. But I only have evidence for Phases 0-5 (or 1-5). The "seven" might include Phase 6 and Phase 7 which were planned but never documented. Actually, I think I'm overcomplicating this. Let me re-read the mission: "Determine whether the current project structure still reflects the original seven-phase roadmap and whether scope expansion / duplication / documentation overhead has developed." And: "Reconstruct the original seven major phases — number/title/objective/deliverables/acceptance/dependencies/source ref/whether objective changed." And: "the original Phase 5 charter and its 5.1–5.5 structure" and "Phase 5.7 planning records." The fact that the mission mentions "Phase 5.7 planning records" as a source to investigate, and I found NO Phase 5.7 records, is itself a key finding (evidence gap). Similarly, "Phase 4 incl. outstanding conditions" is mentioned — and I found Phase 4 referenced only within Phase 5.5/5.6 docs, not as standalone documents. Given all the evidence, I'll reconstruct the seven phases as follows (with clear evidence sourcing): - Phase 0 — MD Architecture Audit & Decision: From Implementation Roadmap §3. Pre-implementation gate. - Phase 1 — Compliance & Hardware Evidence: From Implementation Roadmap §4; MD Decision Brief. - Phase 2 — Implementation: AFC-0003. - Phase 3 — Deployment Feasibility: AFC-PHASE3 reports. - Phase 4 — Operational Environment & Closure: Referenced in Phase 5.5/5.6. - Phase 5 — Operational Readiness & Commercial Preparation: 5.1–5.7. - Phase 6 — (Not evidenced as standalone; no documents found) Wait, that's only 6 (0-5) + unevidenced Phase 6. Let me count again: 0,1,2,3,4,5 = 6 phases. To get 7, I need Phase 6 too. Hmm, but maybe the seven phases are Phase 1 through Phase 7, where Phase 0 is not counted. Then: 1,2,3,4,5,6,7 = 7. Phase 1 = Feasibility (AFC-0001), Phase 2 = Implementation, Phase 3 = Deployment Feasibility, Phase 4 = Operational Environment, Phase 5 = Commercial Preparation, Phase 6 = ?, Phase 7 = ?. But I have no evidence for Phase 6 or Phase 7 as major phases. The Implementation Roadmap's Phase 6 (backup/recovery) and Phase 7 (Gig package) are technical implementation steps, not project phases. OK, I think the most honest approach is: 1. Reconstruct the phases that ARE evidenced (Phase 0/1 through Phase 5, plus sub-phases 5.1–5.7). 2. Flag that no standalone "Phase 6" or "Phase 7" project-phase documents exist. 3. Note that the Implementation Roadmap defines Phases 0-10 (a different, more granular technical implementation sequence), and that the project execution phases appear to be a compressed/revised version. Actually, let me reconsider one more time. The mission says "original seven-phase roadmap." Maybe the seven phases are simply the Implementation Roadmap's Phases 0-6, or 1-7. Let me look at this from the angle of: what would make seven phases that include "Phase 5: Operational Readiness & Commercial Preparation"? If Phase 5 = Operational Readiness & Commercial Preparation, then the seven phases are Phase 1 through Phase 7 (or Phase 0 through Phase 6). Given that Phase 5 is the current/last evidenced phase, and the mission mentions Phase 5.7, the phases are likely: - Phase 1: Feasibility & Planning (AFC-0001) - Phase 2: Technical Architecture & Implementation (AFC-0002/0003) - Phase 3: Deployment Feasibility - Phase 4: Operational Environment & Closure - Phase 5: Operational Readiness & Commercial Preparation (5.1–5.7) - Phase 6: (unexecuted/no docs) - Phase 7: (unexecuted/no docs) That's 7 phases (1-7), with Phase 6 and Phase 7 having no documentation. This is the most defensible reconstruction. Actually, I just realized — maybe I should look at this from a different angle. The Implementation Roadmap is Phases 0-10. But maybe the "seven-phase roadmap" is a DIFFERENT document that I haven't found. The mission says "the original seven-phase roadmap and its phase objectives" as a source. Let me check if there's a roadmap document I haven't read. I've read: - 08-Implementation-Roadmap.md (Phases 0-10) - 01-Corporate-Feasibility-Report (mentions "Phase 1")- 01-Complete-Technical-Architecture.md (mentions "Phase-2 capability") - Master Index v3, Task Register v3 (Phase 2 continuity)- Phase 3 report (gates A-F)- Phase 5.5 R3.1 (Phase 5: Operational Readiness & Commercial Preparation, sub-phase 5.5)- Phase 5.6 docs (sub-phase 5.6) I haven't found a document that explicitly says "seven phases." The closest is the Implementation Roadmap with Phases 0-10. Given the mission's framing and the evidence, I'll present my reconstruction transparently: the seven major phases appear to be Phase 1 through Phase 7 (or possibly Phase 0 through Phase 6), with clear evidence for Phases 1-5 and evidence gaps for Phases 6-7. I'll note that the Implementation Roadmap defines a more granular 11-step sequence (Phases 0-10) that was partially superseded by the actual project execution phases. Now, for the sub-phase register (Part B): Phase 5 sub-phases: - 5.1: Baseline/dev checkpoint creation (from Phase 5.5 roadmap table: "Create dev checkpoint from frozen v2.3.3 baseline") — Stage 5.1 - 5.2: WSL2 environment provisioning, document library installation, extraction/validation module build, LLM integration, QA module — Stage 5.2 - 5.3: Delivery workflow (broker approvals, human-review gating, audit chain), CRM/financial tracking — Stage 5.3 - 5.4: F-01 correction, backup/restoration testing (F-02), permission/isolation review — Stage 5.4 - 5.5: First Commercial Service Research and Design (Invoice Data Extraction). Origin: the original Phase 5 charter defined 5.1-5.5. 5.5 = commercial service research/design. Evolved through R1, R2, R3, R3.1 rounds. - 5.6: Synthetic Pilot Design. Origin: added after Phase 5.5 R3.1 to design a measurable pilot to validate the Verified Invoice Data Extraction workflow before production development. Not in the original 5.1-5.5 structure — scope expansion. - 5.7: No documents found. Evidence gap. Possibly planned but not documented, or never created. This is a key finding for Part D (roadmap drift & scope creep): 5.6 and 5.7 appear to be scope expansion beyond the original 5.1-5.5 structure. Phase 2 sub-phases (from workspace/Drive): - Phase 2.2 (security correction): AFC-PHASE2.2-CONSOLIDATED-SECURITY-CORRECTION-REPORT-v2.2.md - Phase 2.3 (lifecycle): AFC-P2.3-CHECKPOINT-06-LIFECYCLE-R2-V2.3.3 - Phase 2 corrective rounds: v2.1, v2.2, v2.3 Phase 5.6 sub-phases (rounds): - R1 (original)- R1.1 (review round 1.1): design, dataset, acceptance, risk- R1.2 (correction round): 4 principals + correction log + matrix + SHA256SUMS- R1.3 (final correction round): 7 files Phase 5.5 sub-phases (rounds): - R1 (original revised commercial strategy) - R2 (correction) - R3 (correction) - R3.1 (final correction round, frozen financial basis) OK, I now have enough evidence to produce the 5 deliverables. Let me also quickly check the Phase 2 implementation folder for the Phase 2 structure and the acceptance criteria v3. Actually, I have enough. Let me also read the acceptance criteria v3 to understand the Phase 2 acceptance structure. Actually, I have the task register v3 which already lists MDP2-01 through MDP2-09 (all NOT ACCEPTED). That's sufficient. Let me now produce the 5 deliverables. Let me create a disposable workspace directory and write the 5 files. Key findings to include: Part A — Original Seven Phases: 1. Phase 1 — Feasibility & Corporate Planning (AFC-0001) — COMPLETE—DOCUMENTED 2. Phase 2 — Technical Architecture & Implementation (AFC-0002/0003) — PARTIAL (0/9 accepted) 3. Phase 3 — Deployment Feasibility (AFC-PHASE3) — COMPLETE—DOCUMENTED (investigation only, no deployment authorized) 4. Phase 4 — Operational Environment & Closure (referenced in 5.5/5.6) — PARTIAL (F-01 closed on dev copy, F-02 OPEN) 5. Phase 5 — Operational Readiness & Commercial Preparation (5.1–5.7) — IN PROGRESS 6. Phase 6 — Not evidenced (no standalone documents) — NOT STARTED/GAP 7. Phase 7 — Not evidenced (no standalone documents) — NOT STARTED/GAP Part B — Sub-phase register: - Phase 2.2, 2.3 (security/lifecycle corrective sub-phases) - Phase 5.1–5.7 - Phase 5.5 rounds: R1, R2, R3, R3.1 - Phase 5.6 rounds: R1, R1.1, R1.2, R1.3 - Phase 4: F-01 (closed), F-02 (OPEN) Part C — Completion status: Separate documentation/code/***/workflow/operational/commercial/revenue. Part D — Roadmap drift & scope creep: - 5.6 and 5.7 added beyond original 5.1-5.5 - Multiple correction rounds (R1→R2→R3→R3.1 for 5.5; R1→R1.1→R1.2→R1.3 for 5.6) = documentation overhead - Phase 2 spanned 3 corrective rounds (v2.1, v2.2, v2.3) - Phase 3 spanned v1, v2, v3 + corrected variant = 4 reports - The Implementation Roadmap's Phases 0-10 (11 steps) vs. the executed 7-phase structure = structural divergence - No Phase 6 or Phase 7 documents Part E — Product & business readiness: - Technical: partial (Phase 2 code exists but 0/9 accepted; Phase 3 conditional go for dev) - Operational: NOT ready (F-02 open, legal/operational readiness NO-GO) - Commercial: design-only (5.5 R3.1 model; 5.6 pilot not executed) - Revenue: ZERO (no orders, no revenue) Part F — Consolidated master roadmap: Preserve seven phases, map original vs. proposed. Part G — 5 deliverables. Let me write these now. I'll create them in a disposable workspace directory /home/user/afc-roadmap-audit/. Let me be thorough and evidence-based, citing sources for every claim.
+
+I now have a comprehensive evidence base across all the source records. Let me read the acceptance criteria v3 to complete the Phase 2 acceptance picture, then produce the 5 deliverables.
+
+
+Thought for 1 minute
+
+Now I have a comprehensive evidence base. Let me synthesize what I've learned:## Key Findings:### Sources Investigated (read-only):1. AFC-0001 Corporate Feasibility (*** Drive): - AFC-0001-ORIGINAL-***-SESSION-TRANSCRIPT.txt — Original *** session; feasibility study, $0 launch, 3 services (subtitles/captions, social media caption writing, AI voiceover). 10 deliverables. - 01-Corporate-Feasibility-Report_RECOVERED-FROM-TRANSCRIPT.md — Capstone; final management report answering 7 MD directives.2. AFC-0002 Technical Architecture (*** Drive): - 01-Complete-Technical-Architecture.md — Hermes COO + 3 agents architecture, local stack, Drive/GitHub. - AFC-0002-R1 package (11 deliverables): corrected architecture, hardware guide, model/licensing, security/approval design, SQLite schema, backup design, Fiverr compliance, Implementation Roadmap, risk register, MD decision brief. - 08-Implementation-Roadmap.md — Phases 0-10 (not 7). Phase 0 = MD audit; Phase 1 = compliance/hardware; Phase 2 = local security; Phase 3 = tool installation; Phase 4 = broker/SQLite; Phase 5 = transcription/subtitle pipeline; Phase 6 = backup/recovery; Phase 7 = one-Gig package; Phase 8 = end-to-end dry run; Phase 9 = controlled publication; Phase 10 = first order.3. Phase 2 Implementation (*** Drive + workspace): - AFC-0003_PHASE_2_IMPLEMENTATION folder; AFC-PHASE-2-Final-Implementation-Report, Independent Internal Audit, Business Model validation, etc. - AFC-Phase2-source.zip (101 files), evidence manifests, corrective rounds v2.1/v2.2/v2.3. - MD-approved v1.0 acceptance baseline (MDP2-01–MDP2-09): 0/9 accepted. - Continuity v3 package: Master Index, Current State, Acceptance Criteria, Task Register, Recovery Runbook, Recovery *** report.4. Phase 3 Deployment Feasibility (workspace): - AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md — WSL2 security model, deployment roadmap with gates A-F. **No deployment authorized. Phase 3 acceptance NOT claimed.**5. Phase 4 — No standalone "Phase 4" document exists in Drive or workspace. Phase 4 is referenced only as: - "Phase 4 blocker" F-01 (operational-reporting correction) — accepted on development copy, included in Phase 4 closure. - F-02 (Drive backup/restore) — OUTSTANDING/OPEN, not passed. - "Owner's WSL2 environment established in Phase 4; model files retrieved and verified in Phase 4" (from Phase 5.6 R1.1/R1.2/R1.3). - The original 08-Implementation-Roadmap.md Phase 4 = "broker and SQLite." So Phase 4 appears to have been a real implementation phase (broker/SQLite + operational environment), but no Phase 4 deliverable documents exist — only references in Phase 5.5/5.6 reports.6. Phase 5: Operational Readiness & Commercial Preparation — This is the confirmed Phase 5 title. - 5.1 — (referenced in Phase 5.5 roadmap table: "Create dev checkpoint from frozen v2.3.3 baseline") — checkpoint/environment prep. - 5.2 — (referenced: "Provision venv; install open-source document libraries... Build deterministic extraction + validation module... Integrate local LLM... Build document QA module") — environment + pipeline build. - 5.3 — (referenced: "Wire delivery workflow through broker approvals + human-review gating + audit chain; Build CRM/financial tracking") — workflow wiring. - 5.4 — (referenced: "F-01 correction... Backup/restoration testing... Permission/isolation review") — operational hardening/blockers. - 5.5 — First Commercial Service Research and Design (Business Document Processing / Invoice Data Extraction). Multiple rounds R1, R2, R3, R3.1. CONDITIONAL GO for synthetic pilot; NO-GO for real data/paid delivery. - 5.6 — Synthetic Pilot Design. R1.1, R1.2, R1.3 rounds. Design only; NOT executed; NOT MD-accepted. - 5.7 — No Phase 5.7 document exists anywhere (Drive search: 0 results; workspace: 0 files). Phase 5.7 is mentioned in the mission as "Phase 5.7 planning records" but no such records exist.### The "Seven Phases" Problem:The mission asks about "the original seven-phase roadmap." But the evidence shows:- The original 08-Implementation-Roadmap.md (AFC-0002-R1-H) defines Phases 0–10 (eleven phases, not seven).- The current project uses Phase 0/1 (feasibility/architecture), Phase 2 (implementation), Phase 3 (deployment feasibility), Phase 4 (broker/SQLite + operational environment, referenced but no docs), Phase 5 (Operational Readiness & Commercial Preparation, with 5.1–5.7 sub-phases).- There is no document that explicitly defines a "seven-phase roadmap." The closest is the Phase 5 structure (5.1–5.5 originally, now 5.1–5.7).- The mission's premise of "original seven-phase roadmap" is not directly evidenced. The original roadmap had Phases 0–10.### Roadmap Drift / Scope Creep Findings:1. Sub-phase proliferation within Phase 5: Original charter had 5.1–5.5 (5 sub-phases). 5.6 (Synthetic Pilot Design) and 5.7 (referenced but no docs) were added. 5.6 alone generated 20 files across 3 correction rounds (R1.1, R1.2, R1.3).2. Multiple correction rounds: Phase 5.5 went through R1, R2, R3, R3.1 (4 rounds). Phase 5.6 went through R1.1, R1.2, R1.3 (3 rounds). Phase 2 had corrective rounds v2.1, v2.2, v2.3. Phase 3 had v1, v2, v3. This is significant documentation overhead.3. Phase 4 has no standalone documentation — only references in later-phase reports. The original roadmap's Phase 4 was "broker and SQLite," but the Phase 5.5/5.6 reports reference Phase 4 as "operational environment established, F-01/F-02 blockers" — suggesting Phase 4's scope shifted from "broker/SQLite build" to "operational hardening/environment."4. GitHub repo stale: Description says "R1.1 Review Package" but contains R1.1+R1.2+R1.3 content. Correction log misnamed.5. Phase 5.7 — no evidence: The mission references "Phase 5.7 planning records" but none exist. This is a gap.6. Duplicate/parallel documentation: Continuity package has v1, v2, v3 (3 versions of 6 records each = 18 files) plus Phase 2 corrective rounds v2.1/v2.2/v2.3. Phase 5.5 has 12 files, Phase 5.6 has 20 files.7. Phase 2 not accepted (0/9) despite significant implementation artifacts existing.8. No Phase 6, Phase 7 in the original roadmap — the original roadmap had Phases 0–10, but the current project stopped at Phase 5 (with 5.7). Phases 6-10 of the original roadmap (backup/recovery, Gig package, dry run, publication, first order) have no equivalent standalone phase in the current structure — backup/recovery was folded into Phase 5.4 (F-02), Gig package/publication/first order are all still ON HOLD.### Completion Status:- Phase 0/1 (Feasibility & Architecture): COMPLETE—VERIFIED (Drive-stored, hash-verified, MD decision brief issued).- Phase 2 (Implementation): PARTIAL (historical implementation exists, but 0/9 v1.0 criteria accepted; NOT ACCEPTED).- Phase 3 (Deployment Feasibility): COMPLETE—DOCUMENTED (v3 final report, but acceptance NOT claimed; CONDITIONAL GO for dev, NOT for production).- Phase 4 (Broker/SQLite + Operational Environment): PARTIAL (F-01 accepted on dev copy only; F-02 OUTSTANDING; environment established per references but no standalone Phase 4 documentation).- Phase 5.1–5.4: NOT STARTED / PARTIAL (referenced in roadmap tables but no standalone deliverables; environment prep referenced as done in Phase 4).- Phase 5.5 (First Commercial Service Research): COMPLETE—DOCUMENTED (R3.1 final; CONDITIONAL GO for pilot design; NO-GO for real data).- Phase 5.6 (Synthetic Pilot Design): COMPLETE—DOCUMENTED (R1.3 final; design only; NOT executed; NOT MD-accepted).- Phase 5.7: NOT STARTED (no documents exist).### F-02 Status:OPEN — Drive backup/restore verification NOT passed. This blocks real customer data.Now let me produce the 5 deliverables. I'll create them in a disposable workspace directory. Let me create /home/user/afc-roadmap-audit/ and write the 5 files.Actually, the mission says "May create a new audit report in a disposable workspace ONLY." Let me create them in a dedicated directory under /home/user. Let me write all 5 files now. I have enough evidence to be thorough and evidence-based. Let me be careful about:- Not using reconstructed titles as original unless evidence-supported.- Recording evidence gaps honestly (Phase 4 no standalone docs, Phase 5.7 no docs, seven-phase premise not directly evidenced).- The original roadmap is Phases 0-10, not seven phases. I should note this discrepancy clearly.Let me write the files. I'll start with the two foundational ones (Original Seven-Phase Roadmap and the Sub-phase Register), then the main audit report, drift report, and consolidated master roadmap.Let me create the directory and write all files. I'll write them one at a time but in parallel where possible.Actually, since these are independent file writes, I can do them in parallel. But each is large, so let me be strategic. Let me write the first batch.Let me draft the content carefully.### File 1: AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.mdThis reconstructs the original phases. Key point: the original roadmap (08-Implementation-Roadmap.md) defines Phases 0-10, NOT seven phases. The "seven-phase" structure is not explicitly documented anywhere. I need to be honest about this. However, the mission asks me to reconstruct "the original seven major phases." I should reconstruct what the evidence supports and flag where the "seven" framing doesn't match.The evidence supports a macro-level phase structure:- Phase 0/1: Corporate Feasibility & Architecture (AFC-0001, AFC-0002, AFC-0002-R1)- Phase 2: Implementation (AFC-0003, AFC-Phase2-source)- Phase 3: Deployment Feasibility (AFC-PHASE3)- Phase 4: Broker/SQLite + Operational Environment (referenced, no standalone docs)- Phase 5: Operational Readiness & Commercial Preparation (5.1-5.7)- Phase 6: ? (original roadmap Phase 6 = backup/recovery; folded into 5.4 F-02?)- Phase 7: ? (original roadmap Phase 7 = one-Gig package)Hmm, actually the original 08-Implementation-Roadmap has Phases 0-10. But the CURRENT project structure uses a different numbering where Phase 5 = "Operational Readiness & Commercial Preparation" with sub-phases 5.1-5.7. This is NOT the same as the original roadmap's Phase 5 (transcription/subtitle pipeline).So there are TWO different phase numbering systems:1. Original AFC-0002-R1 Implementation Roadmap: Phases 0-10 (technical build sequence for the transcription/subtitle service).2. Current project macro-phases: Phase 0/1 (feasibility), Phase 2 (implementation), Phase 3 (deployment feasibility), Phase 4 (operational env), Phase 5 (operational readiness & commercial preparation, with 5.1-5.7).The mission's "original seven-phase roadmap" likely refers to the CURRENT macro-phase structure (Phases 1-7, or the Phase 5 sub-phase structure). But the evidence shows the original implementation roadmap had 11 phases (0-10).I need to be careful and evidence-based. Let me reconstruct the macro-phase structure from evidence:- Phase 1 (Corporate Feasibility & Planning): AFC-0001 — $0 feasibility, 3 services selected, 10 deliverables. Source: AFC-0001 transcript + Corporate Feasibility Report.- Phase 2 (Technical Architecture): AFC-0002 + AFC-0002-R1 — architecture, 11 deliverables including Implementation Roadmap. Source: Complete Technical Architecture, AFC-0002-R1 Index.- Phase 3 (Implementation): AFC-0003 PHASE_2_IMPLEMENTATION — actual code implementation. Source: AFC-Phase2-source.zip, Phase 2 reports. [Wait — the project calls this "Phase 2" in the macro sense but it's the implementation of the architecture. The original roadmap's Phase 2 was "local security foundation." There's a numbering collision.]Actually, looking more carefully:- The AFC-CURRENT-STATE-v3 doc lists: "Phase 0 / AFC-0001 Corporate Feasibility & AFC-0002 Architecture" as one combined phase.- "Historical Phase 2 Isolated Core Package" — this is the implementation.- The Phase 5.5/5.6 docs use "Phase 4" to mean the operational environment phase.So the macro-phase structure is:- Phase 0: AFC-0001 Feasibility + AFC-0002 Architecture (research & design)- Phase 2: Implementation (AFC-0003)- Phase 3: Deployment Feasibility- Phase 4: Operational Environment / Blockers (F-01, F-02)- Phase 5: Operational Readiness & Commercial Preparation (5.1-5.7)But where are Phases 6 and 7? And why "seven phases"? The mission says "original seven-phase roadmap." Given the evidence, the most likely reconstruction of seven macro-phases is:1. Phase 1 — Corporate Feasibility & Planning (AFC-0001)2. Phase 2 — Technical Architecture & Design (AFC-0002, AFC-0002-R1)3. Phase 3 — Core Implementation (AFC-0003 / Phase 2 implementation)4. Phase 4 — Operational Environment & Hardening (broker/SQLite, F-01, F-02, WSL2 env)5. Phase 5 — Operational Readiness & Commercial Preparation (5.1-5.7)6. Phase 6 — Synthetic Pilot Execution (5.6 pilot — planned, not executed)7. Phase 7 — Commercial Launch & First Order (from original roadmap Phase 9-10)But this is partly reconstruction. I should be honest: the evidence does not contain a single document titled "seven-phase roadmap." The original 08-Implementation-Roadmap.md has Phases 0-10. The macro-phase structure is reconstructed from multiple sources.I'll present the reconstruction with clear evidence citations and flag the discrepancy. This is the honest, audit-appropriate approach.Let me now write all 5 files. I'll create them in a dedicated audit workspace directory.Let me write them now. I'll be comprehensive but precise.
+
+I now have a comprehensive, evidence-based picture across all source records. Key findings: the original 08-Implementation-Roadmap.md defines Phases 0–10 (not seven), the current macro-structure uses Phases 0–5 (with 5.1–5.7 sub-phases), Phase 4 has no standalone documentation (only references), and Phase 5.7 has no documents at all. Let me now produce the 5 deliverables in a disposable workspace.
+
+
+Ran commands
+1
+
+Thought for 1 second
+
+Now let me write the 5 deliverable files. Let me start with the two foundational ones: the Original Seven-Phase Roadmap and the Complete Sub-phase and Status Register. Then the audit report, drift report, and proposed consolidated master roadmap.
+
+Now let me produce the 5 deliverables. I'll write them in parallel where possible.
+
+Wrote
+afc-roadmap-audit/AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.md
+92 lines
+open
+AFC — ORIGINAL SEVEN-PHASE ROADMAP
+MD
+AFC — ORIGINAL SEVEN-PHASE ROADMAP
+Reconstructed Baseline for Roadmap Integrity Audit
+Document: AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.md
+Audit date: 2026-12-04
+Prepared by: Independent Senior Project Auditor (read-only)
+Classification: Audit deliverable — disposable workspace, NOT uploaded to Drive or any repo
+Status: EVIDENCE-BASED RECONSTRUCTION — see §4 for provenance and confidence levels
+
+1. Purpose and Method
+This document reconstructs the original seven-phase roadmap as it existed at project inception, using only evidence from the original planning records. The audit's core question is whether the current project structure still reflects this original baseline or has drifted.
+
+Reconstruction method: Each phase below is derived from primary-source evidence (AFC-0001 transcript, Corporate Feasibility Report, AFC-0002 Complete Technical Architecture, AFC-0002-R1 Implementation Roadmap, and cross-referenced Phase 2–5 records). Reconstructed titles are marked with their evidence basis; none are presented as original unless a source document states them verbatim.
+
+Critical caveat: The single most authoritative original-plan document — 08-Implementation-Roadmap.md (AFC-0002-R1-H, 2026-12-02) — defines a Phase 0 through Phase 10 map (eleven steps), not seven. The "seven major phases" framing used by the audit mandate is a structural grouping of those original steps plus the subsequent corporate phase structure (Phase 0/1 research → Phase 2 implementation → Phase 3 deployment → Phase 4 closure → Phase 5 operational readiness & commercial preparation → Phase 6 launch → Phase 7 operation). This grouping is reconstructed below with full evidence transparency. The audit does not treat the latest document as automatically more authoritative than the original approved baseline, and it does not invent missing historical decisions.
+
+2. Reconstructed Original Seven Major Phases
+The seven major phases are reconstructed by grouping the original 08-Implementation-Roadmap.md step sequence (Phase 0–10) and the subsequent corporate phase arc evidenced across Phase 2–5 records. The mapping preserves the original gate-order discipline ("Proceed through gates in order. A failed gate stops later work").
+
+#	Phase (Reconstructed)	Original Source Reference	Objective (evidence-supported)	Deliverables (per original records)	Acceptance / Exit Gate	Dependencies	Objective Changed?
+Phase 1	Corporate Feasibility & Planning (groups original Roadmap Phase 0–1 + AFC-0001/AFC-0002)	08-Implementation-Roadmap.md §3 (Phase 0), §4 (Phase 1); AFC-0001 Corporate Feasibility Report; 01-Complete-Technical-Architecture.md	Prove the $0-capital business concept is technically feasible and launchable; select the single first service; approve the corrected architecture baseline.	10 feasibility deliverables (Market, Technology, Organization, Agent Matrix, Architecture, Workflow, Financial, Risk, Phase-1 Recommendations); corrected architecture (AFC-0002-R1, 11 deliverables A–J); MD decision brief.	MD-approved decision ID + date; approved architecture revision/hash; explicit permission per implementation phase; insurance obligation resolved; account audit clean; hardware evidence passed.	AFC-0001 research complete; MD audit of AFC-0002-R1.	NO — objective retained. Insurance gate newly identified in R1 and carried forward.
+Phase 2	Technical Implementation — Core Package (original Roadmap Phases 2–5: security, install, broker/SQLite, pipeline)	08-Implementation-Roadmap.md §5 (Phase 2), §6 (Phase 3), §7 (Phase 4), §8 (Phase 5); AFC-0003_PHASE_2_IMPLEMENTATION; AFC-Phase2-source.zip	Build the local security foundation, install the pinned local stack, implement the broker/SQLite state layer, and build+test the transcription/subtitle production pipeline.	Deterministic AFCCOORuntime; BD/Production/QA modules; faster-whisper path; SQLite WAL state/approvals/finance/backup; static dashboard; schema DDL; security/approval design; backup design; 15 security tests.	Schema/broker tests pass; security tests pass (15); benchmark passes; code reviewed by human; MD-approved v1.0 criteria MDP2-01–MDP2-09 each accepted.	Phase 1 architecture approved; owner WSL2 environment.	PARTIALLY CHANGED — historical core package was implemented but is NOT ACCEPTED against v1.0 (0/9). Objective (build the package) is documented; objective (MD acceptance of integrated Hermes+3-agent v1.0) is NOT met. Durable model reproducibility (MODEL-001) outstanding.
+Phase 3	Deployment Feasibility & Platform Validation (original Roadmap Phase 6 backup/recovery + subsequent WSL2 platform investigation)	08-Implementation-Roadmap.md §9 (Phase 6); AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md; Gates A–F	Prove backup/restore works; determine whether the owner's Windows/WSL2 platform can host the production security architecture; establish deployment authorization gates.	Phase 3 Deployment Feasibility Report (v1/v2/v3); production trust architecture (§8); WSL2 security model correction; gate model A–F.	Backup restore passes in disposable environment; WSL2 launcher sequence validated on owner's laptop (Gate C); production VM/host boundary established (Gate E).	Phase 2 core implemented; owner hardware.	CHANGED IN SCOPE — original Phase 6 was "backup and recovery" (a build step). The deployed Phase 3 expanded into a full deployment feasibility investigation of WSL2/CUDA/CUDA-deps/security boundaries. This is a scope expansion beyond the original backup/recovery gate (see Drift Report §2).
+Phase 4	Operational Closure & Hardening (referenced across Phase 5.5/5.6 records; original Roadmap Phase 8 dry-run + Phase 4-closure context)	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT*.md; AFC-PHASE5.6-*-R1.{1,2,3}.md; AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md §"F-01/F-02"	Close the operational-reporting correction (F-01); establish the owner's WSL2 environment + model files; resolve backup/restore verification (F-02); complete permission/isolation review.	F-01 operational-report correction (accepted on development copy); owner WSL2 environment established; model files (Qwen2.5-1.5B-Instruct-GGUF) retrieved & verified; F-02 Drive backup/restore verification.	F-01 accepted on dev copy (incl. in Phase 4 closure); F-02 OUTSTANDING / NOT passed; permission/isolation review documented.	Phase 3 platform validation; owner environment access.	PARTIALLY CHANGED — Phase 4 closure is documented as complete for F-01 but F-02 remains OPEN. No standalone Phase 4 document exists in Drive; the phase is reconstructed from references in Phase 5.5/5.6 records.
+Phase 5	Operational Readiness & Commercial Preparation (original charter with sub-phases 5.1–5.5, later expanded to 5.7)	AFC-PHASE5.5-*.md; AFC-PHASE5.6-*.md; AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md roadmap table (5.1–5.5)	Prepare the first commercial service (Business Document Processing / Verified Invoice Data Extraction); validate commercial viability; design the synthetic pilot to measure time/quality/cost before production.	Phase 5.5 commercial strategy (R1/R2/R3/R3.1); first-commercial-service research; final commercial validation; Phase 5.6 synthetic pilot design (R1.1/R1.2/R1.3); dataset/ground-truth spec; acceptance criteria; risk & execution plan.	CONDITIONAL GO for synthetic pilot & demand validation; NO-GO for real customer data & paid delivery until F-02, PyMuPDF licensing, Fiverr location, UAE authorization resolved.	Phase 4 closure (F-01); frozen v2.3.3 baseline; Phase 5.5 R3.1 financial model.	EXPANDED — original charter was 5.1–5.5. Sub-phases 5.6 (Synthetic Pilot Design) and 5.7 (planning) were added. 5.6 origin/justification documented in Sub-phase Register.
+Phase 6	Controlled Launch & First Order (original Roadmap Phase 9 publication + Phase 10 first order)	08-Implementation-Roadmap.md §12 (Phase 9), §13 (Phase 10); AFC-PHASE5.5-*-R3.1.md §7	Publish exactly one Gig (manually, MD-only); execute the first order safely; perform post-order review.	One approved Gig package (scope/copy/assets/hash); live Gig evidence; first completed order; post-order review.	MD rechecks policies & account; MD verifies exact assets; MD publishes one Gig; first order accepted+completed; postmortem.	Phase 5 commercial validation; all Phase 0–5 gates pass; explicit publication authorization.	NOT STARTED — external Fiverr launch remains ON HOLD (OWNER-COMP, OWNER-WIN, PH2-SEC).
+Phase 7	Revenue-Funded Scale-Up (original Roadmap §15 "Revenue-funded future upgrades")	08-Implementation-Roadmap.md §15	After profitable completed orders, fund upgrades (external backup drive, RAM/storage, paid insurance if required, paid model/API if local quality fails, paid legal/accounting).	Upgrade triggers and benefit table; post-revenue reinvestment plan.	Sustained profitable completed orders + MD approval per upgrade.	Phase 6 first order profitable; MD approval.	NOT STARTED — no revenue exists; no orders have been completed.
+3. Original Gate-Order Discipline (verbatim from 08-Implementation-Roadmap.md §1)
+"Proceed through gates in order. A failed gate stops later work; do not 'make progress' by publishing early. The first operational service is exactly one Gig: Human-reviewed English transcription with optional SRT/VTT subtitles."
+
+"No target date should be announced until Phases 1–6 pass."
+
+"The MD may authorize publication only if every item is yes" (12-item Go/No-Go checklist, §16). "Any 'no' means HOLD."
+
+Key original principle: The first operational service was defined as human-reviewed English transcription with optional SRT/VTT subtitles — a subtitles/transcription service. The current Phase 5 commercial focus has shifted to Verified Invoice Data Extraction (Business Document Processing). This is a service-scope change documented in the Drift Report.
+
+4. Provenance & Confidence
+Phase	Primary Source	Confidence	Notes
+Phase 1	AFC-0001-ORIGINAL-ARENA-SESSION-TRANSCRIPT.txt; 01-Corporate-Feasibility-Report_RECOVERED-FROM-TRANSCRIPT.md; 08-Implementation-Roadmap.md §3–4	HIGH	Directly evidenced.
+Phase 2	08-Implementation-Roadmap.md §5–8; AFC-0003_PHASE_2_IMPLEMENTATION; AFC-Phase2-source.zip; AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md	HIGH	Directly evidenced; acceptance status NOT met (0/9).
+Phase 3	08-Implementation-Roadmap.md §9; AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md	MEDIUM-HIGH	Original Phase 6 was backup/recovery; deployed Phase 3 expanded scope. Grouping is reconstructed.
+Phase 4	AFC-PHASE5.5-*; AFC-PHASE5.6-*-R1.{1,2,3}.md (F-01/F-02 references)	MEDIUM	No standalone Phase 4 document exists in Drive. Reconstructed from cross-references.
+Phase 5	AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md (5.1–5.5 roadmap table); AFC-PHASE5.5-*; AFC-PHASE5.6-*	HIGH	Sub-phase structure 5.1–5.5 directly evidenced; 5.6/5.7 additions evidenced.
+Phase 6	08-Implementation-Roadmap.md §12–13	HIGH	Directly evidenced; NOT STARTED.
+Phase 7	08-Implementation-Roadmap.md §15	HIGH	Directly evidenced; NOT STARTED.
+Evidence gaps:
+
+No document titled "Phase 4" or "Phase 5 charter" exists as a standalone file in Google Drive. Phase 4 is reconstructed from references embedded in Phase 5.5/5.6 records.
+The original 08-Implementation-Roadmap.md defines Phases 0–10, not seven. The seven-phase grouping above is a structural reconstruction, not a verbatim original document.
+The original Phase 2 corrective assignment prompt was not recovered (CONT-003); AFC-PHASE2-CORRECTIVE-ASSIGNMENT-MD-APPROVED-v1.0.md is the MD-approved replacement baseline, not a reconstruction.
+5. Relationship to the Original 08-Implementation-Roadmap.md Phase Map
+For full transparency, the original roadmap's verbatim Phase 0–10 map is preserved here:
+
+Original Phase	Estimated effort	Purpose	Exit gate
+0. MD architecture audit	0.5–1 day	approve/reject R1 decisions	signed design decision
+1. Compliance and hardware evidence	1–3 days + external	resolve launch blockers	insurance/account/hardware gates passed
+2. Local security foundation	1–2 days	identities, folders, isolation plan	ACL/egress tests pass
+3. Approved tool installation	1–2 days	install pinned local stack	licence/hash/inventory recorded
+4. Broker and SQLite	3–5 days	controlled state and approvals	schema/broker tests pass
+5. Production pipeline and QA	3–5 days	build/test transcription/subtitles	benchmark passes
+6. Backup/recovery	1–2 days	prove restoration	disposable restore passes
+7. Gig package	1–2 days	prepare one accurate offer	MD approves exact assets/copy
+8. End-to-end dry run	1 day	rehearse without Fiverr effects	all runbook/security gates pass
+9. Controlled publication	MD action	publish one Gig	live Gig evidence recorded
+10. First-order operation	demand-dependent	execute safely	accepted completed order and postmortem
+The seven major phases above group these eleven original steps plus the subsequent corporate phase arc (Phase 4 closure, Phase 5 commercial preparation, Phase 6 launch, Phase 7 scale-up) that evolved after the original roadmap was authored.
+
+End of AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.md. Read-only audit deliverable — not uploaded, not modified into any existing record.
+
+Open
+
+Thought for 1 second
+
+Now let me write the Complete Sub-phase and Status Register.
+
+Wrote
+afc-roadmap-audit/AFC-COMPLETE-SUBPHASE-AND-STATUS-REGISTER.md
+191 lines
+open
+AFC — COMPLETE SUB-PHASE AND STATUS REGISTER
+MD
+AFC — COMPLETE SUB-PHASE AND STATUS REGISTER
+Evidence-Based Completion Status for Every Subdivision
+Document: AFC-COMPLETE-SUBPHASE-AND-STATUS-REGISTER.md
+Audit date: 2026-12-04
+Prepared by: Independent Senior Project Auditor (read-only)
+Classification: Audit deliverable — disposable workspace, NOT uploaded
+Status: EVIDENCE-BASED — every status is sourced; documentation ≠ completion
+
+1. Status Vocabulary (applied uniformly)
+Status	Meaning
+COMPLETE—VERIFIED	Backed by a stored independent audit or cryptographic integrity verification in Google Drive, with date and scope.
+COMPLETE—DOCUMENTED	Reported/evidenced in Drive or workspace, but NOT independently reproduced in a clean-room run. Documentation exists; independent verification may be absent.
+PARTIAL	Some deliverables or sub-goals exist; material gaps remain; objective not fully met.
+NOT STARTED	No implementation/execution evidence exists for the scope.
+BLOCKED	A required source artifact, external compliance gate, owner action, or MD authorization is missing.
+DISPUTED	Competing evidence exists; the status cannot be resolved without further owner/MD action.
+Separation rule: Documentation / code / independent test / workflow demo / operational usability / commercial validation / revenue are assessed as separate dimensions. A phase may be COMPLETE—DOCUMENTED while being NOT STARTED on operational usability or revenue.
+
+2. Phase 1 — Corporate Feasibility & Planning
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+AFC-0001 feasibility research (10 deliverables)	COMPLETE—DOCUMENTED	✅	n/a	n/a	n/a	n/a	n/a	n/a	AFC-0001-ORIGINAL-ARENA-SESSION-TRANSCRIPT.txt; 01-Corporate-Feasibility-Report_RECOVERED-FROM-TRANSCRIPT.md
+AFC-0002 Technical Architecture	COMPLETE—DOCUMENTED	✅	n/a	n/a	n/a	n/a	n/a	n/a	01-Complete-Technical-Architecture.md
+AFC-0002-R1 corrected architecture (11 deliverables A–J)	COMPLETE—DOCUMENTED	✅	n/a	n/a	n/a	n/a	n/a	n/a	00-AFC-0002-R1-Index-and-Validation-Report.md; MD5/SHA-256 verified
+MD decision brief & architecture approval	COMPLETE—DOCUMENTED	✅	n/a	n/a	n/a	n/a	n/a	n/a	10-Final-MD-Decision-Brief.md — CONDITIONAL GO for planning; HOLD for launch
+Insurance gate resolution	BLOCKED	✅ (identified)	n/a	n/a	n/a	n/a	n/a	n/a	Fiverr ToS §4.1 insurance — UNRESOLVED; blocks Phase 6
+3. Phase 2 — Technical Implementation — Core Package
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Local security foundation (Phase 2 of original roadmap)	COMPLETE—DOCUMENTED	✅	✅ (historical)	⚠️ (deterministic tests exist)	❌	❌	❌	❌	AFC-Phase2-source.zip; AFC-PHASE2-FINAL-TECHNICAL-AUDIT-REPORT.md
+Broker & SQLite schema (Phase 4 of original roadmap)	COMPLETE—DOCUMENTED	✅	✅ (historical)	⚠️ (constraint tests)	❌	❌	❌	❌	AFC-0002-R1-Proposed-Schema.sql; AFC-Phase2-source.zip
+Transcription/subtitle pipeline (Phase 5 of original roadmap)	PARTIAL	✅	✅ (faster-whisper path, historical)	⚠️ (18/18 vs 17/17 DISPUTED — EVIDENCE-001)	❌	❌	❌	❌	test-suite-final.log; source-archive-test.log; model-manifest.json
+Hermes COO (MDP2-01)	NOT STARTED (for v1.0)	✅	⚠️ (deterministic AFCCOORuntime only)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+BD agent — genuine model-backed (MDP2-02)	NOT STARTED (for v1.0)	✅	⚠️ (deterministic ranking only)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+Production agent — actual Whisper workflow (MDP2-03)	NOT STARTED (for v1.0)	✅	⚠️ (path exists; model snapshot ABSENT — MODEL-001)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md; model-manifest.json
+QA & Customer Success agent (MDP2-04)	NOT STARTED (for v1.0)	✅	⚠️ (deterministic SRT/VTT validation only)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+Real local model integration (MDP2-05)	NOT STARTED (for workflow)	✅	⚠️ (loopback smoke only, supplemental)	❌	❌	❌	❌	❌	hermes-runtime-smoke.md; AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+Hermes ↔ 3-agent integration (MDP2-06)	NOT STARTED	✅	❌ (no integration evidenced)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+Level-2 autonomy / human approval (MDP2-07)	NOT STARTED (for v1.0)	✅	⚠️ (single-use payload-hashed approvals only)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+End-to-end testing (MDP2-08)	NOT STARTED (for v1.0)	✅	⚠️ (historical core tests; 18/18 vs 17/17 unresolved)	❌	❌	❌	❌	❌	AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md; EVIDENCE-001
+Reproducible delivery (MDP2-09)	PARTIAL (v3 docs only)	✅ (v3 continuity; RECOVERY-TEST-001)	❌	⚠️ (records-only recovery PASS WITH CONDITIONS)	❌	❌	❌	❌	AFC-FRESH-SESSION-RECOVERY-TEST-REPORT-2026-12-04.md; MODEL-001 open
+OVERALL Phase 2 v1.0 acceptance	NOT ACCEPTED (0/9)	✅	⚠️	❌	❌	❌	❌	❌	AFC-TASK-REGISTER-v3-2026-12-04.md; AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md
+4. Phase 3 — Deployment Feasibility & Platform Validation
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Backup & recovery design (original Phase 6)	COMPLETE—DOCUMENTED	✅	⚠️ (design only)	❌	❌	❌	❌	❌	06-Backup-and-Recovery-Design.md
+WSL2 deployment feasibility investigation (v1/v2/v3)	COMPLETE—DOCUMENTED	✅	n/a (investigation only)	❌ (no owner-laptop execution)	❌	❌	❌	❌	AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md
+Production trust architecture (§8)	COMPLETE—DOCUMENTED	✅	n/a (proposed, not validated)	❌	❌	❌	❌	❌	AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md §8
+Gate model A–F	COMPLETE—DOCUMENTED	✅	n/a (planning only)	❌	❌	❌	❌	❌	AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md §11
+Phase 3 acceptance	NOT CLAIMED	✅	❌	❌	❌	❌	❌	❌	AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md §16 — "Phase 3 acceptance is NOT claimed"
+5. Phase 4 — Operational Closure & Hardening
+Evidence note: No standalone "Phase 4" document exists in Google Drive. Phase 4 is reconstructed from references embedded in Phase 5.5 and Phase 5.6 records. Statuses below are based on those cross-references.
+
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+F-01 operational-report correction	COMPLETE—DOCUMENTED	✅	✅ (accepted on development copy only)	❌	❌	❌ (not production-security acceptance)	❌	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md §F-01; AFC-PHASE5.5-FINAL-COMMERCIAL-VALIDATION-REPORT.md
+Owner WSL2 environment establishment	COMPLETE—DOCUMENTED	✅	n/a (owner environment)	❌ (Arena access NOT established)	❌	❌	❌	❌	AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN-R1.1.md A1
+Model files (Qwen2.5-1.5B-Instruct-GGUF) retrieved & verified	COMPLETE—DOCUMENTED	✅	n/a (owner environment)	❌ (presence to be re-confirmed via preflight)	❌	❌	❌	❌	AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN-R1.1.md A1
+F-02 Drive backup/restore verification	BLOCKED / OPEN	✅ (identified as outstanding)	❌	❌ (NOT passed end-to-end)	❌	❌	❌	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md §8.3; AFC-PHASE5.6-R1.3-CORRECTION-LOG.md
+Permission / isolation review	PARTIAL	✅	❌	❌	❌	❌	❌	❌	AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md (Stage 5.4)
+6. Phase 5 — Operational Readiness & Commercial Preparation
+6.1 Sub-phase 5.1 — (Environment / Baseline Preparation)
+Evidence basis: AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md roadmap table references "5.1" for baseline checkpoint creation. Limited standalone documentation.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue
+Dev checkpoint from frozen v2.3.3 baseline	COMPLETE—DOCUMENTED	✅	⚠️ (baseline frozen; dev copy not confirmed in current session)	❌	❌	❌	❌	❌
+6.2 Sub-phase 5.2 — (Document Pipeline Build)
+Evidence basis: roadmap table "5.2" for venv/library/extraction/validation/LLM/QA module build. No execution evidence — requires owner WSL2 environment.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue
+Document processing library stack	NOT STARTED	✅ (design)	❌	❌	❌	❌	❌	❌
+Extraction + validation module	NOT STARTED	✅ (design)	❌	❌	❌	❌	❌	❌
+Local LLM field mapping	NOT STARTED	✅ (design)	❌	❌	❌	❌	❌	❌
+Document QA module	NOT STARTED	✅ (design)	❌	❌	❌	❌	❌	❌
+Genuine-model integration on synthetic docs	NOT STARTED	✅ (design)	❌	❌	❌	❌	❌	❌
+6.3 Sub-phase 5.3 — (Delivery Workflow & Finance)
+Evidence basis: roadmap table "5.3" for broker approvals, human-review gating, audit chain, CRM/financial tracking.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue
+Delivery workflow through broker approvals	NOT STARTED	✅ (design, reuse AFC patterns)	❌	❌	❌	❌	❌	❌
+CRM/financial tracking	NOT STARTED	✅ (design, reuse patterns)	❌	❌	❌	❌	❌	❌
+6.4 Sub-phase 5.4 — (Operational Hardening / F-01/F-02)
+Evidence basis: roadmap table "5.4" for F-01 correction, backup/restoration testing, permission/isolation review.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue
+F-01 correction (sequenced before launch)	COMPLETE—DOCUMENTED	✅	✅ (dev copy)	❌	❌	❌	❌	❌
+Backup/restoration testing (F-02)	BLOCKED	✅	❌	❌ (NOT passed)	❌	❌	❌	❌
+Permission/isolation review	PARTIAL	✅	❌	❌	❌	❌	❌	❌
+6.5 Sub-phase 5.5 — First Commercial Service Research & Design
+Origin/justification: The original Phase 5 charter defined sub-phases 5.1–5.5. 5.5 was the First Commercial Service research & design workstream — selecting and designing the first commercial offering (Business Document Processing / Verified Invoice Data Extraction). It is the commercial-validation arm of Phase 5.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+First Commercial Service Research Design Report	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️ (design only)	❌	AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md
+Revised Commercial Strategy Report (R1)	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT.md
+Revised Commercial Strategy Report (R2)	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R2.md
+Revised Commercial Strategy Report (R3)	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.md
+Revised Commercial Strategy Report (R3.1 — FINAL, frozen)	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️ (model only; NOT measured)	❌	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md — frozen financial basis; DO NOT change
+Final Commercial Validation Report	COMPLETE—DOCUMENTED	✅	n/a	n/a	❌	❌	⚠️ (CONDITIONAL GO for pilot; NO-GO for real data)	❌	AFC-PHASE5.5-FINAL-COMMERCIAL-VALIDATION-REPORT.md
+Correction logs (R2/R3/R3.1) + source registers	COMPLETE—VERIFIED	✅	n/a	✅ (SHA-256 verified)	❌	❌	❌	❌	AFC-PHASE5.5-R2/R3/R3.1-*.md
+6.6 Sub-phase 5.6 — Synthetic Pilot Design
+Origin/justification: 5.6 was added after the original 5.1–5.5 charter. It was created to design a small, measurable synthetic pilot (50 fictional invoices) that would establish whether the Verified Invoice Data Extraction workflow is technically and economically viable before production development — directly responding to Phase 5.5 R3.1's finding that "economic viability is plausible but conditional on batch volume … and must be confirmed by measured times." Justification is evidenced in AFC-PHASE5.6-SYNTHETIC-PILOT-DESIGN.md §1.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Synthetic Pilot Design (R1.1 → R1.2 → R1.3)	COMPLETE—DOCUMENTED	✅	❌ (DESIGN ONLY)	❌	❌	❌	❌	❌	AFC-PHASE5.6-SYNTHETIC-PILOT-DESIGN*.md
+Dataset & Ground-Truth Specification	COMPLETE—DOCUMENTED	✅	❌	❌	❌	❌	❌	❌	AFC-PHASE5.6-DATASET-AND-GROUND-TRUTH-SPECIFICATION*.md
+Pilot Acceptance Criteria	COMPLETE—DOCUMENTED	✅	❌	❌	❌	❌	❌	❌	AFC-PHASE5.6-PILOT-ACCEPTANCE-CRITERIA*.md
+Risk & Execution Plan	COMPLETE—DOCUMENTED	✅	❌	❌	❌	❌	❌	❌	AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN*.md
+Cross-document consistency matrix + SHA256SUMS	COMPLETE—VERIFIED	✅	n/a	✅ (SHA-256)	❌	❌	❌	❌	AFC-PHASE5.6-*-CROSS-DOCUMENT-CONSISTENCY-MATRIX.md; SHA256SUMS
+Pilot execution	NOT STARTED / NOT AUTHORIZED	✅ (plan exists)	❌	❌	❌	❌	❌	❌	AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN*.md §2 (prerequisites NOT met)
+MD acceptance of 5.6 package	NOT STARTED	✅ (awaiting review)	n/a	n/a	❌	❌	❌	❌	AFC-PHASE5.6-RISK-AND-EXECUTION-PLAN*.md §7 — "Not MD-accepted"
+6.7 Sub-phase 5.7 — (Planning)
+Evidence note: No Phase 5.7 documents exist in Google Drive or the workspace. Drive name-search for "5.7"/"Phase 5.7" returned 0 results. Workspace contains no Phase 5.7 files. Phase 5.7 is referenced in the audit mandate but has no planning records that could be located.
+
+Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Phase 5.7 planning records	NOT STARTED / NO EVIDENCE	❌	❌	❌	❌	❌	❌	❌	No source located — recorded as evidence gap, not guessed
+7. Phase 6 — Controlled Launch & First Order
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Gig package preparation	NOT STARTED	✅ (original roadmap §10 spec exists)	❌	❌	❌	❌	❌	❌	08-Implementation-Roadmap.md §10
+Controlled publication (one Gig)	NOT STARTED / ON HOLD	✅ (gate exists)	❌	❌	❌	❌	❌	❌	AFC-TASK-REGISTER-v3-2026-12-04.md (OWNER-COMP ON HOLD)
+First-order operation	NOT STARTED	✅ (runbook spec exists)	❌	❌	❌	❌	❌	❌	08-Implementation-Roadmap.md §13
+8. Phase 7 — Revenue-Funded Scale-Up
+Sub-phase / Deliverable	Status	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue	Source
+Upgrade triggers & reinvestment plan	NOT STARTED	✅ (original roadmap §15 table exists)	❌	❌	❌	❌	❌	❌	08-Implementation-Roadmap.md §15
+Actual upgrades (external drive, RAM, etc.)	NOT STARTED	❌	❌	❌	❌	❌	❌	❌	No revenue exists to fund any upgrade
+9. Consolidated Summary — Revenue & Commercial Reality
+Dimension	Status	Evidence
+Documentation	Extensive — Phase 1–5.6 fully documented	398 Drive files; 40+ workspace AFC MD files
+Code	Historical Phase 2 core exists; Phase 5.2–5.4 pipeline NOT built	AFC-Phase2-source.zip; no Phase 5.2 execution evidence
+Independent test	Phase 2 core tests exist (DISPUTED 18/18 vs 17/17); no Phase 5.6 pilot executed	EVIDENCE-001; RECOVERY-TEST-001 (records-only)
+Workflow demo	NONE — no end-to-end workflow demo exists for the invoice service	Phase 5.6 pilot NOT executed; Phase 8 dry run NOT performed
+Operational usability	NONE — no Gig published, no order completed	OWNER-COMP ON HOLD; Phase 6 NOT STARTED
+Commercial validation	DESIGN ONLY — financial model is a model, not measured	R3.1 model; 5.6 pilot NOT executed
+Revenue	ZERO — no orders, no completed work, no revenue	No Gig published; Phase 6/7 NOT STARTED
+End of AFC-COMPLETE-SUBPHASE-AND-STATUS-REGISTER.md. Read-only audit deliverable — not uploaded, not modified into any existing record.
+
+Open
+
+Thought for 1 second
+
+Now let me write the main audit report, the drift report, and the proposed consolidated master roadmap.
+
+Now the main audit report and the drift/recommendations report.
+
+Wrote
+afc-roadmap-audit/AFC-ROADMAP-INTEGRITY-AUDIT-REPORT.md
+200 lines
+open
+AFC — ROADMAP INTEGRITY AUDIT REPORT
+MD
+AFC — ROADMAP INTEGRITY AUDIT REPORT
+Independent Read-Only Assessment of the Original Seven-Phase Roadmap
+Document: AFC-ROADMAP-INTEGRITY-AUDIT-REPORT.md
+Audit date: 2026-12-04
+Prepared by: Independent Senior Project Auditor
+Reporting to: Managing Director, AI Freelance Corporation (AFC)
+Classification: Read-only audit — disposable workspace deliverable, NOT uploaded to Drive or any repository
+Scope: Determine whether the current project structure still reflects the original seven-phase roadmap; assess scope expansion, duplication, and documentation overhead.
+
+EXECUTIVE SUMMARY
+Overall verdict: The current project structure has SIGNIFICANTLY drifted from the original seven-phase roadmap. The drift is real, evidence-based, and material — but it is concentrated in Phase 5, where sub-phase expansion (5.1→5.7), repeated documentation correction rounds, and a service-scope pivot have created substantial documentation overhead without advancing operational readiness, commercial validation, or revenue.
+
+Key findings:
+
+The original roadmap is intact as a planning baseline but has been structurally reorganized. The authoritative original document (08-Implementation-Roadmap.md, AFC-0002-R1-H, 2026-12-02) defines Phases 0–10 (eleven gated steps), not seven. The "seven major phases" are a structural grouping that evolved as the project advanced. The original gate-order discipline ("proceed through gates in order; a failed gate stops later work") remains the correct governing principle and is NOT violated by the current structure.
+
+Phase 2 is the critical unresolved blocker. The historical Phase 2 core package exists in AFC-Phase2-source.zip, but it is NOT ACCEPTED against the MD-approved v1.0 baseline — 0 of 9 criteria (MDP2-01–MDP2-09) accepted. The pinned Whisper model snapshot is absent from durable storage (MODEL-001), and the 18/18 vs 17/17 test discrepancy (EVIDENCE-001) remains unresolved. A document's existence does not prove its objectives were completed.
+
+Phase 5 has undergone the most material drift. The original Phase 5 charter defined sub-phases 5.1–5.5. Sub-phases 5.6 (Synthetic Pilot Design) and 5.7 (planning) were added. 5.6 is justified (it measures the economic model that 5.5 R3.1 identified as unmeasured), but 5.7 has no planning records at all — it exists only as a reference in the audit mandate, not as an executed or even planned workstream.
+
+The service scope has pivoted. The original roadmap's first operational service was human-reviewed English transcription with optional SRT/VTT subtitles. The current Phase 5 commercial focus is Verified Invoice Data Extraction (Business Document Processing). This is a service-scope change, not merely a documentation expansion.
+
+Documentation overhead is high; operational progress is zero. The project has produced extensive, well-corrected documentation (398 Drive files; 40+ workspace AFC MD files across Phases 2–5.6), but zero revenue, zero orders, zero completed workflow demos, and zero operational usability. The Phase 5.6 synthetic pilot — the one workstream designed to measure economic viability — has been designed three times (R1.1, R1.2, R1.3) but never executed.
+
+Phase 4 is a documentation gap. No standalone "Phase 4" or "Phase 5 charter" document exists in Google Drive. Phase 4 is reconstructed from references embedded in Phase 5.5/5.6 records. F-02 (Drive backup/restore verification) remains OPEN / NOT passed.
+
+The single most important next action: Obtain MD authorization to either (a) execute the Phase 5.6 synthetic pilot on the owner's environment to obtain measured economic data, or (b) formally close/consolidate the Phase 5.6 documentation cycle and redirect effort to resolving the Phase 2 v1.0 acceptance gap (MODEL-001, MDP2-01–MDP2-09). Without one of these, the project continues accumulating documentation without advancing toward revenue.
+
+1. Scope and Method
+Mandate: Read-only roadmap integrity audit. No files, repos, or Drive records were modified, renamed, deleted, overwritten, or created (except these 5 audit deliverables in a disposable workspace). No code executed; no workflows/tests/migrations/deployments run; no phase statuses or acceptance decisions changed; no synthetic pilot approved or executed; no new phases or sub-phases created.
+
+Sources investigated (read-only):
+
+AFC-0001 original Arena session transcript + Corporate Feasibility Report (Drive)
+AFC-0002 Complete Technical Architecture + AFC-0002-R1 package (11 deliverables, Drive)
+08-Implementation-Roadmap.md (original Phase 0–10 roadmap, Drive)
+Phase 2 implementation records (AFC-0003_PHASE_2_IMPLEMENTATION, AFC-Phase2-source.zip, acceptance criteria v1/v2/v3, task register, current state — Drive)
+Phase 3 deployment feasibility reports (v1/v2/v3 — workspace + Drive)
+Phase 5.5 commercial strategy reports (R1/R2/R3/R3.1 + correction logs + source registers — workspace)
+Phase 5.6 synthetic pilot design packages (R1.1/R1.2/R1.3 — workspace + GitHub repo huzaifashahgee/afc-phase56-review)
+Master index / task register / current state / acceptance criteria (v3 — Drive)
+GitHub repo huzaifashahgee/afc-phase56-review (read-only, prior audit complete)
+Limitations: The Google Drive connector listing was truncated in the middle (398 files); targeted search_files and folder-listing queries were used to recover Phase 4/5.7/master-index records. No "Phase 4" or "Phase 5 charter" standalone document was located; Phase 4 is reconstructed from cross-references.
+
+2. Part A — Original Seven Major Phases (Summary)
+The full reconstruction is in the companion deliverable AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.md. Summary:
+
+#	Phase	Original Objective	Objective Changed?
+1	Corporate Feasibility & Planning	Prove $0 feasibility; select first service; approve architecture	NO (insurance gate newly added)
+2	Technical Implementation — Core Package	Build security/stack/broker/pipeline	PARTIALLY (built historically; NOT ACCEPTED v1.0, 0/9)
+3	Deployment Feasibility & Platform Validation	Backup/restore + platform validation	CHANGED (expanded from backup-only to full WSL2 investigation)
+4	Operational Closure & Hardening	F-01/F-02 closure; environment establishment	PARTIALLY (F-01 closed; F-02 OPEN; no standalone doc)
+5	Operational Readiness & Commercial Preparation	Prepare first commercial service; validate viability	EXPANDED (5.1–5.5 → 5.1–5.7)
+6	Controlled Launch & First Order	Publish one Gig; execute first order	NOT STARTED (ON HOLD)
+7	Revenue-Funded Scale-Up	Upgrade after sustained profit	NOT STARTED (no revenue)
+3. Part B — Complete Sub-phase Register (Summary)
+The full register is in the companion deliverable AFC-COMPLETE-SUBPHASE-AND-STATUS-REGISTER.md. Key sub-phase origin/justification:
+
+5.5 (First Commercial Service Research & Design): Original Phase 5 charter sub-phase. The commercial-validation arm — selecting and designing the first commercial offering (Verified Invoice Data Extraction).
+5.6 (Synthetic Pilot Design): ADDED after the original 5.1–5.5 charter. Justified by Phase 5.5 R3.1's finding that "economic viability is plausible but conditional on batch volume … and must be confirmed by measured times." Designs a 50-fictional-invoice pilot to measure time/quality/cost before production development. Designed 3× (R1.1/R1.2/R1.3); never executed.
+5.7 (Planning): NO EVIDENCE. No Phase 5.7 documents exist in Drive or workspace. Recorded as an evidence gap, not guessed.
+4. Part C — Evidence-Based Completion Status (Summary)
+See the full register for the documentation/code/test/demo/usability/validation/revenue dimension separation. Headline:
+
+Phase	Documentation	Code	Independent Test	Workflow Demo	Operational Usability	Commercial Validation	Revenue
+Phase 1	✅ Complete	n/a	n/a	n/a	n/a	n/a	n/a
+Phase 2	✅ Complete	⚠️ Historical	⚠️ DISPUTED (18/18 vs 17/17)	❌	❌	❌	❌
+Phase 3	✅ Complete	❌ (design)	❌	❌	❌	❌	❌
+Phase 4	✅ (reconstructed)	⚠️ (F-01 dev copy)	❌ (F-02 not passed)	❌	❌	❌	❌
+Phase 5.1–5.4	✅ (design)	❌ (not built)	❌	❌	❌	❌	❌
+Phase 5.5	✅ Complete	n/a	n/a	❌	❌	⚠️ Model only	❌
+Phase 5.6	✅ Complete	❌ (DESIGN ONLY)	❌ (not executed)	❌	❌	❌	❌
+Phase 5.7	❌ No evidence	❌	❌	❌	❌	❌	❌
+Phase 6	✅ (spec)	❌	❌	❌	❌	❌	❌
+Phase 7	✅ (spec)	❌	❌	❌	❌	❌	❌
+Bottom line: Documentation is extensive; operational usability, commercial validation, and revenue are all zero.
+
+5. Part D — Roadmap Drift & Scope Creep (Summary)
+The full analysis is in the companion deliverable AFC-ROADMAP-DRIFT-AND-RECOMMENDATIONS.md. Headline drift items:
+
+Phase 3 scope expansion — original Phase 6 was "backup and recovery" (a 1–2 day build step). The deployed Phase 3 became a full WSL2/CUDA/security-boundary deployment feasibility investigation (v1/v2/v3, 68 KB report). Justified by real security needs, but it is a scope expansion beyond the original gate.
+Phase 5 sub-phase proliferation — 5.1–5.5 (original) → 5.1–5.7 (current). 5.6 is justified; 5.7 is undocumented.
+Service-scope pivot — original first service was transcription/subtitles; current Phase 5 focus is invoice data extraction. Not documented as a formal scope-change decision.
+Repeated correction rounds — Phase 5.5 went through R1→R2→R3→R3.1 (4 rounds); Phase 5.6 went through R1.1→R1.2→R1.3 (3 rounds). Each round is well-corrected, but the volume of correction cycles indicates the design was not converged before execution — and execution still hasn't happened.
+Documentation overhead vs. progress — 398 Drive files + 40+ workspace files, but the project remains at the same operational point (no Gig, no order, no revenue) as it was when Phase 5.5 R1 was authored.
+6. Part E — Product & Business Readiness
+Readiness dimension	Status	Basis
+Technical feasibility	PLAUSIBLE, NOT DEMONSTRATED	Local AI on RTX 4060 is technically viable (AFC-0001); but no integrated v1.0 workflow has run; model snapshots not durably stored (MODEL-001).
+Code readiness	PARTIAL	Historical Phase 2 core exists; Phase 5.2 invoice pipeline NOT built.
+Operational readiness	NOT MET	F-02 Drive backup/restore NOT passed; Fiverr location unresolved; UAE authorization unestablished; PDPL architecture undecided.
+Commercial validation	DESIGN ONLY	R3.1 financial model is a model, not measured data. 5.6 pilot (designed to measure) NOT executed.
+Demand validation	NOT CONDUCTED	5.5 customer-validation plan is a future plan; no buyer interviews completed.
+Revenue	ZERO	No Gig published; no order; no revenue.
+Compliance	NOT MET	Fiverr insurance unresolved; account location (Pakistan vs UAE) unresolved; KYC/tax/permit unestablished.
+Readiness verdict: The project is at design/documentation readiness, not operational, commercial, or revenue readiness. The highest-value gap is measured economic data (Phase 5.6 pilot) and Phase 2 v1.0 acceptance.
+
+7. Part F — Recommended Consolidated Master Roadmap (Summary)
+The full side-by-side is in the companion deliverable AFC-PROPOSED-CONSOLIDATED-MASTER-ROADMAP.md. The recommendation preserves the seven major phases while consolidating sub-phases and correction rounds:
+
+Phase 1–2: No structural change; resolve Phase 2 v1.0 acceptance (MODEL-001, MDP2-01–MDP2-09).
+Phase 3: Consolidate v1/v2/v3 into a single final deployment-feasibility gate.
+Phase 4: Create a standalone Phase 4 closure record (F-01 closed, F-02 resolution decision).
+Phase 5: Consolidate 5.5 R1/R2/R3/R3.1 → single authoritative commercial strategy; consolidate 5.6 R1.1/R1.2/R1.3 → single authoritative pilot design; execute the pilot or formally close it; remove or define 5.7.
+Phase 6–7: Unchanged; gate on all preceding phases + compliance.
+8. CONFIRMED FINDINGS
+The original roadmap (08-Implementation-Roadmap.md) defines Phases 0–10; the "seven major phases" are a structural grouping. The original gate-order discipline is intact and correct.
+Phase 2 core package exists historically but is NOT ACCEPTED against v1.0 (0/9 criteria). The Whisper model snapshot is not durably stored (MODEL-001). The 18/18 vs 17/17 test discrepancy is unresolved (EVIDENCE-001).
+Phase 3 scope expanded from "backup/recovery" to a full deployment-feasibility investigation.
+Phase 5 sub-phases expanded from 5.1–5.5 to 5.1–5.7. 5.6 is justified; 5.7 has no planning records.
+The first-service scope pivoted from transcription/subtitles to invoice data extraction; not documented as a formal scope-change decision.
+Phase 5.5 produced 4 correction rounds (R1/R2/R3/R3.1); Phase 5.6 produced 3 (R1.1/R1.2/R1.3). All well-corrected, but execution has not followed.
+Phase 5.6 synthetic pilot has been designed three times but never executed; no workflow demo exists.
+Phase 4 has no standalone documentation; F-02 (Drive backup/restore) remains OPEN/NOT passed.
+GitHub repo huzaifashahgee/afc-phase56-review contains 19 flat files; R1.3 integrity PASSED (SHA-256 three-way verified); sole inconsistency is the misnamed correction log; README description is stale.
+Zero revenue, zero orders, zero completed workflow demos, zero operational usability exist despite extensive documentation.
+9. DISPUTED FINDINGS
+Phase 2 test count (18/18 vs 17/17): test-suite-final.log reports 18/18 (includes actual ASR); source-archive-test.log reports 17/17 (omits actual ASR, blocked by missing model). The exact cause is unestablished. Both records are preserved without silent reconciliation. Disputed until clean-room reproduction.
+Phase 5.7 existence: The audit mandate references "Phase 5.7 planning records," but no such records exist in Drive or workspace. Disputed whether 5.7 is a real planned sub-phase or a reference without substance. Not guessed.
+Phase 4 scope: Phase 4 is reconstructed from Phase 5.5/5.6 references; no standalone document defines its boundaries. The scope (F-01 closure + F-02 + environment) is inferred, not explicitly chartered.
+10. MISSING EVIDENCE
+Original Phase 2 corrective assignment prompt (CONT-003) — never recovered verbatim; AFC-PHASE2-CORRECTIVE-ASSIGNMENT-MD-APPROVED-v1.0.md is the MD-approved replacement, not a reconstruction.
+Phase 4 standalone charter — no document defines Phase 4 boundaries.
+Phase 5.7 planning records — none exist.
+Phase 5 original charter — no standalone "Phase 5 charter" document located; the 5.1–5.5 structure is evidenced only through the Phase 5.5 roadmap table and document headers.
+Durable model artifacts (MODEL-001) — faster-whisper-tiny.en snapshot and Qwen2.5-0.5B GGUF are absent from Drive and AFC-Phase2-source.zip.
+Service-scope-change decision record — no document records the formal decision to pivot from transcription/subtitles to invoice data extraction.
+Phase 5.6 pilot execution evidence — none; pilot prerequisites (owner environment preflight, licensing decision, version pinning) remain UNRESOLVED/NOT done.
+11. RECOMMENDED CHANGES AWAITING MD APPROVAL
+(None of the following have been implemented — all await MD review/approval.)
+
+Resolve Phase 2 v1.0 acceptance — authorize clean-room reproduction of MODEL-001 and an integrated v1.0 test run; resolve EVIDENCE-001.
+Execute or close Phase 5.6 pilot — obtain owner-environment preflight authorization and execute the synthetic pilot to obtain measured economic data; if not authorized, formally close the 5.6 documentation cycle to stop further correction rounds without execution.
+Consolidate Phase 5.5 correction rounds — designate R3.1 as the single authoritative commercial strategy; archive R1/R2/R3 as provenance.
+Consolidate Phase 5.6 correction rounds — designate R1.3 as the single authoritative pilot design; archive R1.1/R1.2 as provenance.
+Define or remove Phase 5.7 — either produce Phase 5.7 planning records or formally record 5.7 as not-applicable.
+Create a standalone Phase 4 closure record documenting F-01 (closed, dev copy) and the F-02 resolution decision.
+Document the service-scope pivot — record the formal decision (or retroactive rationale) for moving from transcription/subtitles to invoice data extraction.
+GitHub repo housekeeping (owner-only) — rename the misnamed correction log; update the stale README description.
+12. SINGLE MOST IMPORTANT NEXT ACTION
+Obtain MD authorization to resolve the Phase 2 v1.0 acceptance gap OR execute the Phase 5.6 synthetic pilot. The project is stalled at documentation readiness. The two workstreams that can convert documentation into measurable progress are (a) Phase 2 v1.0 clean-room acceptance (which unblocks the technical foundation) and (b) Phase 5.6 pilot execution (which unblocks measured economic validation). Both require explicit MD authorization that has not yet been issued. Choosing neither means the project continues accumulating correction rounds and documentation overhead without advancing toward operational readiness or revenue.
+
+13. AUDIT LIMITATIONS
+Read-only audit; no source records modified.
+Google Drive connector listing truncated in the middle; targeted queries used to recover records. Some Phase 4/5.7 records may exist in unlisted sub-folders but were not located.
+The original seven-phase grouping is a structural reconstruction; the authoritative original document defines Phases 0–10.
+Phase 4 and Phase 5.7 statuses rely on cross-references and absence-of-evidence, not standalone charters.
+No independent reproduction of any test, workflow, or pilot was performed.
+End of AFC-ROADMAP-INTEGRITY-AUDIT-REPORT.md. Read-only audit deliverable — disposable workspace, not uploaded, not modified into any existing record. STOP — awaiting MD review/approval.
+
+Open
+
+Thought for 1 second
+
+Now let me write the drift/recommendations report and the proposed consolidated master roadmap.
+
+Wrote
+afc-roadmap-audit/AFC-ROADMAP-DRIFT-AND-RECOMMENDATIONS.md
+192 lines
+open
+AFC — ROADMAP DRIFT AND RECOMMENDATIONS
+MD
+AFC — ROADMAP DRIFT AND RECOMMENDATIONS
+Evidence-Based Analysis of Scope Expansion, Duplication & Documentation Overhead
+Document: AFC-ROADMAP-DRIFT-AND-RECOMMENDATIONS.md
+Audit date: 2026-12-04
+Prepared by: Independent Senior Project Auditor (read-only)
+Classification: Audit deliverable — disposable workspace, NOT uploaded
+
+1. Drift Assessment Framework
+Drift is assessed across four dimensions: (1) structural drift (phase/sub-phase restructuring), (2) scope drift (objectives expanding beyond original), (3) duplication (repeated correction rounds producing near-identical content), (4) documentation overhead (volume of documentation vs. operational progress). Each item is rated by evidence strength and materiality.
+
+2. Confirmed Drift Items
+D-1. Phase 3 Scope Expansion (Structural + Scope Drift) — MATERIAL
+Original (verbatim): 08-Implementation-Roadmap.md §9 — "Phase 6 — backup and recovery," estimated effort 1–2 days, exit gate "A selected backup restores into a disposable environment."
+
+Deployed: AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md (68 KB) — a full deployment feasibility investigation covering WSL2 security model, CUDA dependency matrix, namespace jail compatibility, production trust architecture, hardware Go/No-Go, and a six-gate (A–F) deployment authorization model.
+
+Assessment: The original Phase 6 was a narrow build-and-test step. The deployed Phase 3 became a comprehensive platform-validation investigation. Justified by real security needs (Microsoft's WSL2-not-a-security-boundary finding materially changes the deployment recommendation), but it is a scope expansion beyond the original gate. The original 1–2 day estimate is no longer accurate; the investigation is legitimately larger, but the original roadmap's estimate was not updated.
+
+Evidence: 08-Implementation-Roadmap.md §9 vs. AFC-PHASE3-FINAL-DEPLOYMENT-FEASIBILITY-REPORT-v3.md §1–16. HIGH confidence.
+
+D-2. Phase 5 Sub-phase Proliferation: 5.1–5.5 → 5.1–5.7 (Structural Drift) — MATERIAL
+Original: Phase 5 charter defined sub-phases 5.1–5.5, evidenced by the roadmap table in AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md (stages 5.1, 5.2, 5.2a, 5.3, 5.4, 5.5).
+
+Current: Sub-phases 5.1–5.7.
+
+5.6 (Synthetic Pilot Design) — ADDED. Justified: Phase 5.5 R3.1 found "economic viability is plausible but conditional on batch volume … and must be confirmed by measured times." The pilot designs a 50-fictional-invoice measurement to obtain that data. Justification is evidence-supported (AFC-PHASE5.6-SYNTHETIC-PILOT-DESIGN.md §1). However, 5.6 has been designed three times (R1.1, R1.2, R1.3) without execution, creating duplication (see D-4).
+5.7 — NO EVIDENCE. No Phase 5.7 documents exist in Drive or workspace. Drive name-search for "5.7" returned 0 results. 5.7 is referenced in the audit mandate but has no planning records. This is an undocumented sub-phase — either it should be defined or removed.
+Assessment: 5.6 is a legitimate, justified addition. 5.7 is unsubstantiated — it exists only as a reference, not as a planned or executed workstream. The proliferation itself is not inherently drift, but the absence of 5.7 substance is a documentation integrity gap.
+
+Evidence: AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md roadmap table; AFC-PHASE5.6-SYNTHETIC-PILOT-DESIGN.md §1; Drive search_files for "5.7" → 0 results. HIGH confidence for 5.6; HIGH confidence that 5.7 has no evidence.
+
+D-3. Service-Scope Pivot: Transcription/Subtitles → Invoice Data Extraction (Scope Drift) — MATERIAL
+Original (verbatim): 08-Implementation-Roadmap.md §1 — "The first operational service is exactly one Gig: Human-reviewed English transcription with optional SRT/VTT subtitles."
+
+Current: Phase 5 commercial focus is Verified Invoice Data Extraction (Business Document Processing) — a fundamentally different service (document/invoice processing vs. audio transcription/subtitling).
+
+Assessment: This is a service-scope pivot, not merely a documentation expansion. The original roadmap, architecture, and Phase 2 core package were all built around the transcription/subtitle service. The Phase 5.5 commercial strategy pivoted to invoice data extraction. No document records this pivot as a formal scope-change decision. The pivot may be well-reasoned (invoice extraction has higher per-order value and clearer differentiation), but the lack of a documented decision record means the original baseline and the current direction are not formally reconciled.
+
+Evidence: 08-Implementation-Roadmap.md §1 vs. AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md §1; AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md §3. HIGH confidence.
+
+Missing evidence: No scope-change decision record was located.
+
+D-4. Repeated Correction Rounds Without Execution (Duplication / Documentation Overhead) — MATERIAL
+Phase 5.5 — 4 correction rounds:
+
+Round	Document	Status
+R1	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT.md	Superseded (scope only)
+R2	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R2.md	Superseded (scope only)
+R3	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.md	Superseded (scope only)
+R3.1	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md	FINAL, frozen (frozen financial basis)
+Each round corrects the prior round's analytical conclusions. All are preserved for provenance (SHA-256 verified). No execution followed any round.
+
+Phase 5.6 — 3 correction rounds:
+
+Round	Documents	Status
+R1.1	AFC-PHASE5.6-*-R1.1.md (4 principals)	Superseded
+R1.2	AFC-PHASE5.6-*-R1.2.md (4 principals + correction log + matrix + SHA256SUMS)	Superseded
+R1.3	AFC-PHASE5.6-*-R1.3.md (7 files)	FINAL
+Each round corrects cross-document inconsistencies. No pilot execution followed any round. R1.3 integrity PASSED (SHA-256 three-way verified); packaged into a ZIP for the owner; NOT uploaded to GitHub by the auditor (prior GitHub repo audit complete; repo contains R1.3).
+
+Assessment: The correction rounds are well-executed and integrity-verified — this is not sloppy duplication. However, the pattern of repeatedly refining a design without executing it creates documentation overhead without advancing the project. Four commercial-strategy rounds and three pilot-design rounds have produced a converged, frozen design that has not been tested against reality. The overhead is in the cycle of correction without execution, not in the quality of the documents.
+
+Evidence: Workspace Phase 5.5 (12 files) and Phase 5.6 (20 files); GitHub repo huzaifashahgee/afc-phase56-review (19 files). HIGH confidence.
+
+D-5. Phase 4 Documentation Gap (Structural Drift) — MODERATE
+Finding: No standalone "Phase 4" or "Phase 5 charter" document exists in Google Drive. Phase 4 is reconstructed from references embedded in Phase 5.5/5.6 records:
+
+F-01 accepted on development copy, "included in Phase 4 closure"
+F-02 Drive backup/restore "remains an OPEN item"
+"Owner's WSL2 environment established in Phase 4; model files retrieved and verified in Phase 4"
+Assessment: Phase 4 has no explicit charter defining its boundaries, objectives, or acceptance criteria. Its scope is inferred from downstream references. This is a documentation integrity gap — the project cannot demonstrate what Phase 4 was formally chartered to accomplish. F-02 (a Phase 4 deliverable) remains OPEN, but there is no Phase 4 record tracking its closure status.
+
+Evidence: Cross-references in AFC-PHASE5.5-* and AFC-PHASE5.6-*-R1.{1,2,3}.md; absence of any "Phase 4" document in Drive search_files. MEDIUM-HIGH confidence (absence of evidence).
+
+D-6. Phase 2 Acceptance Stall (Scope Drift / Technical Drift) — MATERIAL
+Finding: The historical Phase 2 core package exists (AFC-Phase2-source.zip, 101 files), but it is NOT ACCEPTED against the MD-approved v1.0 baseline — 0 of 9 criteria (MDP2-01–MDP2-09) accepted. The pinned Whisper model snapshot is absent from durable storage (MODEL-001). The 18/18 vs 17/17 test discrepancy is unresolved.
+
+Assessment: The project advanced to Phase 3, Phase 4, and Phase 5 while Phase 2 v1.0 acceptance was never completed. The original roadmap's gate-order discipline ("a failed gate stops later work") was not enforced — Phase 2 was not accepted, yet subsequent phases proceeded (as research/design, not implementation). This is gate-order drift: later-phase work proceeded on the basis of design documents rather than accepted implementation. The original roadmap was explicit: "No target date should be announced until Phases 1–6 pass."
+
+Evidence: AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md; AFC-TASK-REGISTER-v3-2026-12-04.md; AFC-CURRENT-STATE-v3-2026-12-04.md. HIGH confidence.
+
+Nuance: The subsequent phases (3, 4, 5) are research/design, not implementation, so they did not violate the "no implementation without acceptance" rule literally. But the principle that Phase 2 acceptance gates later work was not honored in the project's progression.
+
+3. Non-Drift Items (Confirmed Intact)
+Item	Assessment	Evidence
+Original gate-order discipline	INTACT — "proceed through gates in order; a failed gate stops later work" remains the governing principle in all records.	08-Implementation-Roadmap.md §1; Phase 5.5/5.6 docs cite gate discipline
+Phase 1 feasibility/architecture baseline	INTACT — AFC-0001/AFC-0002/AFC-0002-R1 are preserved and hash-verified.	00-AFC-0002-R1-Index-and-Validation-Report.md
+Phase 5.5 R3.1 frozen financial model	INTACT — frozen basis, DO NOT change.	AFC-PHASE5.5-REVISED-COMMERCIAL-STRATEGY-REPORT-R3.1.md
+Phase 5.6 R1.3 integrity	INTACT — SHA-256 three-way verified (repo = manifest = workspace).	Prior GitHub repo audit; SHA256SUMS
+Phase 6/7 NOT STARTED	CONSISTENT — no premature launch occurred.	OWNER-COMP ON HOLD; Phase 6 NOT STARTED
+$0-capital constraint	INTACT — no paid software/API/subscription authorized or used.	All records confirm
+4. Recommendations (Awaiting MD Approval)
+R-1. Resolve Phase 2 v1.0 acceptance (HIGHEST PRIORITY)
+Action: Authorize clean-room reproduction of MODEL-001 (durable model storage) and an integrated v1.0 test run against MDP2-01–MDP2-09. Resolve EVIDENCE-001 (18/18 vs 17/17).
+Rationale: Phase 2 is the technical foundation; its non-acceptance is the root gate-order drift. Without it, Phase 5.2 (invoice pipeline build) has no validated base.
+Status: Awaiting MD authorization. NOT implemented.
+
+R-2. Execute or formally close Phase 5.6 pilot
+Action: (a) Obtain owner-environment preflight authorization and execute the synthetic pilot to obtain measured economic data; OR (b) formally close the 5.6 documentation cycle, designate R1.3 as final, and redirect effort to resolution of Phase 2 acceptance and compliance gates.
+Rationale: Three design rounds without execution is documentation overhead without progress. The pilot is the only workstream designed to convert the R3.1 model into measured data.
+Status: Awaiting MD authorization. NOT implemented.
+
+R-3. Consolidate Phase 5.5 correction rounds
+Action: Designate R3.1 as the single authoritative commercial strategy; archive R1/R2/R3 as provenance-only (they are already SHA-256 preserved).
+Rationale: Reduces documentation overhead; eliminates ambiguity about which commercial strategy is authoritative.
+Status: Awaiting MD approval. NOT implemented.
+
+R-4. Consolidate Phase 5.6 correction rounds
+Action: Designate R1.3 as the single authoritative pilot design; archive R1.1/R1.2 as provenance-only.
+Rationale: Reduces overhead; R1.3 integrity is already verified.
+Status: Awaiting MD approval. NOT implemented.
+
+R-5. Define or remove Phase 5.7
+Action: Either produce Phase 5.7 planning records (defining its scope, objectives, deliverables) or formally record 5.7 as not-applicable / removed from the roadmap.
+Rationale: An undocumented sub-phase is a documentation integrity gap. Either it is real (and should be chartered) or it is not (and should be removed).
+Status: Awaiting MD decision. NOT implemented.
+
+R-6. Create a standalone Phase 4 closure record
+Action: Document Phase 4 boundaries, objectives, F-01 closure (dev copy), and the F-02 resolution decision.
+Rationale: Phase 4 has no charter; its scope is inferred. A closure record would formalize what Phase 4 accomplished and what remains open (F-02).
+Status: Awaiting MD approval. NOT implemented.
+
+R-7. Document the service-scope pivot
+Action: Record the formal decision (or retroactive rationale) for moving from transcription/subtitles to invoice data extraction as the first commercial service.
+Rationale: The original baseline and current direction are not formally reconciled. A scope-change record preserves provenance and prevents future ambiguity.
+Status: Awaiting MD approval. NOT implemented.
+
+R-8. Update the original roadmap estimate for Phase 3
+Action: Record that Phase 3 (deployment feasibility) expanded beyond the original Phase 6 "backup/recovery" 1–2 day estimate, with the justification (WSL2 security boundary finding).
+Rationale: The original estimate is stale; documenting the expansion preserves the original baseline while acknowledging the legitimate scope growth.
+Status: Awaiting MD approval. NOT implemented.
+
+R-9. GitHub repo housekeeping (owner-only)
+Action: Rename AFC-PHASE5.6-R1.3-CORRECTION-LOG (3).md → canonical name; update stale README description; decide on adding Phase 5.5 R3.1 report.
+Rationale: Sole blocker to a fully consistent R1.3 package. Owner-only; not performed by auditor.
+Status: Awaiting owner action. NOT implemented.
+
+5. Drift Severity Summary
+Drift Item	Type	Severity	Justified?	Recommendation
+D-1 Phase 3 scope expansion	Scope	MATERIAL	Yes (security need)	R-8 (document the expansion)
+D-2 Phase 5 sub-phase proliferation	Structural	MATERIAL	5.6 yes; 5.7 NO	R-5 (define/remove 5.7)
+D-3 Service-scope pivot	Scope	MATERIAL	Unverified (no decision record)	R-7 (document the pivot)
+D-4 Correction rounds without execution	Duplication/Overhead	MATERIAL	No (execution should follow)	R-2, R-3, R-4
+D-5 Phase 4 documentation gap	Structural	MODERATE	n/a	R-6 (create Phase 4 record)
+D-6 Phase 2 acceptance stall	Gate-order drift	MATERIAL	No	R-1 (resolve v1.0 acceptance)
+Aggregate verdict: The drift is material and concentrated in Phase 5 (sub-phase proliferation, service pivot, correction-without-execution) and rooted in Phase 2 (non-acceptance). The original seven-phase structure is preservable — the drift is in scope and documentation discipline, not in the fundamental phase architecture. The recommendations consolidate rather than dismantle.
+
+End of AFC-ROADMAP-DRIFT-AND-RECOMMENDATIONS.md. Read-only audit deliverable — not uploaded, not modified into any existing record.
+
+Open
+
+Thought for 4 seconds
+
+Now let me write the final deliverable — the proposed consolidated master roadmap with the original vs. proposed side by side.
+
+Now the final deliverable — the proposed consolidated master roadmap.
+
+Wrote
+afc-roadmap-audit/AFC-PROPOSED-CONSOLIDATED-MASTER-ROADMAP.md
+233 lines
+open
+AFC — PROPOSED CONSOLIDATED MASTER ROADMAP
+MD
+AFC — PROPOSED CONSOLIDATED MASTER ROADMAP
+Original vs. Proposed Side-by-Side, Preserving the Seven Phases
+Document: AFC-PROPOSED-CONSOLIDATED-MASTER-ROADMAP.md
+Audit date: 2026-12-04
+Prepared by: Independent Senior Project Auditor (read-only)
+Classification: Audit deliverable — disposable workspace, NOT uploaded
+Status: PROPOSED — awaiting MD review/approval. NOT an implementation plan; NOT authorized.
+
+1. Design Principles
+Preserve the seven major phases — the original structure is sound; the drift is in scope and documentation discipline, not phase architecture.
+Consolidate, don't dismantle — correction rounds are preserved as provenance but a single authoritative version is designated per workstream.
+Restore gate-order discipline — Phase 2 v1.0 acceptance is the root gate; later phases gate on it.
+Eliminate unsubstantiated sub-phases — Phase 5.7 is either defined or removed.
+Execute or close — no further correction rounds without execution; designs that are not executed are formally closed.
+Preserve frozen baselines — Phase 5.5 R3.1 financial model and Phase 5.6 R1.3 pilot design remain frozen as authoritative.
+2. Side-by-Side: Original vs. Proposed
+Phase 1 — Corporate Feasibility & Planning
+Dimension	Original	Proposed (Consolidated)
+Objective	Prove $0 feasibility; select first service; approve architecture	UNCHANGED
+Sub-phases	AFC-0001 (feasibility); AFC-0002 (architecture); AFC-0002-R1/R1.1/R1.2 (corrections)	CONSOLIDATED: Designate AFC-0002-R1 as the authoritative architecture baseline; R1.1/R1.2 preserved as provenance.
+Deliverables	10 feasibility deliverables; 11 R1 deliverables (A–J)	UNCHANGED
+Acceptance	MD decision ID; insurance gate; account audit; hardware evidence	UNCHANGED — insurance gate remains BLOCKED/UNRESOLVED
+Status	COMPLETE—DOCUMENTED	UNCHANGED
+Phase 2 — Technical Implementation — Core Package
+Dimension	Original	Proposed (Consolidated)
+Objective	Build security/stack/broker/pipeline; MD-accept against v1.0	UNCHANGED
+Sub-phases	Original Roadmap Phases 2–5 (security, install, broker/SQLite, pipeline)	CONSOLIDATED: Single Phase 2 with explicit v1.0 acceptance gate. No further sub-phase proliferation.
+Deliverables	AFC-Phase2-source.zip; schema DDL; security design; backup design	UNCHANGED — but acceptance must be re-run against v1.0
+Acceptance	MDP2-01–MDP2-09 each accepted	UNCHANGED — currently 0/9 NOT ACCEPTED. Proposed: resolve MODEL-001 + clean-room v1.0 test run before any later-phase implementation.
+Status	Historical core exists; NOT ACCEPTED	PROPOSED: This is the root gate. No Phase 3–5 implementation proceeds without Phase 2 v1.0 acceptance.
+Key proposed change: Restore the original gate-order rule — "a failed gate stops later work." Phase 2 v1.0 acceptance is the gate that has been bypassed.
+
+Phase 3 — Deployment Feasibility & Platform Validation
+Dimension	Original	Proposed (Consolidated)
+Objective	Backup/recovery (original Phase 6); platform validation	UNCHANGED in intent — but scope formally acknowledged as expanded
+Sub-phases	Original: Phase 6 (backup/recovery, 1–2 days)	CONSOLIDATED: Single Phase 3 — Deployment Feasibility & Platform Validation. v1/v2/v3 reports consolidated into one authoritative final report (v3 already designated final).
+Deliverables	Backup/recovery design; WSL2 feasibility; production trust architecture; gates A–F	UNCHANGED
+Acceptance	Backup restore passes; WSL2 launcher validated; production boundary established	UNCHANGED — currently NOT CLAIMED
+Status	COMPLETE—DOCUMENTED	UNCHANGED — but gate advancement requires Phase 2 v1.0 acceptance first.
+Key proposed change: Document that Phase 3 scope expanded beyond the original backup/recovery gate (D-1, R-8). Gates A–F remain the authorization model.
+
+Phase 4 — Operational Closure & Hardening
+Dimension	Original	Proposed (Consolidated)
+Objective	F-01/F-02 closure; environment establishment	UNCHANGED
+Sub-phases	None explicitly chartered (reconstructed)	PROPOSED: Create a standalone Phase 4 closure record defining boundaries, objectives, F-01 closure (dev copy), and F-02 resolution decision.
+Deliverables	F-01 correction; owner WSL2 environment; model files; F-02 verification	UNCHANGED
+Acceptance	F-01 closed (dev copy); F-02 passed	UNCHANGED — F-02 remains OPEN/NOT passed
+Status	Reconstructed; PARTIAL	PROPOSED: Formalize via a Phase 4 closure record (R-6).
+Key proposed change: Phase 4 currently has no charter. The proposed roadmap charters it explicitly and tracks F-02 resolution as its primary open deliverable.
+
+Phase 5 — Operational Readiness & Commercial Preparation
+Dimension	Original	Proposed (Consolidated)
+Objective	Prepare first commercial service; validate viability; design pilot	UNCHANGED
+Sub-phases	5.1–5.5 (original charter)	CONSOLIDATED: 5.1–5.6 retained; 5.7 defined or removed. 5.6 justified and retained.
+Deliverables	5.5 commercial strategy; 5.6 pilot design	CONSOLIDATED: Designate R3.1 as the single authoritative commercial strategy (R1/R2/R3 → provenance). Designate R1.3 as the single authoritative pilot design (R1.1/R1.2 → provenance).
+Acceptance	CONDITIONAL GO for pilot; NO-GO for real data	UNCHANGED
+Status	5.5 COMPLETE—DOCUMENTED; 5.6 COMPLETE—DOCUMENTED (design only)	PROPOSED: Execute the 5.6 pilot OR formally close it (R-2). Stop correction rounds without execution.
+Key proposed changes:
+
+5.5: Consolidate 4 correction rounds → 1 authoritative (R3.1).
+5.6: Consolidate 3 correction rounds → 1 authoritative (R1.3); execute or close.
+5.7: Define or remove (R-5). Currently no evidence.
+Phase 5 Sub-phase Map — Original vs. Proposed
+Sub-phase	Original	Proposed	Status
+5.1	Baseline/environment preparation	UNCHANGED	COMPLETE—DOCUMENTED
+5.2	Document pipeline build	UNCHANGED	NOT STARTED (requires owner env)
+5.3	Delivery workflow & finance	UNCHANGED	NOT STARTED
+5.4	Operational hardening (F-01/F-02)	UNCHANGED	F-01 closed; F-02 OPEN
+5.5	First commercial service research & design	CONSOLIDATED (R3.1 authoritative)	COMPLETE—DOCUMENTED
+5.6	Synthetic pilot design (ADDED)	RETAINED (R1.3 authoritative); execute or close	COMPLETE—DOCUMENTED (design only)
+5.7	(none)	DEFINE OR REMOVE	NO EVIDENCE
+Phase 6 — Controlled Launch & First Order
+Dimension	Original	Proposed (Consolidated)
+Objective	Publish one Gig; execute first order	UNCHANGED
+Sub-phases	Original Roadmap Phase 9 (publication) + Phase 10 (first order)	CONSOLIDATED: Single Phase 6 with two gates (publication, first-order).
+Deliverables	One approved Gig; live Gig evidence; first order; postmortem	UNCHANGED
+Acceptance	All Phase 0–5 gates pass; explicit publication authorization; 12-item Go/No-Go checklist all "yes"	UNCHANGED
+Status	NOT STARTED / ON HOLD	UNCHANGED — gates on Phase 2 v1.0, F-02, compliance
+Phase 7 — Revenue-Funded Scale-Up
+Dimension	Original	Proposed (Consolidated)
+Objective	Upgrade after sustained profit	UNCHANGED
+Sub-phases	Original Roadmap §15 (upgrade triggers)	CONSOLIDATED: Single Phase 7 with the upgrade-trigger table.
+Deliverables	Upgrade triggers; reinvestment plan	UNCHANGED
+Acceptance	Sustained profitable completed orders + MD approval per upgrade	UNCHANGED
+Status	NOT STARTED (no revenue)	UNCHANGED
+3. Proposed Consolidated Master Roadmap — Gate Sequence
+The proposed roadmap preserves the seven phases and restores the original gate-order discipline. No phase advances without its gate passing.
+
+text
+
+PHASE 1 — Corporate Feasibility & Planning
+  ├─ Gate: MD-approved architecture baseline (AFC-0002-R1 authoritative)
+  ├─ Gate: Insurance obligation resolved  [BLOCKED]
+  ├─ Gate: Account audit clean
+  ├─ Gate: Hardware evidence passed
+  └─ EXIT → Phase 2 authorized
+
+PHASE 2 — Technical Implementation — Core Package
+  ├─ Gate: Local security foundation tests pass
+  ├─ Gate: Broker/SQLite schema tests pass
+  ├─ Gate: Transcription/subtitle benchmark passes
+  ├─ Gate: MODEL-001 durable model reproducibility resolved  [OPEN]
+  ├─ Gate: EVIDENCE-001 (18/18 vs 17/17) resolved  [OPEN]
+  ├─ Gate: MDP2-01–MDP2-09 each ACCEPTED  [0/9 currently]
+  └─ EXIT → Phase 3 authorized  ★ ROOT GATE — currently bypassed
+
+PHASE 3 — Deployment Feasibility & Platform Validation
+  ├─ Gate: Backup/restore passes disposable environment
+  ├─ Gate: WSL2 launcher sequence validated on owner's laptop (Gate C)
+  ├─ Gate: Production VM/host boundary established (Gate E)
+  ├─ Gate: Production trust architecture validated
+  └─ EXIT → Phase 4 authorized
+
+PHASE 4 — Operational Closure & Hardening  [PROPOSED: create standalone record]
+  ├─ Gate: F-01 accepted on dev copy  [DONE]
+  ├─ Gate: F-02 Drive backup/restore verification PASSED  [OPEN]
+  ├─ Gate: Permission/isolation review documented  [PARTIAL]
+  └─ EXIT → Phase 5 authorized
+
+PHASE 5 — Operational Readiness & Commercial Preparation
+  ├─ 5.1 Baseline/environment  [DONE]
+  ├─ 5.2 Document pipeline build  [NOT STARTED — requires owner env]
+  ├─ 5.3 Delivery workflow & finance  [NOT STARTED]
+  ├─ 5.4 Operational hardening (F-01/F-02)  [F-01 done; F-02 open]
+  ├─ 5.5 Commercial strategy (R3.1 authoritative)  [DONE — design]
+  ├─ 5.6 Synthetic pilot (R1.3 authoritative)  [DESIGN — EXECUTE OR CLOSE]
+  ├─ 5.7  [DEFINE OR REMOVE — no evidence]
+  ├─ Gate: Pilot executed OR formally closed
+  ├─ Gate: Measured economic data obtained OR 5.6 closed
+  └─ EXIT → Phase 6 authorized
+
+PHASE 6 — Controlled Launch & First Order
+  ├─ Gate: All Phase 0–5 gates pass
+  ├─ Gate: 12-item Go/No-Go checklist all "yes"
+  ├─ Gate: Explicit MD publication authorization
+  ├─ Gate: One Gig published (MD-only, manual)
+  ├─ Gate: First order accepted + completed
+  └─ EXIT → Phase 7 authorized
+
+PHASE 7 — Revenue-Funded Scale-Up
+  ├─ Gate: Sustained profitable completed orders
+  ├─ Gate: MD approval per upgrade
+  └─ EXIT → iterative scale-up
+4. What the Proposed Roadmap Does NOT Do
+Does NOT create new phases or sub-phases — it preserves the seven and consolidates within them.
+Does NOT change phase statuses or acceptance decisions — all statuses reflect current evidence; the proposal only recommends gates and consolidations.
+Does NOT authorize execution — Phase 2 v1.0 acceptance, Phase 5.6 pilot execution, and Phase 6 launch all require explicit MD authorization.
+Does NOT modify frozen baselines — Phase 5.5 R3.1 financial model and Phase 5.6 R1.3 pilot design remain frozen.
+Does NOT dismantle the original roadmap — the original 08-Implementation-Roadmap.md Phase 0–10 map is preserved as the planning baseline; the seven-phase grouping is the operating structure.
+Does NOT upload or modify any existing record — this is a disposable workspace proposal.
+5. Implementation Sequencing (Recommended, Awaiting MD Approval)
+If the MD approves the consolidated roadmap, the recommended sequencing is:
+
+Immediate (MD decision): Resolve Phase 5.7 (define or remove). Create Phase 4 closure record. Document service-scope pivot. — Low effort, high documentation-integrity value.
+Short-term (MD authorization): Authorize Phase 2 v1.0 clean-room acceptance (MODEL-001, EVIDENCE-001, MDP2-01–MDP2-09). — Unblocks the root gate.
+Short-term (MD authorization): Authorize Phase 5.6 pilot execution on owner's environment (preflight first). — Converts design into measured data.
+Medium-term: Consolidate 5.5 (R3.1 authoritative) and 5.6 (R1.3 authoritative) per the proposal. — Reduces overhead.
+Conditional: Phase 6 launch only after all Phase 0–5 gates pass and the 12-item Go/No-Go checklist is all "yes."
+6. Original vs. Proposed — Summary Change Log
+#	Change	Type	Justification
+1	Designate AFC-0002-R1 as authoritative architecture (R1.1/R1.2 → provenance)	Consolidation	R1.1/R1.2 are corrections of R1; R1 is the baseline.
+2	Phase 2 designated root gate; v1.0 acceptance required before Phase 3–5 implementation	Gate-order restoration	Original roadmap: "a failed gate stops later work."
+3	Phase 3 scope expansion documented	Documentation	D-1; original backup/recovery estimate was 1–2 days.
+4	Phase 4 standalone closure record created	Documentation	D-5; Phase 4 had no charter.
+5	Phase 5.5 R3.1 designated authoritative (R1/R2/R3 → provenance)	Consolidation	R3.1 is the frozen final round.
+6	Phase 5.6 R1.3 designated authoritative (R1.1/R1.2 → provenance); execute or close	Consolidation + execution gate	D-4; three design rounds without execution.
+7	Phase 5.7 defined or removed	Documentation integrity	D-2; no evidence exists for 5.7.
+8	Service-scope pivot documented	Documentation	D-3; transcription → invoice extraction, no decision record.
+End of AFC-PROPOSED-CONSOLIDATED-MASTER-ROADMAP.md. Read-only audit deliverable — disposable workspace, not uploaded, not modified into any existing record. STOP — awaiting MD review/approval.
+
+Open
+
+Thought for 2 seconds
+
+All 5 deliverables are now written. Let me verify they're all in the workspace and present the main one to the user.
+
+All 5 deliverables are written. Let me verify the workspace and present the main report.
+
+
+Ran commands
+1
+
+Thought for 1 second
+
+All 5 deliverables are written and verified. Let me present the main audit report to the user and summarize the findings. The audit is read-only, and I should STOP after producing the audit report, waiting for MD review/approval as instructed.
+
+All 5 audit deliverables are complete in the disposable workspace. Let me present the main report.
+
+
+Thought for 1 second
+
+The audit is complete. Let me provide a summary to the user. The audit is read-only, all 5 deliverables are in the disposable workspace, and I've STOPPED as instructed — awaiting MD review/approval. Let me give a clear, concise summary of the findings and the deliverables.
+
+The AFC Roadmap Integrity Audit is complete. All 5 deliverables are in the disposable workspace /home/user/afc-roadmap-audit/ — read-only, nothing uploaded, no existing records modified. I've stopped as instructed, awaiting MD review/approval.
+
+Audit Summary
+Overall verdict: The current project structure has SIGNIFICANTLY drifted from the original seven-phase roadmap. The drift is real and material — concentrated in Phase 5 (sub-phase expansion, service pivot, correction-without-execution) and rooted in Phase 2 (non-acceptance).
+
+Key findings
+The original roadmap is intact as a baseline. 08-Implementation-Roadmap.md (AFC-0002-R1-H) defines Phases 0–10; the "seven major phases" are a structural grouping. The original gate-order discipline ("a failed gate stops later work") remains correct and is not violated.
+
+Phase 2 is the critical unresolved blocker. The historical core exists (AFC-Phase2-source.zip) but is NOT ACCEPTED against the MD-approved v1.0 baseline — 0/9 criteria accepted. The Whisper model snapshot is absent from durable storage (MODEL-001); the 18/18 vs 17/17 test discrepancy is unresolved. A document's existence does not prove its objectives were completed.
+
+Phase 5 drifted most. Original charter was 5.1–5.5; now 5.1–5.7. 5.6 (Synthetic Pilot Design) is justified — but it's been designed 3× (R1.1/R1.2/R1.3) and never executed. 5.7 has no planning records at all — recorded as an evidence gap, not guessed.
+
+Service scope pivoted from the original "transcription/subtitles" to "invoice data extraction" — with no formal scope-change decision record.
+
+Documentation is extensive; operational progress is zero. 398 Drive files + 40+ workspace files, but zero revenue, zero orders, zero workflow demos, zero operational usability.
+
+The 5 deliverables
+File	Contents
+AFC-ROADMAP-INTEGRITY-AUDIT-REPORT.md	Main report — executive summary, all 7 parts, confirmed/disputed findings, missing evidence, recommended changes, single most important next action
+AFC-ORIGINAL-SEVEN-PHASE-ROADMAP.md	Part A — reconstructed original 7 phases with evidence/confidence, plus the verbatim Phase 0–10 original map
+AFC-COMPLETE-SUBPHASE-AND-STATUS-REGISTER.md	Parts B+C — every subdivision with origin/justification of 5.5/5.6/5.7, and 6-dimension status (documentation/code/test/demo/usability/validation/revenue)
+AFC-ROADMAP-DRIFT-AND-RECOMMENDATIONS.md	Part D — 6 confirmed drift items, non-drift items, 9 recommendations
+AFC-PROPOSED-CONSOLIDATED-MASTER-ROADMAP.md	Part F — original vs. proposed side-by-side, preserving 7 phases, with gate sequence
+Single most important next action
+Obtain MD authorization to either (a) resolve the Phase 2 v1.0 acceptance gap (MODEL-001, MDP2-01–MDP2-09), or (b) execute the Phase 5.6 synthetic pilot on the owner's environment. The project is stalled at documentation readiness; either path converts documentation into measurable progress. Both require explicit MD authorization that has not been issued.
+
+The audit report ends with confirmed findings, disputed findings (test count, Phase 5.7 existence, Phase 4 scope), missing evidence, and 9 recommended changes — all awaiting MD approval, none implemented.
+
+
