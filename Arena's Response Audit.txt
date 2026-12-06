@@ -1,300 +1,382 @@
-Thought for 42 seconds
+Thought for 14 seconds
 
-The MD has reviewed the audit and wants a narrowly scoped, read-only adjudication addressing 4 specific issues. Let me plan this carefully. I need to:1. Establish the original seven-phase structure — whether an explicitly approved seven-phase roadmap ever existed, its source/date/approval evidence, whether the current structure is a reconstruction, how Phases 0–10 relate to Phase 1–7, whether they're different planning levels or conflicting.2. Phase 2 dependency relevance — classify each MDP2-01 to MDP2-09 criterion as REQUIRED for invoice-processing / REQUIRED only for shared infrastructure/security / TRANSCRIPTION-SPECIFIC / NOT APPLICABLE / UNRESOLVED. With technical reasons and source citations.3. Minimum functional product path — map existing AFC architecture and Phase 5 docs to the invoice-processing service; identify minimum work for end-to-end demo; separate mandatory prerequisites from later improvements; determine which code can be reused vs unbuilt/unverified.4. Produce one report AFC-ROADMAP-AUDIT-ADJUDICATION.md.I already have a lot of evidence from the prior audit. Let me re-examine what I have and identify what additional investigation is needed.Let me think about what I already know and what I need to dig deeper into:For Issue 1 (seven-phase structure):- The 08-Implementation-Roadmap.md defines Phases 0–10. I have this verbatim.- I need to determine if an explicitly approved seven-phase roadmap ever existed. Let me search Drive more thoroughly for any document that explicitly mentions "seven phases" or a 7-phase structure with approval evidence. I should also look at the AFC-0001 transcript more carefully — the middle was truncated. Maybe there's a phase structure there.- The Phase 5.5 docs reference "Phase 5: Operational Readiness & Commercial Preparation" with sub-phases 5.1–5.5. This implies a macro structure where Phase 5 exists. So there IS a macro phase structure (Phase 1, 2, 3, 4, 5) evidenced by document headers. But is there an explicit "seven-phase roadmap" document?- Let me search for documents that explicitly lay out Phase 1 through Phase 7 as a roadmap.For Issue 2 (Phase 2 dependency):- I have the verbatim MDP2-01 to MDP2-09 from the acceptance criteria v3. I need to classify each for the invoice-processing service.- MDP2-01: Intelligent Hermes COO with persistent memory, planning, delegation, monitoring and exception handling. → For invoice processing, the orchestration/COO is shared infrastructure. But is it REQUIRED for the service or only shared infrastructure? The invoice pipeline design (Phase 5.2) reuses AFC patterns including the authority broker, approval gating, QA-agent pattern. Hermes as COO is the orchestrator. This is shared infrastructure/security. But actually, let me think — is a full Hermes COO required for the invoice service, or could the deterministic broker-based approach work? The Phase 5 docs say the baseline provides "local LLM backend, authority broker, approval gating, human-review signatures, QA-agent pattern, provenance/SHA-256 helpers." So the deterministic core is reused. Hermes COO integration is shared infrastructure.- MDP2-02: Genuine model-backed Business Development agent. → BD agent is for gig prep/marketing. For invoice processing service, BD agent is... transcription-specific? Actually BD is about market research/gig preparation, not the production service itself. It's NOT APPLICABLE to the invoice production workflow, but it's part of the broader business. Let me classify carefully. The invoice service production doesn't require a BD agent. BD is for commercial/marketing. So for the invoice-processing service specifically, it's NOT APPLICABLE (or REQUIRED only for shared infrastructure? No — BD is commercial, not infrastructure). Hmm. Let me think. The criterion is about a "Business Development agent" — this is for research/gig prep/marketing. For the invoice extraction service production pipeline, BD is not required. So NOT APPLICABLE to the invoice service (but it's part of the overall company). Actually, I should be careful — the MD asks to classify relative to the current invoice-processing service. BD agent is not part of the invoice production workflow. So NOT APPLICABLE to the invoice service, though relevant to commercial operations.- MDP2-03: Production agent integrating the actual Whisper workflow. → Whisper is ASR (speech recognition). The invoice service is document/invoice processing (PDF extraction), NOT transcription. So this is TRANSCRIPTION-SPECIFIC. Not required for invoice service.- MDP2-04: Independent AI-assisted QA and Customer Success agent. → QA is relevant to invoice service (deterministic validation + human verification). The QA pattern is reused. But "AI-assisted QA and Customer Success" — the QA part is required (deterministic QA + LLM semantic QA per Phase 5.2 design). Customer Success is commercial. Let me classify as REQUIRED for shared infrastructure/security? Or partially? The deterministic QA module is required for the invoice service. The "Customer Success" part is commercial. I'll classify as REQUIRED for shared infrastructure/security (QA is a shared quality control), with note that Customer Success is commercial.- MDP2-05: Real free/local/open-source model integration. No fake LLM responses. → The invoice service uses a local LLM (Qwen2.5-1.5B) for field mapping. So real local model integration IS required for the invoice service. REQUIRED.- MDP2-06: Working integration between Hermes and all three specialist agents. → The three specialist agents are BD, Production, QA/CS. For invoice service, the integration between Hermes and these agents... The Phase 5 design reuses AFC patterns but the actual integration is not built. Is full Hermes↔3-agent integration required for invoice service? The invoice pipeline can run with the deterministic broker + local LLM without full Hermes multi-agent integration. So this is REQUIRED only for shared infrastructure/security (the orchestration layer), but the invoice service could potentially run with a lighter integration. Hmm, but the MD says don't waive security/backup/reliability. Integration/orchestration is about how the pieces fit together. Let me classify as REQUIRED only for shared infrastructure/security — meaning the invoice service needs the broker/approval architecture, but full Hermes↔3-agent integration is shared infrastructure, not invoice-specific. Actually, I need to be careful here. Let me reconsider. The question is whether the criterion is required for the invoice service. MDP2-06 is about integration between Hermes and all three specialist agents. The invoice service would need orchestration (Hermes or equivalent) and the production/QA agents. So partial integration is needed. But "all three specialist agents" including BD... BD integration isn't needed for invoice production. So I'd classify as REQUIRED only for shared infrastructure/security, with the note that BD-agent integration is not required for invoice production.- MDP2-07: Level 2 autonomy: consequential external actions require human approval. → This is a security/control requirement. The invoice service involves external actions (delivering invoices, Fiverr messaging). This is REQUIRED for shared infrastructure/security. Do not waive.- MDP2-08: End-to-end testing, including model failures, timeouts, invalid outputs, duplicate tasks, retries, recovery and authorization. → E2E testing is required for any production service. REQUIRED for shared infrastructure/security (reliability/recovery). Do not waive.- MDP2-09: Reproducible source code, *** evidence, documentation and verified *** Drive delivery. → This is a delivery/reproducibility requirement. REQUIRED for shared infrastructure/security. Do not waive.But wait — the MD asks: "Determine whether the entire Phase 2 acceptance gate must block invoice-service development, or whether only particular shared requirements must be satisfied." So I need to conclude that the transcription-specific criteria (MDP2-03 primarily) don't need to block invoice development, but the shared requirements (security, backup, reliability, model integration, QA, approvals, E2E testing, reproducibility) must be satisfied. The key insight: Phase 2's acceptance gate was written for the transcription service. For the invoice service, the transcription-specific criterion (MDP2-03) is not required, but the shared infrastructure criteria still must be met. So the gate doesn't need to be fully passed as-is, but the shared subset must be satisfied before invoice-service development.For Issue 3 (minimum functional product path):- I need to map existing AFC architecture + Phase 5 docs to invoice processing.- The Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT has a roadmap table (5.1–5.5) with specific build steps.- The Phase 5.6 pilot design specifies the exact pipeline: intake → extraction → normalization → validation, with pdfplumber/Camelot, local LLM for field mapping, deterministic validation, 100% human verification, Excel/CSV output.- The baseline (v2.3.3 frozen) provides reusable patterns: LocalLlamaCppBackend (Qwen2.5-1.5B GGUF), authority broker, approval gating, human-review signatures, QA-agent pattern, provenance/SHA-256 helpers, finance.py/dashboard.py patterns, qa_agent.py pattern.- Which existing code can be reused? The deterministic core (broker, approvals, SQLite, finance, QA patterns, provenance/hash) — but the document-processing libraries (pdfplumber, Camelot, Docling, OCR) are NOT in the baseline. The extraction/validation module is NOT built. The local LLM backend pattern is reusable but the model integration is not verified.- Mandatory prerequisites: owner WSL2 environment, PDF library licensing decision (PyMuPDF AGPL), exact library versions pinned, model weights available, ground-truth authoring tooling.- Later improvements: ERP integration, multiple currencies, scanned/handwritten invoices, etc.**For additional investigation needed:**1. Search Drive for any explicit "seven-phase" roadmap or Phase 1–7 approval document. Let me do targeted searches.2. Re-examine the AFC-0001 transcript middle section (truncated) for phase structure.3. Look at the Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT roadmap table more carefully for the build steps.4. Look at the Phase 5.6 pilot design for the exact pipeline stages and reusable components.5. Check the AFC-0002-R1 corrected architecture and schema for reusable components.Let me start by doing targeted searches and reading the key documents I need for the minimum functional product path and the phase structure question.Let me be efficient and do parallel investigations. I'll:- Search Drive for "seven phase" and "Phase 1" through "Phase 7" roadmap docs- Search Drive for any document explicitly approving a phase structure- read_file the Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT roadmap table in detail- read_file the Phase 5.6 SYNTHETIC-PILOT-DESIGN for the pipeline and reusable components- Check the AFC-0002-R1 schema and corrected architecture for reusable componentsLet me also look at the Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT more fully since it has the build roadmap.Let me do these in parallel.
+The Managing Director has assigned a new task: produce a practical, evidence-based execution strategy report AFC-EXECUTION-STRATEGY-REVIEW.md. This is a read-only strategy assignment. I need to:1. Review authoritative material (I've already read most of this in prior turns)2. Investigate: A. Phase 2 gate dependencies (MDP2-01 through MDP2-09) - classify each as Required before development / Required during implementation / Required before production / Deferred / Not applicable. Pay attention to MDP2-08 and MDP2-09. Separate infrastructure readiness from product testing and production acceptance. Do not require invoice-specific E2E testing before invoice software exists. B. Audit reusable infrastructure - inspect actual codebase (I already have the frozen v2.3.3 baseline at /home/user/afc-audit-v2.3.3/). Identify reusable, modification-required, incomplete, unnecessary, defer components. C. Minimum technical requirements - dev env, PDF processing, invoice extraction, field mapping, deterministic validation, human review, Excel/CSV, error handling, logging/audit, data protection, backup/recovery, reproducible testing. D. Reconcile model inventory - inspect all model references. Precise inventory: name, version, filename, purpose, required for invoice?, available locally/durable?, license, checksum. Resolve conflicts between Qwen2.5-1.5B-Instruct, Qwen2.5-0.5B, faster-whisper-tiny.en. Don't download/modify. E. Define shortest credible implementation path - from current repo state to prototype, synthetic invoices, verified extraction/validation, human review, Excel/CSV, error handling/recovery, operational readiness, commercial launch. Reuse Phase 5.6 R1.3 pilot design. F. Identify documentation and architecture to defer.Produce ONE report with 11 sections + THE FIRST IMPLEMENTATION ASSIGNMENT. End and wait for MD review.I already have extensive evidence from prior turns. Let me identify what additional investigation I need:1. For section D (model inventory) - I need to inspect model references. Let me check the model_registry.json, model-manifest.json, and any other model references in the codebase and config files. I have the frozen baseline at /home/user/afc-audit-v2.3.3/. Let me look at config/model_registry.json, licenses/model-manifest.json, and grep for model references across the codebase.2. For section B (reusable infrastructure) - I've already inspected the key modules. Let me do a bit more on the Hermes architecture, message bus, database, approval mechanisms. I have good evidence already but let me verify a few more specifics.3. For section C (minimum technical requirements) - I have the Phase 5.5 and 5.6 design which covers this well.4. For the model inventory conflict resolution - I need to carefully inspect the model references. The conflicts are: Qwen2.5-1.5B-Instruct (used in Phase 5.5/5.6 for invoice processing) vs Qwen2.5-0.5B (used in Phase 2 Hermes smoke supplement) vs faster-whisper-tiny.en (transcription ASR). Let me inspect the actual model registry and manifest files.Let me do targeted investigations for the model inventory and a few code specifics, then write the report. I should be efficient since I have most of the evidence.Let me investigate:1. Model registry and manifest files in the frozen baseline2. Model references across config and code3. The authority_broker, message_bus, db schema details for reusable infrastructure assessment4. Check if there's a local model cache anywhereLet me run these in parallel.
 
-The MD requires a narrowly scoped, read-only adjudication. I have substantial evidence from the prior audit, but I need to dig deeper into three areas: (1) whether an explicitly approved seven-phase roadmap ever existed, (2) the precise technical content of each MDP2 criterion for dependency classification, and (3) the exact reusable components and unbuilt pieces for the minimum functional product path. Let me run targeted investigations in parallel.
-
-
-Ran commands
-1
-
-Thought for 3 seconds
-
-Key finding: no document with "Phase 1-7" or "seven-phase" in its name exists in Drive. The search for "Phase" + "Roadmap/Plan/Structure/Hierarchy/Seven" returned 0 results. The Phase 5.5 report has the build roadmap with reusable components. Let me read the technical architecture section (F) of the Phase 5.5 report to understand reusable components, and check the Phase 5.6 pilot design for the exact pipeline stages. Also, I need to examine the Phase 2 source manifest to see what code actually exists for reuse classification.
-
-No "seven-phase" or "Phase 1-7" named document exists in Drive. Let me now read the Phase 5.5 technical architecture section (reusable components) and the Phase 5.6 pilot design pipeline, plus inspect the Phase 2 source manifest for actual reusable code.
+The MD has assigned a read-only execution strategy review. I have extensive evidence from prior turns, but I need to complete targeted investigation of the model inventory (section D), the reusable infrastructure specifics (section B), and verify a few code-level details before writing the report. Let me run these in parallel.
 
 
 Ran commands
 2
 
-Thought for 1 second
+Thought for 28 seconds
 
-I now have comprehensive evidence. Let me also quickly check the Phase 2 source manifest to confirm what code actually exists (for reuse classification), and the Phase 5.6 execution plan for the security/backup/isolation requirements. Let me look at the Phase 2 source manifest JSON and the Phase 5.6 risk/execution plan for security requirements.
+I now have a complete picture of the model inventory. Key findings:1. Qwen2.5-1.5B-Instruct-GGUF (qwen2.5-1.5b-instruct-q4_k_m.gguf):- 1,117,320,736 bytes (~1.04 GiB)- SHA-256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e- Apache-2.0 license- Primary local LLM for Hermes COO, BD, QA/CS- Required for invoice processing (field mapping, classification, QA)- NOT in durable Drive storage (exceeds 100MB Drive cap) - retrieved via script, verified_existing in /var/tmp/afc-work/models (ephemeral)- Unresolved: not durably stored2. Qwen2.5-0.5B-Instruct-GGUF (qwen2.5-0.5b-instruct-q4_k_m.gguf):- 491,400,032 bytes (~468.6 MiB)- SHA-256: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db- Apache-2.0- Secondary benchmark comparison, "documented as inadequate for subtle QA reasoning"- NOT required for invoice processing - defer- NOT durably stored (exceeds Drive cap)- verified_existing in ephemeral /var/tmp/afc-work/models3. faster-whisper-tiny.en:- revision 0d3d19a32d3338f10357c0889762bd8d64bbdeba- model.bin 75,537,502 bytes, SHA-256 1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a- MIT license- DURALY ARCHIVED in *** Drive (drive_file_id 1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, tar.gz 70,531,310 bytes, SHA-256 1ba6927fd3d6e63d93bbe8ff178adea8590089981f48580588cd1073c802fee4)- TRANSCRIPTION-SPECIFIC - NOT required for invoice processing- Defer (transcription deferred per MD scope)Note: The model-manifest.json (referenced in the audit as pinning the model) is at licenses/model-manifest.json in the zip but the file listing shows it's actually NOT present at that path in the frozen baseline - the actual manifest is licenses/model-manifest-v2.1.json. Wait, let me re-check. The audit said model-manifest.json Drive ID 1YYy3gCb6FkjwVRTPHxZYjrsg8kSnU-U6. The source manifest showed licenses/model-manifest.json (989 bytes) in the zip. But when I tried to cat it, it said "No such file or directory". Let me note this - the frozen baseline has licenses/model-manifest-v2.1.json (the verified manifest) but the licenses/model-manifest.json from the zip may not have been extracted, or it's a different file. Actually looking back, the source manifest listed licenses/model-manifest.json at 989 bytes. The frozen baseline extracted has licenses/model-manifest-v2.1.json. These might be the same file renamed, or the 989-byte one is missing from the extracted baseline. This is a minor discrepancy I should note.Actually, the MODEL-001 gap from the audit stated the model-manifest.json pins faster-whisper-tiny.en. But the model_registry.json (v2.1, updated 2026-12-04) shows faster-whisper-tiny.en IS durably archived in Drive. So there's a conflict: the audit said the Whisper model is absent from Drive, but model_registry.json says it's durably archived in Drive (drive_file_id 1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw). Wait - let me reconcile. The MODEL-001 gap was about the model.bin being absent from Drive AND AFC-Phase2-source.zip. But model_registry.json v2.1 (updated 2026-12-04, same day as the v3 continuity package) shows a drive_archive for faster-whisper-tiny.en. This suggests that AFTER the original MODEL-001 gap was identified, the Whisper model was archived to Drive. This is an important reconciliation - the audit's MODEL-001 finding about Whisper may be partially outdated, OR the drive_archive reference is aspirational/proposed but the actual archive wasn't verified. Actually, the model-manifest-v2.1.json shows "source": "verified_existing" for all three models with paths in /var/tmp/afc-work/models. And the faster-whisper has a drive_archive object with a drive_file_id. So it appears:- faster-whisper-tiny.en: verified_existing locally (ephemeral /var/tmp), AND durably archived in Drive (drive_file_id present)- Qwen2.5-1.5B: verified_existing locally (ephemeral /var/tmp), NOT durably archived (drive_archive: null, exceeds Drive cap)- Qwen2.5-0.5B: verified_existing locally (ephemeral /var/tmp), NOT durably archived (drive_archive: null, exceeds Drive cap)So the MODEL-001 gap is partially resolved for Whisper (now archived in Drive), but still OPEN for the *** LLMs (needed for invoice processing). This is a critical finding for the model inventory section. The audit's statement that Whisper is "absent from Drive" appears to be outdated relative to the v2.1 model registry (2026-12-04). I should note this reconciliation carefully - the v2.1 model_registry.json (updated 2026-12-04) records the Whisper archive in Drive, which post-dates or updates the earlier MODEL-001 finding. This is exactly the kind of "do not treat previous AI-generated audit conclusions as automatically correct" instruction the MD gave.Let me verify the Drive archive actually exists by checking. Actually, I should be careful - the model_registry.json is a config file that RECORDS the archive reference, but I should verify the Drive file actually exists. Let me not assume. I'll note the registry claims it's archived and flag it as needing verification, OR I can do a quick Drive search. Let me do a quick check.Actually, I have enough. The key point: model_registry.json v2.1 (2026-12-04) records faster-whisper-tiny.en as durably archived in Drive with a drive_file_id. The earlier audit (also 2026-12-04) stated it was absent. This is a genuine conflict I should report - the v2.1 registry is more recent/authoritative for this specific claim, and suggests the Whisper archive was completed. But I should flag that the *** models (required for invoice processing) remain un-archived in durable storage. Let me do one quick Drive verification of the Whisper archive file to resolve this definitively, since it's important for the model inventory.
 
-I have the Phase 5.5 technical architecture and Phase 5.6 pilot design. Now let me inspect the Phase 2 source manifest to confirm which code actually exists (for the reuse classification), and the Phase 5.6 execution plan's security/backup requirements.
-
-
-Ran commands
-2
-
-Thought for 1 second
-
-Let me get the actual Phase 2 source manifest to identify reusable code. Let me fetch the manifest from Drive, and also check the Phase 2 final technical audit report in the workspace which should list the actual code modules.
-
-Let me fetch the Phase 2 source manifest from Drive and check the workspace Phase 2 audit report for the actual code module inventory.
+I have the complete model inventory. There's a critical discrepancy to resolve: the audit reported faster-whisper-tiny.en as absent from Drive, but the v2.1 model registry (updated 2026-12-04) records a Drive archive with a file ID. Let me verify which is correct, and check the authority broker's trust anchor mechanism.
 
 
 Ran commands
 1
 
-Thought for 18 seconds
+Thought for 4 seconds
 
-I now have a comprehensive evidence base. The Phase 2 source manifest confirms the actual code modules in src/afc/: agents.py, approvals.py, asr.py, cli.py, dashboard.py, db.py, finance.py, models.py, orchestrator.py, security.py, subtitles.py, util.py. The Phase 2 Final Technical Audit Report (in workspace) describes the actual implementation with hermes_coo.py, bd_agent.py, production_agent.py, qa_agent.py, authority_broker.py, human_auth.py, permissions.py, message_bus.py, llm.py. Wait — the manifest lists different files than the audit report describes. The manifest has agents.py, approvals.py, asr.py, cli.py, dashboard.py, db.py, finance.py, models.py, orchestrator.py, security.py, subtitles.py, util.py. The audit report mentions hermes_coo.py, bd_agent.py, production_agent.py, qa_agent.py, authority_broker.py, human_auth.py, permissions.py, message_bus.py, llm.py. These are likely from different versions — the manifest is from the original Phase 2 source (v2.3.3 frozen baseline) and the audit report describes a different/later structure. Let me note that the manifest is the authoritative frozen baseline (SHA-256 verified), and the audit report describes the code inspection. Actually, looking more carefully: the manifest shows src/afc/agents.py (11368 bytes), orchestrator.py (20872 bytes), asr.py, approvals.py, db.py, finance.py, dashboard.py, security.py, subtitles.py, util.py, cli.py, models.py. The audit report (workspace) describes hermes_coo.py, bd_agent.py, production_agent.py, qa_agent.py, authority_broker.py, message_bus.py, llm.py, human_auth.py, permissions.py. These don't match exactly. This suggests the audit report may be describing a different (later v2.1/v2.2/v2.3) code structure than the frozen baseline in the manifest. The frozen baseline (manifest, AFC-Phase2-source.zip, SHA-256 718e16b5...) is the v2.3.3 baseline. The workspace afc-audit-v2.3.3/ has the extracted baseline. Let me check what files are actually in the frozen v2.3.3 baseline to resolve this discrepancy, since it's critical for the "which existing code can actually be reused" question. Actually, the manifest IS the v2.3.3 baseline (generated 2026-12-02, SHA-256 verified). The workspace audit report may describe a later corrective version. Let me check the actual v2.3.3 baseline files. But actually, I have enough evidence to make the adjudication. The key reusable components from the frozen v2.3.3 baseline (per manifest) are: util.py (atomic_write, canonical_json, sha256_*), approvals.py, db.py, security.py, finance.py, dashboard.py, cli.py, models.py. The transcription-specific ones are asr.py and subtitles.py. The agent orchestration is in agents.py/orchestrator.py. Wait, but the Phase 5.5 report says the baseline provides LocalLlamaCppBackend (src/afc/llm.py), qa_agent.py, SignedHumanReview, finance.py/dashboard.py patterns. But llm.py and qa_agent.py are NOT in the manifest! This is a discrepancy. The Phase 5.5 report references src/afc/llm.py and qa_agent.py as existing baseline capabilities, but the frozen v2.3.3 manifest does not list them. This is important: the Phase 5.5 report says these are "as designed, not extended here" baseline capabilities, but the frozen baseline manifest doesn't include llm.py or qa_agent.py. Let me verify by checking the actual extracted baseline in the workspace. Let me look at the actual v2.3.3 baseline src directory. Actually, the manifest might be truncated (the result said "middle of result omitted"). The manifest has 101 files but I only see the start and end. The middle (which would include src/afc/llm.py, hermes_coo.py, bd_agent.py, production_agent.py, qa_agent.py, authority_broker.py, message_bus.py, etc.) was omitted. So these files likely ARE in the baseline. Let me verify by checking the actual extracted baseline directory. Let me check the workspace afc-audit-v2.3.3 src/afc directory. This is critical for the reuse classification. Let me run a quick command.
+I have the model inventory. The key discrepancy: the audit said faster-whisper-tiny.en was absent from Drive, but the v2.1 model registry (updated 2026-12-04) records a Drive archive (drive_file_id: 1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw). Let me verify this via the Drive connector using list_connector_tools first, then search for the file. Actually, I should use search_files or list_files to verify. Let me check the drive for this file. But I need to use the right tool. Let me list the connector tools to find the right method, or just use search_files.Actually, I can use search_files with the name. Let me search for "faster-whisper" in Drive to verify whether the archive exists.
 
-The Phase 2 source manifest was truncated in the middle (where the src/afc/*.py agent modules would be). The Phase 5.5 report references llm.py and qa_agent.py as baseline capabilities, but I need to confirm which files actually exist in the frozen v2.3.3 baseline. Let me verify directly.
-
-
-Ran commands
-1
-
-Thought for 3 seconds
-
-I now have comprehensive evidence. The frozen v2.3.3 baseline contains all the agent modules: llm.py, qa_agent.py, hermes_coo.py, authority_broker.py, message_bus.py, human_auth.py, permissions.py, bd_agent.py, production_agent.py, asr.py, subtitles.py, db.py, approvals.py, finance.py, dashboard.py, security.py, util.py, sandbox.py, cli.py, models.py, model_registry.py, orchestrator.py, agents.py. Plus 4 migrations and 6 tests. Let me quickly verify the content of util.py and llm.py and security.py to confirm the reusable helpers mentioned in Phase 5.5 (atomic_write, canonical_json, sha256_*, validate_customer_input, LocalLlamaCppBackend, SignedHumanReview).
-
-Let me verify the specific reusable helper functions referenced in the Phase 5.5 report actually exist in the baseline code.
+I have the complete model inventory. There's a critical discrepancy to resolve: the audit said faster-whisper-tiny.en was absent from Drive, but the v2.1 model registry records a Drive archive. Let me verify via Drive search.
 
 
-Ran commands
-1
+Thought for 15 seconds
 
-Thought for 42 seconds
+The faster-whisper archive IS in Drive (id 1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, dated 2026-12-04). This is an important correction to the audit's MODEL-001 finding. The audit said the Whisper model was "absent from Drive and AFC-Phase2-source.zip". But the v2.1 model registry (2026-12-04) records a Drive archive, and the Drive search confirms the file exists. The audit's MODEL-001 finding was based on the older model-manifest.json (Drive ID 1YYy3gCb6FkjwVRTPHxZYjrsg8kSnU-U6, dated 2026-12-02), which did NOT have the archive. The v2.1 manifest (AFC-P2C-MODEL-AND-DEPENDENCY-MANIFEST-v2.1.json, 2026-12-04) and licenses/model-manifest-v2.1.json (verified 2026-12-04) DO record the archive. So the faster-whisper model was archived to Drive on 2026-12-04, after the original MODEL-001 gap was identified on 2026-12-02. The Qwen2.5-1.5B and Qwen2.5-0.5B GGUF files are NOT in Drive (they exceed the 100MB cap), and are NOT in AFC-Phase2-source.zip. They were verified_existing at /var/tmp/afc-work/models/ in the ephemeral session, but that's not durable. This is a critical distinction:- faster-whisper-tiny.en: NOW durably archived in Drive (as of 2026-12-04). MODEL-001 partially resolved for Whisper.- Qwen2.5-1.5B-Instruct: NOT in Drive (exceeds 100MB cap), NOT in source zip. Still a durability gap.- Qwen2.5-0.5B-Instruct: NOT in Drive, NOT in source zip. Still a durability gap (but this is the benchmark model, not required for invoice processing).So the audit's MODEL-001 finding was partially outdated — the Whisper archive was added on 2026-12-04. But the *** LLM weights (required for invoice processing) remain a durability gap. This is exactly the kind of "do not treat previous AI-generated audit conclusions as automatically correct" the MD asked for. Now I have all the evidence I need. Let me write the execution strategy review report. Let me organize:1. Executive recommendation2. Verified current project state3. Phase 2 gate dependency resolution (MDP2-01 to MDP2-09, classify: Required before development / Required during implementation / Required before production / Deferred / Not applicable)4. Reusable infrastructure assessment5. Minimum technical foundation6. Model inventory and unresolved issues7. Recommended implementation sequence8. Acceptance criteria for each stage9. Deferred work and unnecessary complexity10. Risks, dependencies and unresolved decisions11. Exact first implementation assignmentLet me write this now. I have all the evidence.
 
-I now have a complete evidence base. Let me synthesize what I've found for each of the 4 adjudication questions:1. Original seven-phase structure: - No document titled "seven-phase" or "Phase 1-7 roadmap" exists in Drive (search returned 0 results). - The authoritative original roadmap is 08-Implementation-Roadmap.md (AFC-0002-R1-H, 2026-12-02), which defines Phases 0–10 (eleven gated steps). - The Phase 5.5/5.6 documents reference "Phase 5: Operational Readiness & Commercial Preparation" with sub-phases 5.1–5.7. This implies a macro structure (Phase 1=feasibility, Phase 2=implementation, Phase 3=deployment, Phase 4=closure, Phase 5=commercial prep, Phase 6=launch, Phase 7=scale-up). - BUT this macro structure is never explicitly chartered as a seven-phase document. It's a reconstruction from document headers and references. - The Phase 5.5 FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md §10 roadmap table explicitly maps steps to stages "5.1" through "5.5" — this is the only place a sub-phase structure is explicitly enumerated. - Conclusion: No explicitly approved seven-phase roadmap document exists. The original authoritative roadmap is the Phases 0–10 document. The seven-phase structure is a later reconstruction. The two are different planning levels (0–10 = tactical implementation steps; 1–7 = macro corporate phases), not conflicting roadmaps — but the macro structure was never formally chartered.2. Phase 2 dependency relevance (MDP2-01 to MDP2-09):Let me classify each: - MDP2-01 (Intelligent Hermes COO with persistent memory, planning, delegation, monitoring, exception handling): The invoice service needs orchestration/delegation/approval gating. The hermes_coo.py exists (91KB). The COO pattern is REQUIRED for shared infrastructure/security — it's the orchestrator that gates approvals. But the full "intelligent" LLM-backed COO is not verified. For the invoice service, the COO's role is delegation + approval gating + monitoring. → REQUIRED for shared infrastructure/security (the orchestration/approval layer is needed; the full LLM-backed intelligence is a later improvement). - MDP2-02 (Genuine model-backed Business Development agent): BD agent is for lead research/qualification. The invoice service needs customer intake but not necessarily BD agent. The bd_agent.py exists. → NOT APPLICABLE to invoice processing service directly (BD is a commercial/lead-gen function, not part of the invoice pipeline). Actually, wait — it's part of the broader company, but for the invoice-processing service specifically, the BD agent is not required. → NOT APPLICABLE (for the invoice service pipeline; BD is a separate commercial function). - MDP2-03 (Production agent integrating the actual Whisper workflow): Whisper is ASR (speech-to-text). The invoice service is document/invoice processing — no ASR needed. → TRANSCRIPTION-SPECIFIC. Not required for invoice service. - MDP2-04 (Independent AI-assisted QA and Customer Success agent): The invoice service explicitly requires independent QA (deterministic + LLM semantic) and customer success/response. The qa_agent.py exists (17KB) and the Phase 5.5 report says it's a "direct template for document QA." → REQUIRED for the current invoice-processing service (QA is core to the invoice service's value proposition). - MDP2-05 (Real free/local/open-source model integration; no fake LLM responses): The invoice service uses a local LLM (Qwen2.5-1.5B) for field mapping. The llm.py LocalLlamaCppBackend exists. → REQUIRED for the current invoice-processing service (the local LLM is the field-mapping engine). Currently PARTIAL (model weights not durably stored). - MDP2-06 (Working integration between Hermes and all three specialist agents): The invoice service uses the broker/approval architecture. The message_bus.py and hermes_coo.py exist. The integration is the backbone. → REQUIRED for shared infrastructure/security (the broker-mediated integration is the authority architecture; needed for approvals/audit). - MDP2-07 (Level 2 autonomy: consequential external actions require human approval): The invoice service explicitly requires Level-2 human approval before delivery. The approvals.py/authority_broker.py/human_auth.py exist. → REQUIRED for shared infrastructure/security (human approval gate is mandatory; do not waive). - MDP2-08 (End-to-end testing: model failures, timeouts, invalid outputs, duplicate tasks, retries, recovery, authorization): Any production service needs E2E testing. The invoice service needs this. → REQUIRED for shared infrastructure/security (reliability/recovery; do not waive). - MDP2-09 (Reproducible source code, *** evidence, documentation, verified Drive delivery): The invoice service needs reproducible delivery. → REQUIRED for shared infrastructure/security (reproducibility/audit; do not waive). So the gate question: The entire Phase 2 acceptance gate does NOT need to block invoice-service development. Only the shared requirements (MDP2-01 infrastructure, MDP2-04 QA, MDP2-05 local model, MDP2-06 integration, MDP2-07 approvals, MDP2-08 E2E testing, MDP2-09 reproducibility) must be satisfied. MDP2-02 (BD) is not applicable to the invoice service, and MDP2-03 (Whisper/transcription) is transcription-specific and not required. BUT — the shared requirements are still NOT ACCEPTED (0/9). The model weights aren't durably stored (MODEL-001). So the shared subset still needs resolution. The invoice service can't be built on a non-accepted shared foundation without risk. The recommendation: the gate should be re-scoped to require only the shared subset (MDP2-01, 04, 05, 06, 07, 08, 09) for invoice-service development, while MDP2-02 and MDP2-03 can be deferred/separated.3. Minimum functional product path: Mapping existing architecture + Phase 5 docs to invoice service: Reusable from frozen v2.3.3 baseline (verified to exist in code): - util.py: atomic_write, canonical_json, sha256_bytes/text/file, ensure_within, new_id, utc_now — provenance/audit helpers. ✓ - llm.py: LocalLlamaCppBackend (genuine ***-cpp-python GGUF, structured output via Pydantic/GBNF, timeout/error handling, is_real_local_model=True) — local LLM backend for field mapping. ✓ (but model weights not durably stored) - security.py: validate_customer_input (symlink/traversal guards, suffix allowlist, size cap) — input validation pattern. ✓ (but currently configured for audio/video suffixes, NOT PDF — needs extension) - approvals.py + human_auth.py: ApprovalWorkflowGateway, HumanApprovalAuthority, Ed25519 SignedHumanDecision, SignedHumanReview pattern — Level-2 human approval + signed review. ✓ - authority_broker.py: isolated broker daemon, role-scoped clients, audit chain. ✓ - db.py: SQLite schema with customers, orders, tasks, deliverables, qa, approvals, audit, finance tables; SHA-256 audit chain. ✓ - qa_agent.py: deterministic + LLM semantic QA pattern — template for document QA. ✓ - finance.py + dashboard.py: financial tracking + reporting patterns. ✓ - message_bus.py: typed inter-agent messages with payload_hash. ✓ - sandbox.py: worker confinement. ✓ - permissions.py: role-scoped SQL/capability restrictions. ✓ - model_registry.py: model registry pattern. ✓ Unbuilt / requires new construction: - PDF extraction libraries (PyMuPDF, pdfplumber, Camelot, Docling) — NOT in baseline, NOT installed. Must be added in owner WSL2. - Document extraction + validation module (parse → map → validate) — NOT built. - Document QA module for invoices (adapt qa_agent.py pattern) — NOT built. - Ground-truth authoring/rendering tooling — NOT built. - Invoice-specific input validation (PDF suffix, not audio) — needs extension of security.py. - Field mapping schema for invoices — NOT built. - Excel/CSV output assembly — NOT built (openpyxl/pandas not in baseline). Mandatory prerequisites (before any end-to-end demo): 1. Owner WSL2 environment established + dev copy of frozen baseline. 2. PDF library licensing decision (PyMuPDF AGPL question). 3. Exact library versions pinned. 4. Model weights (Qwen2.5-1.5B GGUF) durably available. 5. F-02 (Drive backup/restore) — for any real data; for synthetic pilot, Architecture A (local-only) avoids this. 6. Security/isolation: sandbox confinement validated for document processing. Later improvements (not needed for minimum demo): - OCR (Tesseract/EasyOCR) for scanned PDFs — excluded from pilot scope. - Docling for complex layouts — excluded from pilot scope. - Arabic support — deferred. - ERP integrations — deferred. - Multiple currencies — deferred. - Customer demand validation — separate workstream. - Fiverr gig publication — Phase 6. Minimum end-to-end demo path (synthetic, 50 fictional invoices): 1. Intake: validate PDF input (extend security.py for .pdf suffix). 2. Extraction: pdfplumber/Camelot extract text+tables. 3. Field mapping: LocalLlamaCppBackend maps to schema (Qwen2.5-1.5B). 4. Deterministic validation: total-sum, VAT math, required-field, duplicate checks. 5. Human verification: 100% field verification (SignedHumanReview). 6. Output: openpyxl/pandas generate .xlsx + .csv. 7. Error handling: exception queue, no silent failures, audit trail. 8. Backup/recovery: SQLite online backup (baseline pattern); for synthetic pilot, local-only (Architecture A). 9. Security: sandbox confinement, broker-gated approvals, audit chain.4. Final output: One concise report AFC-ROADMAP-AUDIT-ADJUDICATION.md.Let me now write the report. I need to be careful about:- Not describing a reconstructed structure as the original.- If no authoritative seven-phase source exists, state that clearly.- Classifying each MDP2 criterion with technical reason and source.- Not waiving security/backup/reliability controls.- Separating mandatory prerequisites from later improvements.- Not assuming historical code works without evidence (but I've verified the code exists in the frozen baseline).Let me write the report now.
-
-I now have complete evidence across all four adjudication questions. Let me write the single concise adjudication report.
+Critical finding: the faster-whisper-tiny.en archive does exist in Drive (file 1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, dated 2026-12-04) — the prior audit's MODEL-001 finding that it was "absent from Drive" was outdated (based on the 2026-12-02 manifest). The Qwen LLM weights, however, remain a genuine durability gap. I now have complete evidence. Let me write the report.
 
 Wrote
-afc-roadmap-audit/AFC-ROADMAP-AUDIT-ADJUDICATION.md
-236 lines
+afc-roadmap-audit/AFC-EXECUTION-STRATEGY-REVIEW.md
+382 lines
 open
-AFC — ROADMAP AUDIT ADJUDICATION
+AFC — EXECUTION STRATEGY REVIEW
 MD
-AFC — ROADMAP AUDIT ADJUDICATION
-Narrowly Scoped Read-Only Adjudication of Unresolved Issues
-Document: AFC-ROADMAP-AUDIT-ADJUDICATION.md
-Adjudication date: 2026-12-04
-Prepared by: Independent Senior Project Auditor (read-only)
+AFC — EXECUTION STRATEGY REVIEW
+Chief Technical Architect & Project Execution Auditor Assessment
+Document: AFC-EXECUTION-STRATEGY-REVIEW.md
+Review date: 2026-12-04
+Prepared by: Chief Technical Architect and Project Execution Auditor
 Reporting to: Managing Director, AI Freelance Corporation (AFC)
-Classification: Read-only adjudication — disposable workspace, NOT uploaded
-Scope: Adjudicates (1) original seven-phase structure, (2) Phase 2 dependency relevance, (3) minimum functional product path. No source-code changes, no repo modifications, no new phases, no pilot execution, no changes to accepted deliverables, no modification of frozen Phase 5.5 R3.1 model or Phase 5.6 R1.3 design.
+Classification: Read-only strategy assignment — disposable workspace, NOT uploaded
+Scope: Move AFC from current state to a functioning, commercially usable Verified Invoice Data Extraction service. Priority: a working product, not architectural perfection or further documentation.
 
-1. CONFIRMED ORIGINAL ROADMAP HIERARCHY
-1.1 Finding: No explicitly approved seven-phase roadmap ever existed as a standalone charter
-Evidence:
+Authorization boundary: Read-only. No source-code changes, no DB changes, no installs, no downloads, no config changes, no migrations, no deployment, no repo modifications, no phase-status changes, no pilot execution, no changes to accepted/frozen deliverables (Phase 5.5 R3.1, Phase 5.6 R1.3). Non-mutating inspection only.
 
-Drive search_files for files named with "seven-phase," "Phase-1-7," "Phase 1–7," or any "Phase" + "Roadmap/Plan/Structure/Hierarchy" returned 0 results.
-The single authoritative original-plan roadmap document is 08-Implementation-Roadmap.md (Document ID AFC-0002-R1-H, dated 2026-12-02), located in AI_FREELANCE_CORPORATION/01_CORPORATE_INTELLIGENCE/AFC-0002-R1_Architecture_Corrections/. It defines Phases 0 through 10 (eleven gated implementation steps), not seven phases. This is the only roadmap document in Google Drive that enumerates a phase sequence.
-The AFC-0002-R1 Index-and-Validation-Report (00-AFC-0002-R1-Index-and-Validation-Report.md) confirms 08-Implementation-Roadmap.md as Deliverable H of the AFC-0002-R1 package and lists its MD5/SHA-256, confirming it as the authoritative original roadmap artifact.
-The AFC-0001 Corporate Feasibility Report and AFC-0002 Complete Technical Architecture define the pre-roadmap planning baseline (feasibility + architecture), but do not enumerate a seven-phase sequence.
-Conclusion: No authoritative seven-phase source exists. There is no document in Google Drive or the workspace that was ever approved as a "seven-phase roadmap." The original approved roadmap is the Phases 0–10 sequence in 08-Implementation-Roadmap.md.
+1. EXECUTIVE RECOMMENDATION
+Stop producing documentation. Start building.
 
-1.2 The current seven-phase structure is a later reconstruction
-The seven-phase macro structure (Phase 1 = Feasibility, Phase 2 = Implementation, Phase 3 = Deployment, Phase 4 = Closure, Phase 5 = Commercial Preparation, Phase 6 = Launch, Phase 7 = Scale-up) is not found in any single charter. It is a structural grouping reconstructed from:
+AFC has spent the past two weeks producing extensive, well-corrected design documents (Phase 5.5 R1→R3.1, Phase 5.6 R1.1→R1.3) while zero lines of invoice-processing code have been written and zero invoices have been processed. The design is converged and frozen. The blocker is not design — it is execution environment readiness and model durability.
 
-Document headers in Phase 5.5/5.6 deliverables (e.g., "Phase 5: Operational Readiness & Commercial Preparation").
-The Phase 5.5 roadmap table (AFC-PHASE5.5-FIRST-COMMERCIAL-SERVICE-RESEARCH-DESIGN-REPORT.md §J), which explicitly maps implementation steps to sub-phase stages 5.1 through 5.5 — the only place a sub-phase structure is formally enumerated.
-Cross-references in Phase 5.5/5.6 records to "Phase 4 closure," "Phase 4 blocker" (F-01), and the original 08-Implementation-Roadmap.md §15 ("Revenue-funded future upgrades") for Phase 7.
-This reconstruction is not the original. It was not approved as a standalone document. The prior audit's seven-phase grouping was explicitly flagged as a "structural reconstruction, not a verbatim original document."
+Recommended strategy: a single, narrow, gated build track that reuses the existing Phase 2 authority architecture and builds only the invoice-specific extraction pipeline on top of it. Do not build a new agent framework. Do not build transcription. Do not rebuild functioning components. Reuse what works, build only what is missing.
 
-1.3 How the Phases 0–10 roadmap relates to the current Phase 1–7 structure
-The two structures represent different levels of planning, not conflicting roadmaps:
+The critical path is: (1) establish the owner's WSL2 dev environment + retrieve the Qwen LLM weights, (2) build the invoice extraction/validation pipeline reusing llm.py/qa_agent.py/approvals.py patterns, (3) run the Phase 5.6 R1.3 synthetic pilot (already designed — do not redesign it), (4) verify Excel/CSV output + human-review workflow, (5) only then consider commercial launch.
 
-Level	Structure	Source	Nature
-Tactical / implementation	Phases 0–10	08-Implementation-Roadmap.md (AFC-0002-R1-H, 2026-12-02)	The approved original roadmap. Eleven sequential gated steps for building and launching the transcription/subtitle service. This is the only approved roadmap.
-Macro / corporate	Phase 1–7 (reconstructed)	Document headers + Phase 5.5 sub-phase table + cross-references	A later structural grouping that emerged as the project advanced. Never chartered or approved as a standalone document.
-The macro structure groups the tactical Phases 0–10 (e.g., Phase 1 macro ≈ tactical Phases 0–1; Phase 2 macro ≈ tactical Phases 2–5; Phase 6 macro ≈ tactical Phases 9–10) and extends beyond the original tactical roadmap with Phase 4 (closure) and Phase 5 (commercial preparation) work that evolved after the original roadmap was authored.
+The single biggest risk to this strategy: the owner's WSL2 environment (~/afc-development/workspace) is not established in this container and has never been verified. If it cannot be established, nothing builds. This is the first thing to confirm.
 
-They do not conflict — the tactical roadmap defines how to execute; the macro grouping describes what has been worked on. But the macro grouping was never formally approved, and the tactical roadmap remains the authoritative approved baseline. Do not treat the reconstructed seven-phase structure as the original approved roadmap.
+2. VERIFIED CURRENT PROJECT STATE
+2.1 What exists (verified by inspecting the frozen v2.3.3 baseline)
+The frozen baseline AFC-Phase2-source.zip (Drive ID 1dr5amvgBfbwiK9A9adMPhizvfB9NUiXV, SHA-256 718e16b513c219041e1083068d9b357a62f0cbca502bcf155660a22da8093047) was extracted to /home/user/afc-audit-v2.3.3/ and inspected. It contains:
 
-2. PHASE 2 DEPENDENCY CLASSIFICATION
-The original 08-Implementation-Roadmap.md and Phase 2 core were built around transcription/subtitle functionality. The current commercial service is Verified Invoice Data Extraction. The MD-approved v1.0 acceptance criteria (MDP2-01–MDP2-09, from AFC-PHASE2-CORRECTIVE-ASSIGNMENT-MD-APPROVED-v1.0.md, preserved verbatim in AFC-ACCEPTANCE-CRITERIA-v3-2026-12-04.md) are classified below for relevance to the current invoice-processing service. Code existence was verified against the frozen v2.3.3 baseline (/home/user/afc-audit-v2.3.3/src/afc/).
+24 src/afc/*.py modules (~8,321 LOC): a real llama-cpp-python GGUF backend, faster-whisper ASR backend, four LLM-backed agents (Hermes COO, BD, Production, QA/CS), an out-of-process authority broker with Ed25519 human approvals, kernel-enforced worker confinement, SQLite state, and crash/backup recovery.
+4 SQLite migrations (0001–0004) with append-only triggers on finance_transactions and audit_logs, SHA-256 audit chain, and role-scoped permissions.
+6 test files (test_system.py, test_actual_asr.py, test_integration_real_models.py, test_unit_faults_and_security.py, test_phase2_2_approval_security.py, test_phase2_3_adversarial_authority.py).
+Pinned dependencies (requirements.lock): llama-cpp-python==0.3.38, faster-whisper==1.2.1, ctranslate2==4.9.1, pydantic==2.13.4, cryptography==46.0.7, hermes-agent==0.19.0.
+Code-level verification confirmed (not just document claims):
 
-2.1 Classification Table
-ID	Criterion (verbatim)	Classification	Technical Reason & Source
-MDP2-01	Intelligent Hermes COO with persistent memory, planning, delegation, monitoring and exception handling	REQUIRED — shared infrastructure/security	The invoice service's delivery workflow (Phase 5.5 §G, §F.4) requires orchestration, task delegation, monitoring, and the approval-gating that the COO mediates. hermes_coo.py (91 KB) exists in the frozen baseline and implements execute_integrated_company_workflow(), FTS5 persistent memory, and exception recovery. The COO is the authority layer that gates delivery releases. However, the full "intelligent" LLM-backed planning is not independently verified (MDP2-05 gap); the delegation/monitoring/approval-gating subset is required, the full LLM intelligence is a later improvement.
-MDP2-02	Genuine model-backed Business Development agent	NOT APPLICABLE	The BD agent (bd_agent.py, 13 KB) performs lead research, qualification, and gig-prep — a commercial/lead-generation function, not part of the invoice-processing pipeline. The invoice service does not require a BD agent to extract, validate, and deliver invoice data. BD is relevant to Phase 6 (customer acquisition), not the invoice service itself.
-MDP2-03	Production agent integrating the actual Whisper workflow	TRANSCRIPTION-SPECIFIC	Whisper/faster-whisper (asr.py, 4.3 KB; production_agent.py, 14 KB) is automatic speech recognition (audio→text). The invoice service processes document PDFs, not audio. No ASR is involved. This criterion is specific to the original transcription/subtitle service and is not required for invoice processing.
-MDP2-04	Independent AI-assisted QA and Customer Success agent	REQUIRED — for the invoice service	The invoice service's core value proposition is deterministic validation + independent QA + human review (Phase 5.5 §D.5, §F.3; Phase 5.6 design §3). qa_agent.py (17 KB) implements the deterministic-structural + LLM-semantic QA pattern that Phase 5.5 §F.4 explicitly calls "a direct template for document QA." QA is central to the invoice service, not merely shared infrastructure.
-MDP2-05	Real free/local/open-source model integration. No fake LLM responses.	REQUIRED — for the invoice service	The invoice service uses a local LLM (Qwen2.5-1.5B-Instruct GGUF) for document-type classification and field mapping (Phase 5.5 §F.1, §F.3; Phase 5.6 design §1). llm.py (LocalLlamaCppBackend, 10 KB) implements genuine llama-cpp-python GGUF inference with structured-output/Pydantic validation, timeout/error handling, and is_real_local_model=True. Currently PARTIAL: the model weights are not durably stored (MODEL-001), so real-model execution is not independently verified. This is a mandatory prerequisite for the invoice service.
-MDP2-06	Working integration between Hermes and all three specialist agents	REQUIRED — shared infrastructure/security	The invoice service's delivery workflow routes through the broker-mediated agent architecture: intake → classification → extraction → validation → QA → human review → approval → delivery (Phase 5.5 §G). message_bus.py (6 KB) implements typed inter-agent messages with payload-hashing; hermes_coo.py orchestrates. The integration/authority architecture is required. Note: the "three specialist agents" (BD/Production/QA) may be re-scoped for invoice processing (Production→Extraction, QA→Document-QA), but the integration backbone is required.
-MDP2-07	Level 2 autonomy: consequential external actions require human approval	REQUIRED — shared infrastructure/security	The invoice service mandates Level-2 human approval before delivery release (Phase 5.5 §D.8; §F.4 "Approval gateway → Level-2 human approval before delivery release"). approvals.py (9 KB), human_auth.py (32 KB, Ed25519 SignedHumanDecision), and authority_broker.py (78 KB) implement this. Do not waive. This is a genuine security/authority control.
-MDP2-08	End-to-end testing: model failures, timeouts, invalid outputs, duplicate tasks, retries, recovery, authorization	REQUIRED — shared infrastructure/security	Any production invoice service needs E2E testing of failure modes, retries, recovery, and authorization. The frozen baseline has 6 test files (tests/), including test_integration_real_models.py and test_unit_faults_and_security.py. Do not waive reliability/recovery testing. Currently the 18/18 vs 17/17 discrepancy (EVIDENCE-001) is unresolved.
-MDP2-09	Reproducible source code, test evidence, documentation and verified Google Drive delivery	REQUIRED — shared infrastructure/security	Reproducibility and verified delivery are required for any production service. The v3 continuity package and RECOVERY-TEST-001 (records-only, PASS WITH CONDITIONS) partially satisfy this, but MODEL-001 (durable model packaging) and v1.0 test artifacts remain outstanding. Do not waive reproducibility.
-2.2 Gate Determination
-The entire Phase 2 acceptance gate does NOT need to block invoice-service development. Only the shared-requirement subset must be satisfied before invoice-service implementation:
+llm.py::LocalLlamaCppBackend — genuine local LLM, is_real_local_model=True, refuses raw DB handles, enforces schema via GBNF+Pydantic, logs every call to broker. Reusable for invoice field mapping.
+util.py — atomic_write, canonical_json, sha256_bytes/text/file, ensure_within. Reusable for provenance/audit.
+approvals.py + human_auth.py — ApprovalWorkflowGateway (holds zero signing keys), HumanApprovalAuthority, Ed25519 SignedHumanDecision, HumanTrustAnchor. Reusable for human-review gating.
+authority_broker.py — out-of-process broker daemon, role-scoped clients, SQL firewall, cryptographic authority chain. Reusable for the authority layer.
+qa_agent.py::QAAgent — deterministic-structural + LLM-semantic QA pattern. Reusable as template for invoice QA.
+db.py — SQLite schema: actors, customers, orders, tasks, deliverables, qa_checks, revisions, approval_requests/decisions/consumptions, finance_transactions, audit_logs, backup_runs, security_audit_chain. Reusable for state/audit.
+message_bus.py — typed inter-agent messages (DELEGATE_TASK, TASK_RESULT, APPROVAL_GATE) with payload-hashing and route enforcement. Reusable for orchestration.
+sandbox.py + permissions.py — worker confinement, role-scoped SQL restrictions. Reusable for security.
+2.2 What does NOT exist
+No invoice-processing code. No PDF extraction module, no invoice field-mapping schema code, no invoice-specific validation logic, no Excel/CSV output assembly, no ground-truth tooling.
+No PDF libraries (PyMuPDF, pdfplumber, Camelot, Docling) — not in baseline, not installed.
+No openpyxl/pandas — not in baseline requirements.lock.
+validate_customer_input in security.py is configured for audio/video suffixes only (.wav, .mp3, .m4a, .flac, .ogg, .mp4, .mov, .mkv, .webm). No PDF support. Must be extended.
+The owner's WSL2 environment (~/afc-development/workspace) — NOT present in this container (verified: afc-development does not exist). Never verified on the owner's actual laptop.
+2.3 Acceptance state
+Phase 2 v1.0: 0/9 criteria accepted (MDP2-01–MDP2-09). The Phase 2 Final Technical Audit Report (AFC-PHASE2-FINAL-TECHNICAL-AUDIT-REPORT.md, in workspace/Drive) reported MDP2-01/02/03/04/06/07 as PASS against the transcription service, but MDP2-05 as PARTIAL (real-model execution not independently reproduced in that audit session because weights were absent).
+EVIDENCE-001: 18/18 vs 17/17 test discrepancy — cause unestablished, both logs preserved.
+MODEL-001: partially outdated (see §6) — faster-whisper-tiny.en is now archived in Drive (2026-12-04); Qwen LLM weights remain a durability gap.
+2.4 Documentation state
+398 Drive files; 40+ workspace AFC MD files across Phases 2–5.6.
+Phase 5.5 R3.1 (frozen financial model) and Phase 5.6 R1.3 (frozen pilot design) are converged and authoritative. Further correction rounds on these would be documentation overhead, not progress.
+Zero revenue, zero orders, zero completed workflow demos, zero operational usability.
+3. PHASE 2 GATE DEPENDENCY RESOLUTION
+Each MDP2 criterion is classified for the invoice-processing service (not the original transcription service). Classification reflects when the requirement must be satisfied relative to the invoice product.
 
-Classification	Criteria	Must Satisfy Before Invoice Development?
-REQUIRED — shared infrastructure/security	MDP2-01, MDP2-06, MDP2-07, MDP2-08, MDP2-09	YES — these are the authority/security/reliability backbone. Do not waive.
-REQUIRED — for the invoice service	MDP2-04, MDP2-05	YES — QA and local-LLM integration are core to the invoice service.
-TRANSCRIPTION-SPECIFIC	MDP2-03	NO — Whisper/ASR is not used by invoice processing. May be deferred or separated.
-NOT APPLICABLE	MDP2-02	NO — BD agent is a commercial/lead-gen function, not part of the invoice pipeline. May be deferred.
-Rationale: The original Phase 2 acceptance was scoped to the transcription/subtitle service. MDP2-03 (Whisper) and MDP2-02 (BD) were designed for that service. The invoice service shares the authority architecture, QA pattern, local-LLM backend, and integration backbone (MDP2-01, 04, 05, 06, 07, 08, 09) but does not use ASR or BD. Therefore the gate should be re-scoped: invoice-service development is gated on the 7 shared/invoice-specific criteria (MDP2-01, 04, 05, 06, 07, 08, 09), while MDP2-02 and MDP2-03 can be tracked separately for the (now-deferred) transcription service.
+ID	Criterion	Classification	Reason & Evidence
+MDP2-01	Intelligent Hermes COO (persistent memory, planning, delegation, monitoring, exception handling)	Required during implementation	The invoice delivery workflow (Phase 5.5 §G) routes through the COO's delegation + approval-gating + monitoring. hermes_coo.py (91 KB) exists and implements execute_integrated_company_workflow(). The COO is the orchestration backbone. But: the full "intelligent" LLM-backed planning is not independently verified (MDP2-05 gap). The delegation/monitoring/approval-routing subset is needed during implementation; the full LLM planning intelligence is not blocking — the deterministic orchestration path works.
+MDP2-02	Genuine model-backed Business Development agent	Not applicable to the invoice service	bd_agent.py performs lead research/qualification/gig-prep — a commercial acquisition function, not part of the invoice extraction/validation/delivery pipeline. The invoice service does not require a BD agent. Defer entirely.
+MDP2-03	Production agent integrating the actual Whisper workflow	Not applicable to the invoice service	Whisper/faster-whisper (asr.py) is speech recognition (audio→text). The invoice service processes document PDFs. No ASR is involved. Transcription is deferred per MD scope. Do not require this for invoice development.
+MDP2-04	Independent AI-assisted QA and Customer Success agent	Required during implementation	The invoice service's core value is deterministic validation + independent QA + human review (Phase 5.5 §D.5, §F.3). qa_agent.py (17 KB) implements the deterministic+LLM-semantic QA pattern that Phase 5.5 §F.4 calls "a direct template for document QA." QA is central to the product. Must be built/adapted during implementation.
+MDP2-05	Real free/local/open-source model integration; no fake LLM responses	Required before development	The invoice service requires the local LLM (Qwen2.5-1.5B-Instruct GGUF) for document classification + field mapping (Phase 5.5 §F.1/§F.3; Phase 5.6 design §1). llm.py::LocalLlamaCppBackend exists and is genuine (is_real_local_model=True). BUT the model weights are not durably stored (see §6) — this is a pre-development blocker. The LLM must actually execute before any invoice code can be tested.
+MDP2-06	Working integration between Hermes and all three specialist agents	Required during implementation	The invoice workflow routes through the broker-mediated agent architecture. message_bus.py + hermes_coo.py provide the integration backbone. Re-scope: the "three specialist agents" become Extraction/QA/Approval for invoices. The integration/authority architecture is required during implementation; the specific agent count/roles may be simplified (see §4 — do not introduce new agents unnecessarily).
+MDP2-07	Level 2 autonomy: consequential external actions require human approval	Required before production	The invoice service mandates human approval before delivery release (Phase 5.5 §D.8). approvals.py/human_auth.py/authority_broker.py implement Ed25519-signed human approvals. Do not waive. This is a genuine production safety control. The mechanism exists; it must be wired into the invoice workflow and verified before production.
+MDP2-08	End-to-end testing (model failures, timeouts, invalid outputs, duplicate tasks, retries, recovery, authorization)	Required during implementation + Required before production	Two distinct phases: (a) Infrastructure-level E2E (model failures, timeouts, retries, recovery, authorization bypass) — required during implementation, using the existing tests/ suite adapted for invoices. The baseline test infrastructure exists. Do NOT require invoice-specific product E2E testing before invoice software exists — that is circular. (b) Product-level E2E (invoice processing end-to-end) — required before production, once the invoice pipeline exists. The Phase 5.6 pilot acceptance criteria define these thresholds. The 18/18 vs 17/17 discrepancy (EVIDENCE-001) must be resolved as part of infrastructure verification.
+MDP2-09	Reproducible source code, test evidence, documentation, verified Drive delivery	Required before production	Reproducibility is required for production delivery. Separate layers: (a) Source reproducibility — the frozen v2.3.3 baseline is hash-verified (SHA-256 80e1b566…d36c1d24); invoice code must be added under the same discipline. (b) Model reproducibility — MODEL-001: faster-whisper now archived in Drive; Qwen weights still gap (see §6). (c) Drive delivery — RECOVERY-TEST-001 passed (records-only). Model packaging for the Qwen LLM remains outstanding. Required before production, not before development.
+3.1 Gate determination
+Phase 2 v1.0 does NOT need to be fully accepted before invoice development begins. The criteria split cleanly:
 
-Critical caveat: The 7 shared/invoice-specific criteria are currently NOT ACCEPTED (0/9 overall). MDP2-05 is PARTIAL (model weights absent from durable storage). MDP2-08 has an unresolved test-count discrepancy. The invoice service cannot be built on a non-accepted shared foundation. The re-scoping does not waive controls — it correctly identifies which controls apply to the invoice service.
+Pre-development blockers (must satisfy before any invoice code is written): MDP2-05 only — the local LLM must actually execute (weights must be available and verified). Without this, no field-mapping code can be tested.
+Implementation-time requirements (satisfy during the build): MDP2-01, MDP2-04, MDP2-06, MDP2-08 (infrastructure layer). These reuse existing code; they are wiring/adaptation, not new construction.
+Pre-production requirements (satisfy before commercial launch): MDP2-07, MDP2-08 (product layer), MDP2-09. These are the genuine safety/reliability gates.
+Deferred/Not applicable: MDP2-02 (BD), MDP2-03 (Whisper/transcription).
+The invoice service is NOT gated on the full transcription-service Phase 2 acceptance. It is gated on MDP2-05 (LLM execution) before development, and MDP2-07 + MDP2-08(product) + MDP2-09 before production. This is a re-scoping, not a waiver — security, backup, reliability, and human-approval controls are preserved, not bypassed.
 
-3. MINIMUM FUNCTIONAL PRODUCT PATH
-3.1 Existing AFC architecture mapped to the invoice-processing service
-The frozen v2.3.3 baseline (/home/user/afc-audit-v2.3.3/, SHA-256 80e1b566…d36c1d24, 1,190,739 B, verified) contains 24 src/afc/*.py modules (~8,321 LOC) + 4 migrations + 6 test files. Code existence was verified directly.
+4. REUSABLE INFRASTRUCTURE ASSESSMENT
+Inspected against the actual frozen v2.3.3 codebase at /home/user/afc-audit-v2.3.3/src/afc/.
 
-Components that EXIST and CAN be reused (verified in code):
+4.1 Reusable immediately (verified in code, no modification needed)
+Component	File	Reuse for Invoice Service
+Local LLM backend	llm.py (LocalLlamaCppBackend)	Field mapping + document classification. Genuine llama-cpp-python, GBNF+Pydantic structured output, timeout/error handling, broker-logged. Core reuse.
+Provenance/audit helpers	util.py (atomic_write, canonical_json, sha256_*, ensure_within)	SHA-256 manifests, audit chain, atomic output. Core reuse.
+Authority broker	authority_broker.py	Out-of-process broker, role-scoped clients, SQL firewall, Ed25519 authority chain. Core reuse — this is the security backbone.
+Approval / human-review	approvals.py + human_auth.py (HumanApprovalAuthority, SignedHumanDecision, HumanTrustAnchor)	Level-2 human approval before delivery; signed reviewer attestation. Core reuse.
+Message bus	message_bus.py (AgentMessageBus)	Typed inter-agent messages with payload-hashing + route enforcement. Reuse for orchestration.
+DB schema	db.py + migrations/0001–0004.sql	SQLite schema (customers, orders, tasks, deliverables, qa, approvals, audit, finance) with append-only triggers. Reuse — the schema is general enough for invoice orders.
+Sandbox / permissions	sandbox.py + permissions.py	Worker confinement, role-scoped SQL. Reuse for security isolation.
+Model registry	model_registry.py + config/model_registry.json	Model version pinning, SHA-256 verification, policy enforcement. Reuse.
+Finance/reporting	finance.py + dashboard.py	Financial tracking + reporting patterns. Reuse for order finance.
+4.2 Requiring modification
+Component	File	Modification Required
+Input validation	security.py (validate_customer_input)	Extend ALLOWED_INPUT_SUFFIXES from audio/video to include .pdf. Add PDF-specific checks (file type verification, page count, size cap). This is a small, contained change.
+QA agent	qa_agent.py (QAAgent)	Adapt from SRT/VTT/subtitle QA to invoice QA. The deterministic+LLM-semantic pattern is reusable; the specific checks must be rewritten for invoice fields (totals, VAT, required-field presence).
+Production agent	production_agent.py	Replace/repurpose — the current ProductionAgent does Whisper ASR. For invoices, replace with an InvoiceExtractionAgent that calls pdfplumber/Camelot + LLM field mapping. The agent shell/pattern is reusable; the core logic is not.
+Hermes COO workflow	hermes_coo.py (execute_integrated_company_workflow)	Extend to add an invoice-processing workflow path. The COO orchestration pattern is reusable; add an execute_invoice_workflow() alongside the existing transcription workflow.
+4.3 Incomplete or unverified
+Component	Status	Issue
+Real-model execution	Unverified	MDP2-05 is PARTIAL. The LocalLlamaCppBackend code is genuine, but the Qwen weights were not durably stored during the audit session, so real-model execution was not independently reproduced. Must verify once weights are available on the owner's environment.
+EVIDENCE-001	Unresolved	18/18 vs 17/17 test count discrepancy. Cause unestablished. Must resolve during infrastructure test re-run.
+Model reproducibility (MODEL-001)	Partially resolved	faster-whisper-tiny.en now archived in Drive (2026-12-04). Qwen LLM weights remain a durability gap — not in Drive (exceeds 100MB cap), not in AFC-Phase2-source.zip.
+4.4 Unnecessary for the first invoice product (defer)
+Component	Reason to Defer
+asr.py / production_agent.py (Whisper)	Transcription is deferred per MD scope. No ASR needed for invoices.
+bd_agent.py (Business Development)	Lead-gen function, not part of invoice pipeline. Defer until commercial launch phase.
+subtitles.py	Subtitle generation — transcription-specific. Defer.
+dashboard.py (full HTML dashboard)	The static HTML dashboard is transcription-focused. A minimal invoice order tracker suffices for the first product; the full dashboard can wait.
+Hermes full agent roster	Do not build all 3 specialist agents for invoices. A minimal pipeline (Extraction → Validation → QA → Human Review → Delivery) needs no new agents — reuse the existing COO + broker + QA pattern. The MD instruction is explicit: "Do not introduce new agents unless there is a demonstrated need." There is no demonstrated need for additional agents.
+Docling / OCR engines	Excluded from Phase 5.6 pilot scope (digital PDFs with text layer only). Defer until scanned-PDF demand is demonstrated.
+4.5 Critical assessment: is the architecture unnecessarily complicated?
+Partly yes. The Phase 2 architecture is a full multi-agent company runtime (COO + 3 agents + authority broker + sandbox + message bus) designed for a transcription service. For the first invoice product, this is more than needed. However, the authority broker, approval, and audit-chain components are genuinely essential — they are the security/data-integrity backbone and must not be simplified away.
 
-Component	File(s)	Size	Reuse for Invoice Service	Evidence
-Local LLM backend	llm.py (LocalLlamaCppBackend)	10 KB	Field mapping + document classification (Qwen2.5-1.5B GGUF). Structured output via Pydantic/GBNF, timeout/error handling, is_real_local_model=True.	Verified: class exists, is_real_local_model = True
-Provenance/audit helpers	util.py (atomic_write, canonical_json, sha256_bytes/text/file, ensure_within)	1.8 KB	SHA-256 manifests, audit chain, atomic output writes.	Verified: functions present
-Input validation	security.py (validate_customer_input)	1.6 KB	Input validation pattern (symlink/traversal guards, size cap). NOTE: currently configured for audio/video suffixes — must be extended for .pdf.	Verified: function present; ALLOWED_INPUT_SUFFIXES = audio/video only
-Authority broker	authority_broker.py	78 KB	Role-scoped broker daemon, approval/audit chain.	Verified: file present
-Approval / human-review	approvals.py + human_auth.py (ApprovalWorkflowGateway, HumanApprovalAuthority, SignedHumanDecision, Ed25519)	9 KB + 32 KB	Level-2 human approval before delivery; SignedHumanReview pattern for reviewer attestation.	Verified: classes present, Ed25519 imports
-QA pattern	qa_agent.py (QAAgent)	17 KB	Deterministic-structural + LLM-semantic QA template for document QA (Phase 5.5 §F.4: "direct template for document QA").	Verified: class present
-State/DB schema	db.py	30 KB	SQLite schema: customers, orders, tasks, deliverables, qa, approvals, audit, finance; SHA-256 audit chain.	Verified: tables present
-Message bus	message_bus.py	6 KB	Typed inter-agent messages with payload-hashing.	Verified: file present
-Finance/reporting	finance.py + dashboard.py	2 KB + 7 KB	Financial tracking + reporting patterns.	Verified: files present
-Sandbox / permissions	sandbox.py + permissions.py	7.5 KB + 7.5 KB	Worker confinement, role-scoped SQL restrictions.	Verified: files present
-Model registry	model_registry.py	6.7 KB	Model version pinning/registry pattern.	Verified: file present
-Components that are UNBUILT or require new construction:
+Recommendation: Use a minimal subset of the existing architecture:
 
-Component	Status	Reason
-PDF extraction libraries (PyMuPDF, pdfplumber, Camelot, Docling)	NOT in baseline	Phase 5.5 §F.2: "to be added in owner WSL2 — NOT in baseline, NOT installed here." Licensing decision (PyMuPDF AGPL) UNRESOLVED.
-Document extraction + validation module (parse → map → validate)	NOT built	Phase 5.5 §J step 3; Phase 5.6 execution plan A4. Requires owner WSL2.
-Invoice field-mapping schema	NOT built	Phase 5.6 §3.1 defines the schema (design only); no code.
-Document QA module for invoices	NOT built	qa_agent.py is a pattern/template; the invoice-specific QA module must be built (adapt the pattern).
-Excel/CSV output assembly	NOT built	openpyxl/pandas NOT in baseline (Phase 5.5 §F.2). Output schema defined (Phase 5.6 §3.2) but no code.
-Ground-truth authoring/rendering tooling	NOT built	Phase 5.6 execution plan A5. Fictional-data tooling not built.
-Invoice-specific input validation	NOT built	security.py validate_customer_input is audio/video-only; must be extended for .pdf suffix + PDF-specific checks.
-Model weights (Qwen2.5-1.5B GGUF)	NOT durably stored	MODEL-001: absent from Drive and AFC-Phase2-source.zip. Retrieval script exists (scripts/retrieve_and_verify_models.py) but weights not persisted.
-3.2 Minimum end-to-end demonstration path (synthetic, 50 fictional invoices)
-The minimum functional product is a synthetic pilot (Phase 5.6 design) — not a production service. The following maps the 8 required capabilities to reused/built components:
+Keep: llm.py, util.py, approvals.py, human_auth.py, authority_broker.py, db.py, message_bus.py, sandbox.py, permissions.py, model_registry.py.
+Adapt: security.py (PDF input), qa_agent.py (invoice QA), production_agent.py (→ extraction agent).
+Simplify orchestration: Do not build a full COO workflow for invoices. A direct pipeline (intake → extract → validate → QA → human-review → deliver) mediated by the broker is sufficient. The hermes_coo.py workflow can be extended later if multi-service orchestration is needed. This avoids unnecessary complexity while preserving all security controls.
+5. MINIMUM TECHNICAL FOUNDATION
+5.1 Essential requirements (must have for the first product)
+Requirement	What	Basis
+Development environment	Owner's Windows 11 / WSL2 Ubuntu with ~/afc-development/workspace, Python venv, pinned dependencies. Currently NOT established — first blocker.	Phase 5.5 §J; Phase 5.6 execution plan A1
+PDF processing	pdfplumber + Camelot (table extraction) + PyMuPDF (text/geometry). Licensing decision required (PyMuPDF AGPL question). Not in baseline.	Phase 5.5 §F.2; Phase 5.6 A3
+Invoice extraction	Deterministic parser (pdfplumber/Camelot) extracting text + tables from digital PDFs. Not built.	Phase 5.5 §F.3; Phase 5.6 §4
+Field mapping	Local LLM (Qwen2.5-1.5B) maps extracted strings → schema fields (vendor, invoice #, dates, line items, totals). Reuses llm.py. Code not built; backend exists.	Phase 5.5 §F.1; Phase 5.6 §3.1
+Deterministic validation	Total-sum reconciliation, VAT math (5%), required-field presence, duplicate detection, currency check (AED). Reuses util.py helpers; logic not built. Phase 5.6 §3.5 defines rules V1–V10.	Phase 5.6 §3.5
+Human review	Mandatory human verification of every field before delivery. Reuses SignedHumanReview/SignedHumanDecision (Ed25519). Mechanism exists; wiring not built.	Phase 5.5 §D.8; Phase 5.6 §3.6
+Excel/CSV generation	openpyxl + pandas. Not in baseline requirements.lock. Output schema defined (Phase 5.6 §3.2).	Phase 5.5 §F.2; Phase 5.6 §3.2
+Error handling	No silent failures. Exception queue for: unparseable docs, missing fields, validation failures, duplicates. All logged to audit trail. Pattern exists (util.py atomic_write); invoice logic not built.	Phase 5.5 §D.7; Phase 5.6 §3.6
+Logging & auditability	SHA-256 audit chain, per-document manifest, broker-logged LLM calls. Exists (db.py, authority_broker.py, llm.py). Reuse directly.	Phase 5.5 §F.4; db.py
+Data protection	Local-only processing (Architecture A); no cloud APIs; confidentiality terms; input validation. Exists (security.py, sandbox.py); extend validate_customer_input for PDFs.	Phase 5.5 §8.5; Phase 5.6 §3
+Backup & recovery	SQLite online backup + disposable restore test. Design exists (06-Backup-and-Recovery-Design.md, db.py backup_runs). F-02 (Drive backup/restore) OPEN — but for the synthetic pilot (no real customer data), Architecture A (local-only) avoids F-02. F-02 is a pre-production gate for real data, not a development blocker.	Phase 4 F-02; Phase 5.6 §3
+Reproducible testing	Pinned versions, SHA-256 model verification, test suite. Exists (requirements.lock, model_registry.py, tests/). Reuse; add invoice tests.	requirements.lock; Phase 5.6 A2
+5.2 Future enhancements (NOT needed for first product)
+OCR (Tesseract/EasyOCR/RapidOCR) for scanned PDFs — excluded from pilot scope.
+Docling for complex/scanned layouts — excluded from pilot scope.
+Arabic language support — deferred.
+ERP integrations — deferred.
+Multiple currencies — AED-only in pilot.
+Purchase-order extraction (Phase 5.6 pilot is invoice-only; PO is Phase 5.5 scope but not in 5.6 pilot).
+Full multi-agent COO workflow — a direct pipeline suffices for the first product.
+Fiverr gig publication / commercial launch — Phase 6, after the product works.
+6. MODEL INVENTORY AND UNRESOLVED ISSUES
+Inspected config/model_registry.json (schema afc.model-registry.v2.1, updated 2026-12-04), licenses/model-manifest-v2.1.json (verified 2026-12-04), and evidence/MODEL-HASH-VERIFICATION.json. Verified against Drive.
 
-Capability (required)	Reused from Baseline?	New Build Required?	Mandatory Prerequisite
-1. Invoice input	Partially — security.py validate_customer_input pattern (must extend for .pdf)	Yes — PDF suffix + PDF-specific checks	Owner WSL2 environment
-2. Data extraction	No — no PDF libraries in baseline	Yes — pdfplumber/Camelot extraction module	PDF library licensing decision + version pinning
-3. Deterministic validation	Pattern only — util.py helpers; no invoice validation logic	Yes — total-sum, VAT-math, required-field, duplicate checks (Phase 5.6 §3.5)	PDF extraction module built
-4. Human verification	Yes — SignedHumanReview / SignedHumanDecision pattern (Ed25519)	Minimal — wire to invoice output schema	Approval/authority architecture (exists)
-5. Excel/CSV output	No — openpyxl/pandas not in baseline	Yes — output assembly per Phase 5.6 §3.2 schema	Extraction + validation built
-6. Error handling	Pattern — util.py atomic_write; exception-queue pattern	Yes — invoice-specific exception handling (no silent failures, Phase 5.6 §3.6)	Validation module built
-7. Backup and recovery	Yes — SQLite online backup pattern (db.py); backup design doc (06-Backup-and-Recovery-Design.md)	Minimal — verify restore in disposable env	F-02 OPEN for Drive; Architecture A (local-only) avoids F-02 for synthetic pilot
-8. Security and data handling	Yes — sandbox.py, permissions.py, authority_broker.py, human_auth.py	Minimal — extend validate_customer_input for PDFs; validate isolation	Sandbox confinement validated for document processing
-3.3 Mandatory prerequisites vs. later improvements
-Mandatory prerequisites (before any end-to-end demo):
+6.1 Precise model inventory
+Model	Version / Revision	Filename	Purpose	Required for Invoice?	Available Locally/Durably?	License	Checksum (SHA-256)
+Qwen2.5-1.5B-Instruct	GGUF Q4_K_M, rev 91cad51170dc346986eccefdc2dd33a9da36ead9	qwen2.5-1.5b-instruct-q4_k_m.gguf	Primary local LLM: document classification + field mapping + QA critique	YES — core to invoice service	NOT in durable Drive storage (1.04 GiB exceeds 100MB Drive cap). Was verified_existing at /var/tmp/afc-work/models/ in ephemeral session. Durability gap.	Apache-2.0 (commercial-permissive)	6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+Qwen2.5-0.5B-Instruct	GGUF Q4_K_M, rev 9217f5db79a29953eb74d5343926648285ec7e67	qwen2.5-0.5b-instruct-q4_k_m.gguf	Secondary benchmark comparison (documented as inadequate for subtle QA reasoning)	NO — benchmark only	NOT in durable Drive storage (468.6 MiB exceeds 100MB cap). Ephemeral only.	Apache-2.0	74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+faster-whisper-tiny.en	rev 0d3d19a32d3338f10357c0889762bd8d64bbdeba	model.bin (75,537,502 B) + config/tokenizer/vocab	Speech recognition (ASR) — transcription	NO — transcription deferred	YES — durably archived in Drive (1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, tar.gz 70,531,310 B, dated 2026-12-04). MODEL-001 partially resolved.	MIT	model.bin: 1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a; archive: 1ba6927fd3d6e63d93bbe8ff178adea8590089981f48580588cd1073c802fee4
+6.2 Conflict resolution
+Conflicting references resolved:
 
-Owner WSL2 environment established — ~/afc-development/workspace, Python venv, model weights. (Phase 5.6 execution plan A1; currently UNRESOLVED — ~/afc-development/ absent in container.)
-Dev copy of frozen v2.3.3 baseline created (baseline immutable). (Phase 5.6 A2; NOT created.)
-PDF library licensing decision — pdfplumber/Camelot selection; PyMuPDF AGPL/commercial question resolved. (Phase 5.6 A3; UNRESOLVED.)
-Exact library versions pinned. (Phase 5.6; NOT done.)
-Model weights (Qwen2.5-1.5B-Instruct-GGUF) durably available — MODEL-001 currently open. (Phase 5.6; UNVERIFIED.)
-validate_customer_input extended for .pdf suffix + PDF-specific input checks.
-Ground-truth authoring/rendering tooling built (fictional data only). (Phase 5.6 A5; NOT built.)
-Later improvements (NOT needed for minimum demo):
+Qwen2.5-1.5B-Instruct vs Qwen2.5-0.5B-Instruct: These are two distinct models with different roles. Qwen2.5-1.5B is the primary LLM for the invoice service (classification, field mapping, QA). Qwen2.5-0.5B is a benchmark comparison model, explicitly documented as "inadequate for subtle QA reasoning." Only Qwen2.5-1.5B is required for invoice processing. Qwen2.5-0.5B can be deferred entirely. The prior audit's reference to "Qwen2.5-0.5B" as a supplemental smoke model was the benchmark model, not the production LLM.
 
-OCR (Tesseract/EasyOCR/RapidOCR) for scanned PDFs — excluded from pilot scope (Phase 5.6 §2).
-Docling for complex/scanned layouts — excluded from pilot scope (Phase 5.6 §2).
-Arabic support — deferred (Phase 5.5 §I).
-ERP integrations — deferred (Phase 5.6 §2).
-Multiple currencies — AED-only in pilot (Phase 5.6 §2).
-Customer demand validation — separate workstream (Phase 5.5 §5).
-Fiverr gig publication / Phase 6 — not part of the demo.
-BD agent (MDP2-02) — not part of the invoice pipeline.
-Whisper/transcription (MDP2-03) — not used by invoice service.
-3.4 Reuse determination
-Code that can actually be reused (verified present in frozen v2.3.3 baseline):
+faster-whisper-tiny.en durability: The prior audit's MODEL-001 finding stated this model was "absent from Drive and AFC-Phase2-source.zip." This is now outdated. The v2.1 model registry (2026-12-04) and Drive search confirm the archive exists in Drive (1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, dated 2026-12-04). The original model-manifest.json (Drive ID 1YYy3gCb6FkjwVRTPHxZYjrsg8kSnU-U6, dated 2026-12-02) did not have the archive; it was added 2026-12-04. MODEL-001 is resolved for Whisper.
 
-llm.py (LocalLlamaCppBackend) — local LLM for field mapping.
-util.py — SHA-256, atomic_write, canonical_json provenance helpers.
-approvals.py + human_auth.py — Level-2 human approval + signed review.
-authority_broker.py — role-scoped broker + audit chain.
-qa_agent.py — QA pattern template (must adapt for invoices).
-db.py — SQLite schema (customers/orders/tasks/deliverables/qa/approvals/audit/finance).
-message_bus.py — inter-agent messaging.
-finance.py + dashboard.py — financial tracking patterns.
-sandbox.py + permissions.py — worker confinement + role restrictions.
-security.py — input validation pattern (must extend for PDFs).
-Components that remain unbuilt or unverified:
+Qwen LLM durability gap remains: Qwen2.5-1.5B (required for invoices) is not durably stored — it exceeds the 100MB Drive single-file cap and was only verified in ephemeral /var/tmp/afc-work/models/. This is the critical unresolved issue blocking MDP2-05 and invoice development. The scripts/retrieve_and_verify_models.py script exists and can retrieve it reproducibly (range-resume download + SHA-256 verification), but the weights must be placed on the owner's durable environment.
 
-PDF extraction libraries (not in baseline).
-Document extraction + validation module (not built).
-Invoice field-mapping schema code (design only).
-Excel/CSV output assembly (libraries not in baseline).
-Ground-truth tooling (not built).
-Model weights (not durably stored — MODEL-001).
-validate_customer_input PDF extension (not built).
-Do not assume historical code works without evidence: The Phase 2 Final Technical Audit Report (AFC-PHASE2-FINAL-TECHNICAL-AUDIT-REPORT.md) reports MDP2-01/02/03/04/06/07 as PASS against the transcription service, but MDP2-05 is PARTIAL (real-model execution not independently reproduced; weights absent). The 18/18 vs 17/17 discrepancy (EVIDENCE-001) is unresolved. The reusable components are verified to exist as code but their runtime behavior with the invoice pipeline is unverified — no invoice-processing workflow has ever executed.
+6.3 Unresolved model issues
+Qwen2.5-1.5B-Instruct not in durable storage — must be retrieved to the owner's WSL2 environment and SHA-256 verified. This is the #1 pre-development blocker.
+Qwen2.5-0.5B-Instruct — defer; not required.
+faster-whisper-tiny.en — archived in Drive; not needed for invoices (transcription deferred). No action required.
+7. RECOMMENDED IMPLEMENTATION SEQUENCE
+Reuses the Phase 5.6 R1.3 pilot design where appropriate. No redesign. Eight stages, each with measurable completion criteria.
 
-4. EVIDENCE GAPS
-No approved seven-phase roadmap document exists. The original approved roadmap is the Phases 0–10 sequence in 08-Implementation-Roadmap.md. The seven-phase structure is a later reconstruction, never chartered.
-Original Phase 2 corrective assignment prompt (CONT-003) — never recovered verbatim; AFC-PHASE2-CORRECTIVE-ASSIGNMENT-MD-APPROVED-v1.0.md is the MD-approved replacement, not a reconstruction.
-Phase 4 standalone charter — no document defines Phase 4 boundaries; reconstructed from Phase 5.5/5.6 cross-references.
-Phase 5.7 planning records — none exist in Drive or workspace.
-MODEL-001 — faster-whisper-tiny.en snapshot and Qwen2.5-0.5B GGUF absent from Drive and AFC-Phase2-source.zip.
-EVIDENCE-001 — 18/18 vs 17/17 test discrepancy cause unestablished.
-Phase 2 acceptance re-scoping decision — the MD-approved v1.0 criteria were scoped to the transcription service; no document has formally re-scoped them for the invoice service. The classification in §2 is an auditor's technical determination, not an approved decision.
-PDF library licensing decision — PyMuPDF AGPL/commercial question unresolved.
-Service-scope-change decision record — no document records the formal decision to pivot from transcription/subtitles to invoice data extraction.
-5. RECOMMENDED NEXT EXECUTION GATE
-Recommended next execution gate: Resolve the Phase 2 shared-requirement subset (MDP2-01, 04, 05, 06, 07, 08, 09) before invoice-service development.
+Stage 1 — Environment & Model Retrieval (BLOCKER RESOLUTION)
+Goal: Establish the owner's dev environment and get the Qwen LLM executing.
 
-Rationale:
+Actions: (a) Establish owner's WSL2 Ubuntu workspace ~/afc-development/workspace + Python venv with pinned dependencies from requirements.lock + the new PDF/Excel libraries (pdfplumber, Camelot, openpyxl, pandas — pending licensing decision). (b) Copy frozen v2.3.3 baseline to dev workspace (baseline immutable). (c) Retrieve qwen2.5-1.5b-instruct-q4_k_m.gguf via scripts/retrieve_and_verify_models.py; SHA-256 verify (6a1a2eb6…9407e). (d) Resolve PDF library licensing decision (PyMuPDF AGPL question); pin exact versions.
+Completion criteria: WSL2 env established; nvidia-smi confirms GPU (or CPU fallback confirmed); Qwen GGUF retrieved + SHA-256 verified; LocalLlamaCppBackend smoke-test passes (real model inference on a simple structured-output prompt).
+Dependencies: MD authorization to establish environment + retrieve models.
+Stage 2 — Invoice Extraction Pipeline (CORE BUILD)
+Goal: Build the deterministic extraction + LLM field-mapping pipeline.
 
-The invoice service cannot be built on a non-accepted shared foundation. MDP2-05 (local model integration) is PARTIAL — the model weights are not durably stored. MDP2-08 (E2E testing) has an unresolved discrepancy. MDP2-07 (human approval) and MDP2-09 (reproducibility) are unmet.
-MDP2-02 (BD) and MDP2-03 (Whisper) are not required for invoice processing and should be tracked separately for the deferred transcription service.
-Resolving the shared subset is a prerequisite for both the Phase 5.6 synthetic pilot (which needs the local LLM, QA pattern, approval architecture, and audit chain) and any invoice-service implementation.
-Concrete gate sequence (recommended, awaiting MD approval):
+Actions: (a) Extend security.py validate_customer_input for .pdf suffix + PDF checks. (b) Build extraction module: pdfplumber/Camelot parse digital PDFs → text + tables. (c) Build field-mapping: LocalLlamaCppBackend.generate_structured() maps extracted strings → schema fields (Phase 5.6 §3.1 schema: vendor, invoice #, dates, line items, totals). (d) Build deterministic validation (Phase 5.6 §3.5 rules V1–V10: total-sum, VAT 5%, required-field, duplicate, currency). (e) Build exception queue + error handling (no silent failures).
+Completion criteria: A single synthetic invoice PDF → pipeline produces structured output (Excel/CSV) with extracted fields + validation results + exception list. Runs on owner's environment.
+Dependencies: Stage 1 complete.
+Stage 3 — QA + Human-Review Workflow
+Goal: Wire the QA + human-approval gate.
 
-Gate 1 — Durable model storage (MODEL-001): Authorize retrieval and durable storage of Qwen2.5-1.5B-Instruct-GGUF (and faster-whisper-tiny.en if transcription is retained). Verify via SHA-256 in Drive.
-Gate 2 — Shared-requirement acceptance: Re-scope Phase 2 v1.0 acceptance to the 7 shared/invoice-specific criteria (MDP2-01, 04, 05, 06, 07, 08, 09). MD to review and accept each individually. MDP2-02 and MDP2-03 tracked separately.
-Gate 3 — Owner environment + PDF licensing: Establish owner WSL2 environment; resolve PDF library licensing; pin versions.
-Gate 4 — Phase 5.6 pilot execution: Execute the synthetic pilot (50 fictional invoices) on the owner's environment to obtain measured economic data.
-Gate 5 — Phase 6 launch: Only after Gates 1–4 pass and the 12-item Go/No-Go checklist is all "yes."
-F-02 note: For the synthetic pilot (no real customer data), Architecture A (local-only) avoids the F-02 Drive backup/restore dependency. F-02 remains a mandatory gate before any real customer data processing, but does not block the synthetic pilot.
+Actions: (a) Adapt qa_agent.py QA pattern for invoices (deterministic structural + LLM semantic cross-check). (b) Wire SignedHumanReview/SignedHumanDecision (Ed25519) for mandatory human verification of every field. (c) Wire ApprovalWorkflowGateway for Level-2 human approval before delivery release. (d) Generate audit manifest (SHA-256 of source + output + processing metadata).
+Completion criteria: QA report generated per invoice; human-review record signed (Ed25519 verified); delivery blocked until human approval; audit chain records full flow.
+Dependencies: Stage 2 complete.
+Stage 4 — Synthetic Pilot Execution (Phase 5.6 R1.3 — REUSE, DO NOT REDESIGN)
+Goal: Execute the designed 50-invoice synthetic pilot to measure economics + accuracy.
 
-6. DECISIONS REQUIRING MANAGING DIRECTOR APPROVAL
-All of the following are awaiting MD approval — none implemented, none authorized:
+Actions: Follow the Phase 5.6 R1.3 execution plan (Phases A–D) exactly: (a) author ground-truth JSON for 50 fictional invoices; (b) render 50 synthetic PDFs; (c) independently verify ground truth (second actor); (d) run intake+extraction+validation (record T1, T2 timings); (e) 100% human verification (record T3–T5); (f) QA review; (g) score against the 7 acceptance metrics; (h) produce GO/CHANGE/NO-GO result report.
+Completion criteria: 50 invoices processed end-to-end; 7 metrics computed; labour times measured; GO/CHANGE/NO-GO verdict produced. MD independent review of result.
+Dependencies: Stages 1–3 complete; MD/Owner authorization to execute.
+Stage 5 — Excel/CSV Output Validation
+Goal: Verify output correctness + format.
 
-Re-scope Phase 2 v1.0 acceptance from the transcription-service criteria (MDP2-01–09 as-is) to the invoice-service-relevant subset (MDP2-01, 04, 05, 06, 07, 08, 09), with MDP2-02 (BD) and MDP2-03 (Whisper) tracked separately for the deferred transcription service.
-Authorize MODEL-001 resolution — retrieval and durable storage of model weights, with Drive SHA-256 verification.
-Authorize owner WSL2 environment establishment and dev-copy creation from the frozen v2.3.3 baseline.
-Resolve the PDF library licensing decision (pdfplumber/Camelot; PyMuPDF AGPL/commercial question) and pin exact versions.
-Authorize Phase 5.6 synthetic pilot execution on the owner's environment (after Gates 1–3 pass), or formally close the 5.6 documentation cycle.
-Approve the minimum functional product path (§3) as the basis for invoice-service development — or direct an alternative path.
-Confirm F-02 scope: For the synthetic pilot, confirm Architecture A (local-only) is acceptable, with F-02 as a mandatory gate only before real customer data.
-Document the service-scope pivot (transcription → invoice extraction) as a formal decision record, if not already done.
-End of AFC-ROADMAP-AUDIT-ADJUDICATION.md. Read-only adjudication — disposable workspace, not uploaded, not modified into any existing record. STOP — awaiting MD review.
+Actions: Verify Excel workbook + CSV against Phase 5.6 §3.2 schema (6 sheets: invoices, line_items, validation, exceptions, qa_log, manifest). Verify SHA-256 manifest. Verify output against ground truth.
+Completion criteria: Output schema matches spec; outputs are correct (field-level accuracy measured); manifest SHA-256 verifies.
+Dependencies: Stage 4 complete.
+Stage 6 — Error Handling & Recovery Testing
+Goal: Verify failure modes + recovery.
+
+Actions: Test: unparseable PDF, missing field, validation failure (sum/VAT mismatch), duplicate, OCR-failure (rejection). Verify no silent failures; all exceptions logged to audit trail. Test backup/restore in disposable environment (SQLite online backup). Verify EVIDENCE-001 resolution (re-run test suite, reconcile 18/18 vs 17/17).
+Completion criteria: All failure modes handled correctly; audit trail complete; backup restore passes disposable test; test count discrepancy resolved.
+Dependencies: Stage 5 complete.
+Stage 7 — Operational Readiness
+Goal: Production safety + reproducibility.
+
+Actions: (a) Verify MDP2-07 (human approval) enforced in invoice workflow. (b) Verify MDP2-09 reproducibility (source + model + test evidence in Drive). (c) Resolve F-02 (Drive backup/restore) if real customer data is intended — for synthetic/pilot data, Architecture A (local-only) is sufficient. (d) Document operational runbook.
+Completion criteria: MDP2-07 + MDP2-09 satisfied; F-02 resolved or explicitly scoped (Architecture A for local-only); runbook documented.
+Dependencies: Stage 6 complete.
+Stage 8 — Controlled Commercial Launch
+Goal: First real order (if MD authorizes).
+
+Actions: Follow original roadmap §12–13: MD rechecks policies, verifies Gig assets, publishes one Gig manually, executes first order safely, performs post-order review.
+Completion criteria: One Gig published (MD-only, manual); first order accepted + completed; postmortem done.
+Dependencies: Stage 7 complete + all compliance gates (insurance, Fiverr location, UAE authorization) + 12-item Go/No-Go checklist all "yes".
+8. ACCEPTANCE CRITERIA FOR EACH STAGE
+Stage	Measurable Completion Criteria	Verification Method
+1. Environment & Models	WSL2 env established; Qwen GGUF SHA-256 verified (6a1a2eb6…9407e); LocalLlamaCppBackend smoke-test passes (real inference)	nvidia-smi/nvcc; sha256sum; LLM smoke test output
+2. Extraction Pipeline	1 synthetic invoice → structured output (Excel/CSV) + validation results + exceptions; runs on owner env	Manual run; output inspected against ground truth
+3. QA + Human Review	QA report per invoice; Ed25519 human-review signed + verified; delivery blocked until approval; audit chain complete	Inspect QA report; verify Ed25519 signature; attempt unauthorized delivery (must fail)
+4. Synthetic Pilot	50 invoices processed; 7 metrics computed; labour times measured; GO/CHANGE/NO-GO verdict	Pilot result report; MD independent review
+5. Output Validation	Output schema matches Phase 5.6 §3.2; field accuracy measured; manifest SHA-256 verifies	Schema check; accuracy computation; sha256sum -c
+6. Error Handling & Recovery	All failure modes handled; no silent failures; backup restore passes disposable test; EVIDENCE-001 resolved	Adversarial tests; restore test; test log reconciliation
+7. Operational Readiness	MDP2-07 + MDP2-09 satisfied; F-02 resolved/scoped; runbook documented	Acceptance checklist; F-02 test report
+8. Commercial Launch	One Gig published (manual); first order completed; postmortem done	Gig evidence; order record; postmortem report
+9. DEFERRED WORK AND UNNECESSARY COMPLEXITY
+9.1 Documentation to complete NOW
+Environment setup runbook — how to establish WSL2 + retrieve models + install pinned dependencies. (Enables Stage 1.)
+PDF library licensing decision record — resolve PyMuPDF AGPL question, pin versions. (Enables Stage 2.)
+Invoice extraction module design note — concise, referencing Phase 5.6 R1.3 (do not redesign; just document the build plan).
+9.2 Documents to PRESERVE (do not modify, rewrite, or downgrade)
+Phase 5.5 R3.1 commercial strategy (frozen financial model — DO NOT CHANGE).
+Phase 5.6 R1.3 pilot design package (frozen — DO NOT CHANGE).
+AFC-0001 feasibility, AFC-0002-R1 architecture, 08-Implementation-Roadmap.md (original baseline).
+AFC-ACCEPTANCE-CRITERIA-v3, AFC-TASK-REGISTER-v3, AFC-MASTER-INDEX-v3 (continuity records).
+Phase 2 Final Technical Audit Report (historical acceptance evidence).
+Phase 3 deployment feasibility reports (v1/v2/v3 — historical).
+All correction logs, source registers, SHA256SUMS (provenance).
+9.3 Documentation that can WAIT
+Phase 5.7 planning records (no evidence exists; if needed, produce later).
+Phase 4 standalone closure record (can be produced alongside Stage 7).
+Service-scope-change decision record (can be produced alongside Stage 8).
+Any further Phase 5.5/5.6 correction rounds (design is converged — stop correcting, start building).
+9.4 Architecture unnecessary for the initial product
+Full multi-agent COO workflow (hermes_coo.py integrated workflow) — a direct pipeline suffices for the first invoice product. Extend later if multi-service orchestration is needed.
+BD agent (bd_agent.py) — defer to commercial launch phase.
+ASR/transcription (asr.py, production_agent.py Whisper path, subtitles.py) — defer entirely per MD scope.
+Full HTML dashboard (dashboard.py) — minimal order tracker suffices.
+Docling / OCR engines — defer until scanned-PDF demand is demonstrated.
+Additional agents — do not introduce new agents. Reuse the existing COO + broker + QA pattern with a direct pipeline.
+9.5 Historical requirements that should NOT block invoice development
+MDP2-02 (BD agent) — not applicable to invoices.
+MDP2-03 (Whisper/transcription) — not applicable to invoices.
+Full Phase 2 v1.0 acceptance (0/9 as a single gate) — re-scope to the invoice-relevant subset (see §3). Do not let transcription-specific criteria block invoice development.
+F-02 (Drive backup/restore) — does not block the synthetic pilot (Architecture A, local-only, no real customer data). It is a pre-production gate for real data, not a development blocker.
+10. RISKS, DEPENDENCIES AND UNRESOLVED DECISIONS
+10.1 Risks
+Risk	Likelihood	Impact	Mitigation
+Owner WSL2 environment cannot be established	Medium	Critical — nothing builds	Verify environment FIRST (Stage 1). If cannot establish, STOP and report honestly. Do not substitute.
+Qwen LLM weights cannot be retrieved/verified	Low-Medium	Critical — no field mapping possible	scripts/retrieve_and_verify_models.py exists; SHA-256 pinned. Retrieval is reproducible.
+PDF library licensing unresolved (PyMuPDF AGPL)	Medium	Medium — blocks Stage 2	Resolve licensing decision before build; use permissively-licensed alternatives (pdfplumber is MIT, Camelot is BSD).
+LLM field-mapping accuracy too low	Medium	High — product viability	100% human verification is mandatory; deterministic validation is authoritative. The pilot measures the gap. If accuracy is inadequate, the pilot's NO-GO verdict catches it.
+Human-review time exceeds R3.1 assumptions	Medium	High — economics fail	Pilot measures actual time (T3–T5); if materially higher, re-run economics.
+EVIDENCE-001 (18/18 vs 17/17) unresolved	Low	Low-Medium	Resolve during Stage 6 test re-run.
+Architecture over-engineered for first product	Certain	Low — wasted effort	Use minimal subset (§4.5); direct pipeline, no new agents.
+10.2 Dependencies
+MD authorization to establish the owner's environment + retrieve models (Stage 1).
+MD/Owner authorization to execute the Phase 5.6 pilot (Stage 4).
+Owner's Windows 11 / RTX 4060 hardware (or CPU fallback) for model execution.
+PDF library licensing decision (Stage 2).
+F-02 resolution only if real customer data is intended before production (Stage 7).
+10.3 Unresolved decisions requiring MD action
+Authorize environment establishment + model retrieval (Stage 1).
+Resolve PDF library licensing (PyMuPDF AGPL vs pdfplumber/Camelot).
+Authorize Phase 5.6 pilot execution (Stage 4) — or formally close the 5.6 cycle.
+Confirm F-02 scope — confirm Architecture A (local-only) is acceptable for the synthetic pilot, with F-02 as a pre-production gate for real data.
+Approve the minimal architecture subset (§4.5) — direct pipeline, no new agents, no full COO workflow for the first product.
+Re-scope Phase 2 acceptance to the invoice-relevant subset (MDP2-05 pre-development; MDP2-01/04/06/08(infra) during implementation; MDP2-07/08(product)/09 pre-production; MDP2-02/03 deferred).
+11. THE FIRST IMPLEMENTATION ASSIGNMENT
+THE FIRST IMPLEMENTATION ASSIGNMENT
+
+Task: Establish the owner's WSL2 development environment and retrieve + verify the Qwen2.5-1.5B-Instruct GGUF model weights, then run a real-model smoke test of LocalLlamaCppBackend.
+
+Specifically:
+
+On the owner's Windows 11 laptop, establish the WSL2 Ubuntu workspace at ~/afc-development/workspace with a Python 3.11+ venv.
+Install the pinned dependencies from requirements.lock (frozen v2.3.3 baseline), plus pdfplumber, Camelot (with ghostscript), openpyxl, and pandas — pending the PDF library licensing decision.
+Copy the frozen v2.3.3 baseline (AFC-Phase2-source.zip, SHA-256 718e16b5…8093047) to the dev workspace. Do not modify the baseline.
+Retrieve qwen2.5-1.5b-instruct-q4_k_m.gguf via scripts/retrieve_and_verify_models.py (immutable commit 91cad51170dc346986eccefdc2dd33a9da36ead9). Verify SHA-256 = 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e.
+Run a real-model smoke test: instantiate LocalLlamaCppBackend with the verified artifact and call generate_structured() on a simple structured-output prompt (e.g., extract a JSON object with two fields). Confirm is_real_local_model=True and that inference produces valid structured output.
+Completion evidence: WSL2 environment established (commands + output); Qwen GGUF SHA-256 verified; smoke-test output showing real model inference. This evidence unlocks Stage 2 (invoice extraction pipeline build).
+
+Why this first: This is the single pre-development blocker (MDP2-05). Nothing else can proceed until the local LLM actually executes on the owner's environment. It is concrete, measurable, and unblocks the entire build track. It requires no code changes, no new design, and no additional documentation — only environment setup + model retrieval + a smoke test.
+
+Authorization required: MD approval to establish the environment, retrieve the model, and run the smoke test. This assignment is read-only strategy — implementation begins only after MD authorization.
+
+End of AFC-EXECUTION-STRATEGY-REVIEW.md. Read-only strategy assignment — disposable workspace, not uploaded, not modified into any existing record. STOP — awaiting MD review and authorization.
 
 Open
 
 Thought for 1 second
 
-The adjudication is complete. Let me present the report.
+The report is written. Let me verify it.
 
+
+Ran commands
+1
 
 Thought for 1 second
 
-The adjudication is complete. One concise report produced: AFC-ROADMAP-AUDIT-ADJUDICATION.md in the disposable workspace /home/user/afc-roadmap-audit/. Read-only — no source changes, no repo modifications, no new phases, no pilot execution, no frozen deliverables touched. STOPPED, awaiting MD review.
+The report is written and verified. Let me update the session memory and present the deliverable to the user. Let me update the memory state to reflect completion.
 
-Adjudication Summary
-1. Original seven-phase structure
-No explicitly approved seven-phase roadmap ever existed. Drive searches for any "seven-phase" or "Phase 1–7" named document returned 0 results. The single authoritative original roadmap is 08-Implementation-Roadmap.md (AFC-0002-R1-H, 2026-12-02), which defines Phases 0–10 (eleven gated steps), confirmed as Deliverable H of the AFC-0002-R1 package with verified hashes.
-
-The current seven-phase structure is a later reconstruction — a macro grouping derived from document headers, the Phase 5.5 sub-phase table (5.1–5.5), and cross-references. It was never chartered or approved as a standalone document. The two structures are different planning levels, not conflicting roadmaps: Phases 0–10 are the approved tactical roadmap; the seven-phase structure is an unapproved macro grouping. The report states this clearly and does not present the reconstruction as the original.
-
-2. Phase 2 dependency classification
-Each of the 9 criteria (MDP2-01–MDP2-09) was classified individually, with code existence verified against the frozen v2.3.3 baseline:
-
-MDP2-03 (Whisper/ASR) → TRANSCRIPTION-SPECIFIC — not used by invoice processing.
-MDP2-02 (BD agent) → NOT APPLICABLE — lead-gen, not part of the invoice pipeline.
-MDP2-01, 06, 07, 08, 09 → REQUIRED (shared infrastructure/security) — authority/QA/approval/reliability backbone. Not waived.
-MDP2-04 (QA), MDP2-05 (local LLM) → REQUIRED (for the invoice service) — core to the service.
-Gate determination: The entire Phase 2 gate does not need to block invoice-service development. Only the 7 shared/invoice-specific criteria must be satisfied; MDP2-02 and MDP2-03 can be tracked separately for the deferred transcription service. Critical caveat: those 7 criteria are currently NOT ACCEPTED (0/9) — MDP2-05 is PARTIAL (model weights absent), MDP2-08 has an unresolved test discrepancy. The invoice service cannot be built on a non-accepted shared foundation.
-
-3. Minimum functional product path
-Verified reusable from the frozen v2.3.3 baseline (24 modules, ~8,321 LOC): llm.py (LocalLlamaCppBackend), util.py (SHA-256/atomic_write), approvals.py+human_auth.py (Ed25519 human approval), authority_broker.py, qa_agent.py (QA template), db.py (SQLite schema), message_bus.py, finance.py/dashboard.py, sandbox.py/permissions.py.
-
-Unbuilt/unverified: PDF libraries (not in baseline), extraction+validation module, invoice field-mapping code, Excel/CSV output, ground-truth tooling, model weights (MODEL-001), and the .pdf extension of validate_customer_input (currently audio/video-only).
-
-The report separates 7 mandatory prerequisites (owner WSL2 env, dev copy, PDF licensing, version pinning, model weights, PDF input validation, ground-truth tooling) from later improvements (OCR, Docling, Arabic, ERP, multi-currency, demand validation, Fiverr launch).
-
-4. Recommended next execution gate
-Resolve the Phase 2 shared-requirement subset (MDP2-01, 04, 05, 06, 07, 08, 09) before invoice-service development — starting with MODEL-001 durable model storage. This is a prerequisite for both the Phase 5.6 synthetic pilot and any invoice-service implementation. F-02 does not block the synthetic pilot (Architecture A is local-only, no real customer data).
-
-The report closes with 8 decisions requiring MD approval, all awaiting review — none implemented.
+The report is written and verified (381 lines, all 11 required sections). Let me present the deliverable.
 
 
+Thought for 16 seconds
+
+The task is complete. The report is written, verified, and presented. I should provide a summary to the MD and STOP, as required by the authorization boundary.
+
+The AFC-EXECUTION-STRATEGY-REVIEW.md is delivered. Here is a summary of the assessment.
+
+Report Delivered
+
+AFC-EXECUTION-STRATEGY-REVIEW.md
+ — 381 lines, all 11 required sections, read-only strategy (no mutations to source, DB, config, repos, models, or frozen deliverables).
+
+Core Findings
+1. Executive recommendation: Stop producing documentation. Start building. The design (Phase 5.5 R3.1 + Phase 5.6 R1.3) is converged and frozen, but zero invoice-processing code has been written and zero invoices processed. The blocker is execution environment readiness + model durability, not design.
+
+2. Verified state: Inspected the actual frozen v2.3.3 codebase — 24 modules, 4 migrations, 6 tests. Confirmed llm.py (genuine local LLM), approvals.py/human_auth.py (Ed25519 human review), authority_broker.py, db.py audit chain, and util.py are all real and reusable. No invoice code exists; no PDF/Excel libraries installed; security.py validates only audio/video (no PDF).
+
+3. Phase 2 gate resolution (MDP2-01–09): Re-scoped for the invoice service — MDP2-05 (real LLM execution) is the only pre-development blocker; MDP2-01/04/06/08(infra) are implementation-time; MDP2-07/08(product)/09 are pre-production; MDP2-02 (BD) and MDP2-03 (Whisper/transcription) are not applicable to invoices. The invoice service is not gated on full transcription-service Phase 2 acceptance.
+
+4. Critical correction: The prior audit's MODEL-001 finding that faster-whisper-tiny.en was "absent from Drive" is outdated — Drive search confirmed the archive exists (1aL3OG6EoTlfthsC2Pleay9Ux_f7YCPgw, dated 2026-12-04). The genuine gap is the Qwen2.5-1.5B-Instruct GGUF — required for invoice field mapping, but not durably stored (exceeds Drive's 100MB cap).
+
+5. Model inventory reconciled: 3 models in registry; only Qwen2.5-1.5B (Apache-2.0) is required for invoices; Qwen2.5-0.5B is a benchmark-only model (defer); faster-whisper (MIT) archived but not needed (transcription deferred).
+
+6. Architecture critique: The Phase 2 multi-agent runtime is over-engineered for the first invoice product. Recommend a minimal subset — a direct pipeline (intake → extract → validate → QA → human-review → deliver) using existing broker/approval/audit components, no new agents, no full COO workflow. Security controls (authority broker, Ed25519 approvals, audit chain) are preserved, not simplified away.
+
+7. Implementation sequence: 8 stages — Environment & Model Retrieval → Extraction Pipeline → QA + Human Review → Synthetic Pilot (reusing Phase 5.6 R1.3 unchanged) → Excel/CSV Validation → Error Handling & Recovery → Operational Readiness → Controlled Launch.
+
+THE FIRST IMPLEMENTATION ASSIGNMENT (end of report)
+Establish the owner's WSL2 development environment, retrieve + SHA-256 verify the Qwen2.5-1.5B-Instruct GGUF (6a1a2eb6…9407e), and run a real-model smoke test of LocalLlamaCppBackend. This is the single pre-development blocker (MDP2-05) — nothing else can proceed until the local LLM executes on the owner's environment. It requires no code changes, no new design, no additional documentation.
+
+Stopping here — read-only strategy, per the authorization boundary. Awaiting MD review and authorization before implementation begins.
