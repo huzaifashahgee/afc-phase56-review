@@ -1,0 +1,78 @@
+name: Publish Phase 4 audit evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-audit-evidence.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract, verify, and publish the seven evidence files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          import zipfile
+
+          archive = pathlib.Path("AFC_PHASE4_AUDIT_EVIDENCE-20261209T090458Z-1-001.zip")
+          expected_archive_sha256 = "0b8ecc0811f67e74a7808b7dba7c49ed2ac3212d0983ed6e74e84408630849fd"
+          actual_archive_sha256 = hashlib.sha256(archive.read_bytes()).hexdigest()
+          if actual_archive_sha256 != expected_archive_sha256:
+              raise SystemExit(f"ZIP SHA-256 mismatch: {actual_archive_sha256}")
+
+          expected = {
+              "pilot_results.json": "e0923efb047cf56b24c43b899fbb4ee79b8accfe2c1de011fb74f27d4fa3a569",
+              "pilot_results.md": "443f998f3c3976ed1484a54ecb9c81c9cbf92942cc552ddd94b49063ab9e0d54",
+              "ground_truth_pilot.json": "5951c328936d35603b0d6d0e0178c76c69834dbee6ab21abfc50a7036b134832",
+              "pilot_IA-03.json": "e502a0d6600ba392413d6a2a17ee740d536a3f8786a59d9ae802f001378a1805",
+              "pilot_IA-04.json": "124876c175dc493c434f9a4f3537c821861c4e69cdf8eb5be98fd836e148940f",
+              "pilot_IA-06.json": "cecf328bd22b81e40aea8735e1f35eb1fb36a1fbe53c32f9a0420e464ee943b4",
+              "pilot_IA-09.json": "4b648cf41eef8999bd811349620a4ac45ad3e8100bd76e1b8ab19b0f18c6a0fe",
+          }
+          prefix = "AFC_PHASE4_AUDIT_EVIDENCE/"
+          destination = pathlib.Path("audit-evidence")
+          destination.mkdir(exist_ok=True)
+
+          with zipfile.ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP integrity failure: {bad}")
+              names = set(zf.namelist())
+              for filename, expected_sha in expected.items():
+                  member = prefix + filename
+                  if member not in names:
+                      raise SystemExit(f"Missing ZIP member: {member}")
+                  data = zf.read(member)
+                  actual_sha = hashlib.sha256(data).hexdigest()
+                  if actual_sha != expected_sha:
+                      raise SystemExit(f"SHA-256 mismatch for {filename}: {actual_sha}")
+                  target = destination / filename
+                  target.write_bytes(data)
+                  if target.read_bytes() != data:
+                      raise SystemExit(f"Byte verification failed for {filename}")
+                  print(f"VERIFIED {filename} {len(data)} bytes SHA256={actual_sha}")
+
+          if len(expected) != 7:
+              raise SystemExit("Internal expected-file count error")
+          print("All seven files extracted and verified byte-for-byte.")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit-evidence/
+          git diff --cached --quiet && { echo "No changes to publish."; exit 0; }
+          git commit -m "Publish Phase 4 pilot audit evidence"
+          git push origin HEAD:main
