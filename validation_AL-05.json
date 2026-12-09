@@ -1,0 +1,384 @@
+{
+  "id": "AL-05",
+  "category": "alternative_layout",
+  "out_of_scope": false,
+  "status": "scored",
+  "fields": {
+    "applicable": 15,
+    "matched": 11,
+    "mismatches": [
+      {
+        "field": "due_date",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "2026-11-24",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "po_number",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "PO-AL05",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "amount_due",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "491.40",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "balance_due",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "491.40",
+        "processor_value": null,
+        "error": "missing_extraction"
+      }
+    ],
+    "expected_extracted": 14,
+    "expected_extracted_matched": 10,
+    "expected_missing": 1,
+    "expected_missing_matched": 1,
+    "expected_ambiguous": 0,
+    "expected_ambiguous_matched": 0,
+    "expected_not_applicable": 0,
+    "expected_not_applicable_matched": 0,
+    "invented_zero": [],
+    "invented_value_fields": [],
+    "per_field": [
+      {
+        "field": "supplier_name",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "Falcon Goods FZ-LLC",
+        "processor_value": "Falcon Goods FZ-LLC",
+        "error": null
+      },
+      {
+        "field": "supplier_address",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "17 Logistics Way, Jebel Ali FZ, UAE",
+        "processor_value": "17 Logistics Way, Jebel Ali FZ, UAE",
+        "error": null
+      },
+      {
+        "field": "supplier_trn",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "100556677889005",
+        "processor_value": "100556677889005",
+        "error": null
+      },
+      {
+        "field": "invoice_number",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "INV-2026-0205",
+        "processor_value": "INV-2026-0205",
+        "error": null
+      },
+      {
+        "field": "invoice_date",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "2026-10-25",
+        "processor_value": "2026-10-25",
+        "error": null
+      },
+      {
+        "field": "due_date",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "2026-11-24",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "currency",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "AED",
+        "processor_value": "AED",
+        "error": null
+      },
+      {
+        "field": "po_number",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "PO-AL05",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "subtotal",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "480.00",
+        "processor_value": "480.00",
+        "error": null
+      },
+      {
+        "field": "discount",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "12.00",
+        "processor_value": "12.00",
+        "error": null
+      },
+      {
+        "field": "vat_amount",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "23.40",
+        "processor_value": "23.40",
+        "error": null
+      },
+      {
+        "field": "total",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "EXTRACTED",
+        "processor_status": "EXTRACTED",
+        "expected_value": "491.40",
+        "processor_value": "491.40",
+        "error": null
+      },
+      {
+        "field": "paid_amount",
+        "applicable": true,
+        "matched": true,
+        "expected_status": "MISSING",
+        "processor_status": "MISSING",
+        "expected_value": null,
+        "processor_value": null,
+        "error": null
+      },
+      {
+        "field": "amount_due",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "491.40",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "field": "balance_due",
+        "applicable": true,
+        "matched": false,
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "491.40",
+        "processor_value": null,
+        "error": "missing_extraction"
+      }
+    ]
+  },
+  "line_items": {
+    "line_count_expected": 4,
+    "line_count_actual": 4,
+    "line_count_match": true,
+    "line_order_match": true,
+    "applicable_cells": 32,
+    "matched_cells": 20,
+    "mismatches": [
+      {
+        "line": 1,
+        "field": "tax_rate",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 1,
+        "field": "tax_amount",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "6.00",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 1,
+        "field": "serial_number",
+        "expected_status": "EXTRACTED",
+        "processor_status": "NOT_APPLICABLE",
+        "expected_value": "1",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 2,
+        "field": "tax_rate",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 2,
+        "field": "tax_amount",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5.70",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 2,
+        "field": "serial_number",
+        "expected_status": "EXTRACTED",
+        "processor_status": "NOT_APPLICABLE",
+        "expected_value": "2",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 3,
+        "field": "tax_rate",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 3,
+        "field": "tax_amount",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "6.00",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 3,
+        "field": "serial_number",
+        "expected_status": "EXTRACTED",
+        "processor_status": "NOT_APPLICABLE",
+        "expected_value": "3",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 4,
+        "field": "tax_rate",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 4,
+        "field": "tax_amount",
+        "expected_status": "EXTRACTED",
+        "processor_status": "MISSING",
+        "expected_value": "5.70",
+        "processor_value": null,
+        "error": "missing_extraction"
+      },
+      {
+        "line": 4,
+        "field": "serial_number",
+        "expected_status": "EXTRACTED",
+        "processor_status": "NOT_APPLICABLE",
+        "expected_value": "4",
+        "processor_value": null,
+        "error": "missing_extraction"
+      }
+    ]
+  },
+  "checks": {
+    "applicable": 9,
+    "matched": 3,
+    "mismatches": [
+      {
+        "check": "amount_due_consistency",
+        "expected": "PASS",
+        "actual": "SKIPPED"
+      },
+      {
+        "check": "line_1_arithmetic",
+        "expected": "PASS",
+        "actual": "FAIL"
+      },
+      {
+        "check": "line_2_arithmetic",
+        "expected": "PASS",
+        "actual": "FAIL"
+      },
+      {
+        "check": "line_3_arithmetic",
+        "expected": "PASS",
+        "actual": "FAIL"
+      },
+      {
+        "check": "line_4_arithmetic",
+        "expected": "PASS",
+        "actual": "FAIL"
+      },
+      {
+        "check": "vat_reconciliation",
+        "expected": "PASS",
+        "actual": "AMBIGUOUS"
+      }
+    ],
+    "false_pass": [],
+    "processor_check_names": [
+      "amount_due_consistency",
+      "discount_reconciliation",
+      "line_1_arithmetic",
+      "line_2_arithmetic",
+      "line_3_arithmetic",
+      "line_4_arithmetic",
+      "subtotal_reconciliation",
+      "total_reconciliation",
+      "vat_reconciliation"
+    ]
+  },
+  "review_miss": false,
+  "date_value_match": true,
+  "page_count": 1,
+  "extractable_text_length": 474
+}

@@ -1,0 +1,404 @@
+{
+  "application_version": "1.1.0",
+  "application_name": "afc-invoice-processor",
+  "source_filename": "pilot_AL-09.pdf",
+  "processed_at_utc": "2026-12-09T07:14:27Z",
+  "page_count": 1,
+  "extractable_text_length": 546,
+  "review_status": "PENDING_HUMAN_REVIEW",
+  "invoice": {
+    "supplier_name": {
+      "name": "supplier_name",
+      "value": "Wren Components Co",
+      "status": "EXTRACTED",
+      "evidence": "Supplier Name:"
+    },
+    "supplier_address": {
+      "name": "supplier_address",
+      "value": "13 Trade Lane, Ajman, UAE",
+      "status": "EXTRACTED",
+      "evidence": "Supplier Address:"
+    },
+    "supplier_trn": {
+      "name": "supplier_trn",
+      "value": "100334455667009",
+      "status": "EXTRACTED",
+      "evidence": "TRN:"
+    },
+    "invoice_number": {
+      "name": "invoice_number",
+      "value": "INV-2026-0209",
+      "status": "EXTRACTED",
+      "evidence": "Invoice No:"
+    },
+    "invoice_date": {
+      "name": "invoice_date",
+      "value": "2026-06-17",
+      "status": "EXTRACTED",
+      "evidence": "Invoice Date:"
+    },
+    "due_date": {
+      "name": "due_date",
+      "value": "2026-06-17",
+      "status": "EXTRACTED",
+      "evidence": "Due Date:"
+    },
+    "currency": {
+      "name": "currency",
+      "value": "AED",
+      "status": "EXTRACTED",
+      "evidence": "AED"
+    },
+    "po_number": {
+      "name": "po_number",
+      "value": null,
+      "status": "MISSING",
+      "evidence": null
+    },
+    "subtotal": {
+      "name": "subtotal",
+      "value": "640.00",
+      "status": "EXTRACTED",
+      "evidence": "Subtotal",
+      "decimal_value": "640.00"
+    },
+    "discount": {
+      "name": "discount",
+      "value": "16.00",
+      "status": "EXTRACTED",
+      "evidence": "Discount",
+      "decimal_value": "16.00"
+    },
+    "vat_amount": {
+      "name": "vat_amount",
+      "value": null,
+      "status": "MISSING",
+      "evidence": null,
+      "decimal_value": null
+    },
+    "total": {
+      "name": "total",
+      "value": "717.60",
+      "status": "EXTRACTED",
+      "evidence": "Total",
+      "decimal_value": "717.60"
+    },
+    "paid_amount": {
+      "name": "paid_amount",
+      "value": null,
+      "status": "MISSING",
+      "evidence": null,
+      "decimal_value": null
+    },
+    "amount_due": {
+      "name": "amount_due",
+      "value": "717.60",
+      "status": "EXTRACTED",
+      "evidence": "Amount Due",
+      "decimal_value": "717.60"
+    },
+    "balance_due": {
+      "name": "balance_due",
+      "value": "717.60",
+      "status": "EXTRACTED",
+      "evidence": "Amount Due",
+      "decimal_value": "717.60"
+    },
+    "line_items": [
+      {
+        "description": {
+          "name": "description",
+          "value": "Item 1",
+          "status": "EXTRACTED",
+          "evidence": "Item 1"
+        },
+        "quantity": {
+          "name": "quantity",
+          "value": "2",
+          "status": "EXTRACTED",
+          "evidence": "2",
+          "decimal_value": "2"
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "value": "80.00",
+          "status": "EXTRACTED",
+          "evidence": "80.00",
+          "decimal_value": "80.00"
+        },
+        "discount": {
+          "name": "discount",
+          "value": "0.00",
+          "status": "EXTRACTED",
+          "evidence": "0.00",
+          "decimal_value": "0.00"
+        },
+        "tax_rate": {
+          "name": "tax_rate",
+          "value": "15",
+          "status": "EXTRACTED",
+          "evidence": "15%",
+          "decimal_value": "15"
+        },
+        "tax_amount": {
+          "name": "tax_amount",
+          "value": "24.00",
+          "status": "EXTRACTED",
+          "evidence": "24.00",
+          "decimal_value": "24.00"
+        },
+        "line_total": {
+          "name": "line_total",
+          "value": "184.00",
+          "status": "EXTRACTED",
+          "evidence": "184.00",
+          "decimal_value": "184.00"
+        },
+        "serial_number": {
+          "name": "serial_number",
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "evidence": null
+        }
+      },
+      {
+        "description": {
+          "name": "description",
+          "value": "Item 2",
+          "status": "EXTRACTED",
+          "evidence": "Item 2"
+        },
+        "quantity": {
+          "name": "quantity",
+          "value": "2",
+          "status": "EXTRACTED",
+          "evidence": "2",
+          "decimal_value": "2"
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "value": "80.00",
+          "status": "EXTRACTED",
+          "evidence": "80.00",
+          "decimal_value": "80.00"
+        },
+        "discount": {
+          "name": "discount",
+          "value": "8.00",
+          "status": "EXTRACTED",
+          "evidence": "8.00",
+          "decimal_value": "8.00"
+        },
+        "tax_rate": {
+          "name": "tax_rate",
+          "value": "15",
+          "status": "EXTRACTED",
+          "evidence": "15%",
+          "decimal_value": "15"
+        },
+        "tax_amount": {
+          "name": "tax_amount",
+          "value": "22.80",
+          "status": "EXTRACTED",
+          "evidence": "22.80",
+          "decimal_value": "22.80"
+        },
+        "line_total": {
+          "name": "line_total",
+          "value": "174.80",
+          "status": "EXTRACTED",
+          "evidence": "174.80",
+          "decimal_value": "174.80"
+        },
+        "serial_number": {
+          "name": "serial_number",
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "evidence": null
+        }
+      },
+      {
+        "description": {
+          "name": "description",
+          "value": "Item 3",
+          "status": "EXTRACTED",
+          "evidence": "Item 3"
+        },
+        "quantity": {
+          "name": "quantity",
+          "value": "2",
+          "status": "EXTRACTED",
+          "evidence": "2",
+          "decimal_value": "2"
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "value": "80.00",
+          "status": "EXTRACTED",
+          "evidence": "80.00",
+          "decimal_value": "80.00"
+        },
+        "discount": {
+          "name": "discount",
+          "value": "0.00",
+          "status": "EXTRACTED",
+          "evidence": "0.00",
+          "decimal_value": "0.00"
+        },
+        "tax_rate": {
+          "name": "tax_rate",
+          "value": "15",
+          "status": "EXTRACTED",
+          "evidence": "15%",
+          "decimal_value": "15"
+        },
+        "tax_amount": {
+          "name": "tax_amount",
+          "value": "24.00",
+          "status": "EXTRACTED",
+          "evidence": "24.00",
+          "decimal_value": "24.00"
+        },
+        "line_total": {
+          "name": "line_total",
+          "value": "184.00",
+          "status": "EXTRACTED",
+          "evidence": "184.00",
+          "decimal_value": "184.00"
+        },
+        "serial_number": {
+          "name": "serial_number",
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "evidence": null
+        }
+      },
+      {
+        "description": {
+          "name": "description",
+          "value": "Item 4",
+          "status": "EXTRACTED",
+          "evidence": "Item 4"
+        },
+        "quantity": {
+          "name": "quantity",
+          "value": "2",
+          "status": "EXTRACTED",
+          "evidence": "2",
+          "decimal_value": "2"
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "value": "80.00",
+          "status": "EXTRACTED",
+          "evidence": "80.00",
+          "decimal_value": "80.00"
+        },
+        "discount": {
+          "name": "discount",
+          "value": "8.00",
+          "status": "EXTRACTED",
+          "evidence": "8.00",
+          "decimal_value": "8.00"
+        },
+        "tax_rate": {
+          "name": "tax_rate",
+          "value": "15",
+          "status": "EXTRACTED",
+          "evidence": "15%",
+          "decimal_value": "15"
+        },
+        "tax_amount": {
+          "name": "tax_amount",
+          "value": "22.80",
+          "status": "EXTRACTED",
+          "evidence": "22.80",
+          "decimal_value": "22.80"
+        },
+        "line_total": {
+          "name": "line_total",
+          "value": "174.80",
+          "status": "EXTRACTED",
+          "evidence": "174.80",
+          "decimal_value": "174.80"
+        },
+        "serial_number": {
+          "name": "serial_number",
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "evidence": null
+        }
+      }
+    ]
+  },
+  "validation": [
+    {
+      "name": "line_1_arithmetic",
+      "result": "PASS",
+      "expected": "184.00",
+      "extracted": "184.00",
+      "explanation": "Line total matches quantity × unit price − discount + tax."
+    },
+    {
+      "name": "line_2_arithmetic",
+      "result": "PASS",
+      "expected": "174.80",
+      "extracted": "174.80",
+      "explanation": "Line total matches quantity × unit price − discount + tax."
+    },
+    {
+      "name": "line_3_arithmetic",
+      "result": "PASS",
+      "expected": "184.00",
+      "extracted": "184.00",
+      "explanation": "Line total matches quantity × unit price − discount + tax."
+    },
+    {
+      "name": "line_4_arithmetic",
+      "result": "PASS",
+      "expected": "174.80",
+      "extracted": "174.80",
+      "explanation": "Line total matches quantity × unit price − discount + tax."
+    },
+    {
+      "name": "subtotal_reconciliation",
+      "result": "PASS",
+      "expected": "640.00 (gross (pre-discount))",
+      "extracted": "640.00",
+      "explanation": "Subtotal reconciles as gross (pre-discount) (complete line coverage)."
+    },
+    {
+      "name": "discount_reconciliation",
+      "result": "PASS",
+      "expected": "16.00",
+      "extracted": "16.00",
+      "explanation": "Invoice-level discount is consistent with the sum of line-item discounts. The invoice-level discount is extracted from an explicit source label and is never derived from line discounts; this PASS indicates consistency, not identity of the two concepts."
+    },
+    {
+      "name": "vat_reconciliation",
+      "result": "SKIPPED",
+      "expected": "sum of line tax amounts (or rate × taxable base)",
+      "extracted": "VAT not extracted",
+      "explanation": "VAT amount is missing; reconciliation skipped. Tax treatment must be reviewed by a human."
+    },
+    {
+      "name": "total_reconciliation",
+      "result": "SKIPPED",
+      "expected": "gross − line discounts + VAT (VAT required)",
+      "extracted": "717.60",
+      "explanation": "Total reconciliation cannot be conclusively performed: VAT/tax is missing (extracted total 717.60 preserved). The expected total requires VAT, which is absent and is never assumed to be zero. Tax treatment requires human review."
+    },
+    {
+      "name": "amount_due_consistency",
+      "result": "PASS",
+      "expected": "717.60 (total (no payment recorded))",
+      "extracted": "717.60",
+      "explanation": "Outstanding balance equals total (no payment recorded)."
+    }
+  ],
+  "warnings": [
+    "VAT amount is missing; tax treatment requires human review.",
+    "Total reconciliation skipped: VAT is missing; tax treatment requires human review.",
+    "Important field 'paid_amount' is MISSING; requires human review."
+  ]
+}

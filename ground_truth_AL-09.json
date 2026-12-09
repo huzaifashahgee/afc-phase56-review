@@ -1,0 +1,87 @@
+{
+  "id": "AL-09",
+  "category": "alternative_layout",
+  "out_of_scope": false,
+  "file": "pilot_AL-09.pdf",
+  "layout": "summary_block",
+  "supplier_name": "Wren Components Co",
+  "supplier_address": "13 Trade Lane, Ajman, UAE",
+  "supplier_trn": "100334455667009",
+  "invoice_number": "INV-2026-0209",
+  "invoice_date": "18.05.2026",
+  "expected_invoice_date_iso": "2026-05-18",
+  "due_date": "2026-06-17",
+  "currency": "AED",
+  "po_number": "PO-AL09",
+  "subtotal": "640.00",
+  "discount": "16.00",
+  "vat_amount": "93.60",
+  "vat_label": "VAT (15%)",
+  "total": "717.60",
+  "true_total": null,
+  "true_vat": null,
+  "paid_amount": null,
+  "amount_due": "717.60",
+  "balance_due": "717.60",
+  "line_items": [
+    {
+      "description": "Item 1",
+      "quantity": "2",
+      "unit_price": "80.00",
+      "discount": "0.00",
+      "tax_rate": "15",
+      "tax_amount": "24.00",
+      "line_total": "184.00",
+      "serial_number": "1"
+    },
+    {
+      "description": "Item 2",
+      "quantity": "2",
+      "unit_price": "80.00",
+      "discount": "8.00",
+      "tax_rate": "15",
+      "tax_amount": "22.80",
+      "line_total": "174.80",
+      "serial_number": "2"
+    },
+    {
+      "description": "Item 3",
+      "quantity": "2",
+      "unit_price": "80.00",
+      "discount": "0.00",
+      "tax_rate": "15",
+      "tax_amount": "24.00",
+      "line_total": "184.00",
+      "serial_number": "3"
+    },
+    {
+      "description": "Item 4",
+      "quantity": "2",
+      "unit_price": "80.00",
+      "discount": "8.00",
+      "tax_rate": "15",
+      "tax_amount": "22.80",
+      "line_total": "174.80",
+      "serial_number": "4"
+    }
+  ],
+  "expected_missing_fields": [
+    "paid_amount"
+  ],
+  "expected_ambiguous_fields": [],
+  "expected_not_applicable_fields": [],
+  "expected_checks": {
+    "line_1_arithmetic": "PASS",
+    "line_2_arithmetic": "PASS",
+    "line_3_arithmetic": "PASS",
+    "line_4_arithmetic": "PASS",
+    "subtotal_reconciliation": "PASS",
+    "discount_reconciliation": "PASS",
+    "vat_reconciliation": "PASS",
+    "total_reconciliation": "PASS",
+    "amount_due_consistency": "PASS"
+  },
+  "intentionally_wrong": [],
+  "expected_review_required": true,
+  "notes": "Summary block + 15% VAT."
+}

@@ -1,0 +1,98 @@
+{
+  "id": "AL-04",
+  "category": "alternative_layout",
+  "out_of_scope": false,
+  "file": "pilot_AL-04.pdf",
+  "layout": "summary_block",
+  "supplier_name": "Heron Distributors LLC",
+  "supplier_address": "16 Supply Zone, Ras Al Khaimah, UAE",
+  "supplier_trn": "100334455667004",
+  "invoice_number": "INV-2026-0204",
+  "invoice_date": "March 14, 2026",
+  "expected_invoice_date_iso": null,
+  "due_date": "2026-04-13",
+  "currency": "AED",
+  "po_number": "PO-AL04",
+  "subtotal": "400.00",
+  "discount": "8.00",
+  "vat_amount": "19.60",
+  "vat_label": "VAT (5%)",
+  "total": "411.60",
+  "true_total": null,
+  "true_vat": null,
+  "paid_amount": null,
+  "amount_due": "411.60",
+  "balance_due": "411.60",
+  "line_items": [
+    {
+      "description": "Item 1",
+      "quantity": "2",
+      "unit_price": "40.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "4.00",
+      "line_total": "84.00",
+      "serial_number": "1"
+    },
+    {
+      "description": "Item 2",
+      "quantity": "2",
+      "unit_price": "40.00",
+      "discount": "4.00",
+      "tax_rate": "5",
+      "tax_amount": "3.80",
+      "line_total": "79.80",
+      "serial_number": "2"
+    },
+    {
+      "description": "Item 3",
+      "quantity": "2",
+      "unit_price": "40.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "4.00",
+      "line_total": "84.00",
+      "serial_number": "3"
+    },
+    {
+      "description": "Item 4",
+      "quantity": "2",
+      "unit_price": "40.00",
+      "discount": "4.00",
+      "tax_rate": "5",
+      "tax_amount": "3.80",
+      "line_total": "79.80",
+      "serial_number": "4"
+    },
+    {
+      "description": "Item 5",
+      "quantity": "2",
+      "unit_price": "40.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "4.00",
+      "line_total": "84.00",
+      "serial_number": "5"
+    }
+  ],
+  "expected_missing_fields": [
+    "paid_amount"
+  ],
+  "expected_ambiguous_fields": [],
+  "expected_not_applicable_fields": [],
+  "expected_checks": {
+    "line_1_arithmetic": "PASS",
+    "line_2_arithmetic": "PASS",
+    "line_3_arithmetic": "PASS",
+    "line_4_arithmetic": "PASS",
+    "line_5_arithmetic": "PASS",
+    "subtotal_reconciliation": "PASS",
+    "discount_reconciliation": "PASS",
+    "vat_reconciliation": "PASS",
+    "total_reconciliation": "PASS",
+    "amount_due_consistency": "PASS"
+  },
+  "intentionally_wrong": [],
+  "expected_review_required": true,
+  "notes": "Summary table separate from line table."
+}

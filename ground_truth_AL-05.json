@@ -1,0 +1,87 @@
+{
+  "id": "AL-05",
+  "category": "alternative_layout",
+  "out_of_scope": false,
+  "file": "pilot_AL-05.pdf",
+  "layout": "compact_table",
+  "supplier_name": "Falcon Goods FZ-LLC",
+  "supplier_address": "17 Logistics Way, Jebel Ali FZ, UAE",
+  "supplier_trn": "100556677889005",
+  "invoice_number": "INV-2026-0205",
+  "invoice_date": "2026-10-25",
+  "expected_invoice_date_iso": "2026-10-25",
+  "due_date": "2026-11-24",
+  "currency": "AED",
+  "po_number": "PO-AL05",
+  "subtotal": "480.00",
+  "discount": "12.00",
+  "vat_amount": "23.40",
+  "vat_label": "VAT (5%)",
+  "total": "491.40",
+  "true_total": null,
+  "true_vat": null,
+  "paid_amount": null,
+  "amount_due": "491.40",
+  "balance_due": "491.40",
+  "line_items": [
+    {
+      "description": "Item 1",
+      "quantity": "2",
+      "unit_price": "60.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "6.00",
+      "line_total": "126.00",
+      "serial_number": "1"
+    },
+    {
+      "description": "Item 2",
+      "quantity": "2",
+      "unit_price": "60.00",
+      "discount": "6.00",
+      "tax_rate": "5",
+      "tax_amount": "5.70",
+      "line_total": "119.70",
+      "serial_number": "2"
+    },
+    {
+      "description": "Item 3",
+      "quantity": "2",
+      "unit_price": "60.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "6.00",
+      "line_total": "126.00",
+      "serial_number": "3"
+    },
+    {
+      "description": "Item 4",
+      "quantity": "2",
+      "unit_price": "60.00",
+      "discount": "6.00",
+      "tax_rate": "5",
+      "tax_amount": "5.70",
+      "line_total": "119.70",
+      "serial_number": "4"
+    }
+  ],
+  "expected_missing_fields": [
+    "paid_amount"
+  ],
+  "expected_ambiguous_fields": [],
+  "expected_not_applicable_fields": [],
+  "expected_checks": {
+    "line_1_arithmetic": "PASS",
+    "line_2_arithmetic": "PASS",
+    "line_3_arithmetic": "PASS",
+    "line_4_arithmetic": "PASS",
+    "subtotal_reconciliation": "PASS",
+    "discount_reconciliation": "PASS",
+    "vat_reconciliation": "PASS",
+    "total_reconciliation": "PASS",
+    "amount_due_consistency": "PASS"
+  },
+  "intentionally_wrong": [],
+  "expected_review_required": true,
+  "notes": "Compact single table, small font."
+}

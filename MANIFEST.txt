@@ -1,0 +1,92 @@
+AFC Stage 1.2 Phase 4 — DISPUTED INVOICE EVIDENCE MANIFEST
+Generated (UTC): 2026-12-09T09:26:34Z
+Collection mode: READ-ONLY. No pilot rerun, no code/GT/PDF/results modified.
+Originals were COPIED (cp -p) or faithfully extracted (JSON subsets); never moved, deleted, or overwritten.
+
+=========================================================================
+EVIDENCE SCOPE
+=========================================================================
+Five disputed invoices: AL-04, AL-05, AL-09, AL-10, VT-04.
+
+For each invoice, four evidence items were collected:
+  (1) original source PDF
+  (2) individual processor output JSON
+  (3) corresponding ground-truth record (extracted as standalone JSON)
+  (4) detailed validation results + mismatch information (extracted as standalone JSON)
+
+Plus scoring implementation and methodology documents (M4 line-item scoring,
+serial_number exclusion), and full original source files for traceability.
+
+=========================================================================
+SOURCE-PATH NOTE (IMPORTANT)
+=========================================================================
+The task requested the source PDF "from the Stage 1.1 source root"
+/home/user/afc-development/invoice-v1-work/. That root contains only the
+10 generic Stage 1.1 baseline fixture PDFs (invoice_standard.pdf,
+invoice_garage.pdf, etc.) — NONE matching the disputed invoice IDs.
+The Phase 4 pilot source PDFs live in the PILOT WORKSPACE:
+  /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_<ID>.pdf
+These pilot_<ID>.pdf files are the actual source PDFs used in the pilot run
+and are the correct originals for these invoices. They are recorded below
+under "ORIGINAL LOCATION".
+
+=========================================================================
+COLLECTED FILES  (Format: SHA-256 | Size (bytes) | Original location | Bundle path)
+=========================================================================
+
+--- AL-04 ---
+93ec55c27f557b0fc087eacd86e8393978ae4e04926a59d05ed8ead472dc1e6b | 2763 | /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_AL-04.pdf | AL-04/pilot_AL-04.pdf
+4a37d175670643d018478642d8df42ef2a16d7835d6e848d08ddd1049b4001d2 | 12934 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_output_20261209T071425Z/pilot_AL-04.json | AL-04/pilot_AL-04.json
+e304415ac61af77f84b572cdc737815ceaab897ab9fc6dde8dc2153d4635a2a4 | 2497 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json (record id=AL-04) | AL-04/ground_truth_AL-04.json
+3d2a67337b1ad49d2977062ba2eb7809d36cef6102b3106b544a6778ca7dbe0f | 8005 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json (per_invoice id=AL-04) | AL-04/validation_AL-04.json
+
+--- AL-05 ---
+c9f1c85f382bb8f7dd81f3c3b23638a5a32a163bdc54846033c4f44e2687d310 | 2520 | /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_AL-05.pdf | AL-05/pilot_AL-05.pdf
+bade9bcfc0a31608118429d424e5577ed42528a69d63bc5164a90b93c570f0d3 | 11235 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_output_20261209T071425Z/pilot_AL-05.json | AL-05/pilot_AL-05.json
+d40c001511d413784f7f224ebffde769bb0260f35bb36742cef70c6857295d0e | 2235 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json (record id=AL-05) | AL-05/ground_truth_AL-05.json
+c8d199ca0fa9bfc5608660fda8b9f9ed66ded3de8f1670bff2d6a72c14b9d695 | 10421 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json (per_invoice id=AL-05) | AL-05/validation_AL-05.json
+
+--- AL-09 ---
+1045a12f8e6b00d0fc1cc43751664bf9e3851c78a91503731a68e816203e50d2 | 2713 | /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_AL-09.pdf | AL-09/pilot_AL-09.pdf
+d246a702f7b66223c20e22e98477035a7080df172642c18d81f83651f95895fa | 11292 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_output_20261209T071425Z/pilot_AL-09.json | AL-09/pilot_AL-09.json
+9e3a50636f168e1081302276ef3059cb3a95e57912ef846768ea4025994ceea0 | 2224 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json (record id=AL-09) | AL-09/ground_truth_AL-09.json
+4ee3f2cad9256deeef6830ee857076e658693a37a97c3c225d68ef8fef00fc58 | 7686 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json (per_invoice id=AL-09) | AL-09/validation_AL-09.json
+
+--- AL-10 ---
+0d77618d21643a76612f7c53fa8e9fcccef5e1faac11cdbebd21fffd8c78c729 | 2492 | /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_AL-10.pdf | AL-10/pilot_AL-10.pdf
+7bcd4a64c562155c9c6c8c97ee3382ce3a9eac3956b2156a5d7acf1f39505ad1 | 9730 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_output_20261209T071425Z/pilot_AL-10.json | AL-10/pilot_AL-10.json
+c0e12321f1ae7cc12465153f3728b95490a1fb0a3678647e1337cd94f70335d0 | 1996 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json (record id=AL-10) | AL-10/ground_truth_AL-10.json
+0d4b71fdac0ef37be8c196cad4db20075f60616d0d6f2e8595f68cc4f5db83d0 | 10275 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json (per_invoice id=AL-10) | AL-10/validation_AL-10.json
+
+--- VT-04 ---
+ec8dad2f75609e4d1d923b65a72cc2746bac0d559f295ba2a558a530f6910b76 | 2677 | /home/user/afc-development/stage12-pilot-finalreview3/pdfs/pilot_VT-04.pdf | VT-04/pilot_VT-04.pdf
+d90c3084ba2e68a5232639133e74b3ce01a2b80ac3b19dbd4cad9c7adc6bb87c | 12941 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_output_20261209T071425Z/pilot_VT-04.json | VT-04/pilot_VT-04.json
+e70d76b77ce2279c9de901f9afc5f86fb0c25a696427da7846213178687e55a7 | 2525 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json (record id=VT-04) | VT-04/ground_truth_VT-04.json
+d830ccf9d6ce073e16ef169e30743d45153a97a2c7270ff09c8afd70d34fac3b | 7685 | extracted from /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json (per_invoice id=VT-04) | VT-04/validation_VT-04.json
+
+--- scoring_methodology ---
+4f05d21c4a051129a49b3510d3b9f8fed036b35fb994ce384c843c290d543b9f | 38157 | /home/user/afc-development/stage12-pilot-finalreview3/harness/scoring.py | scoring_methodology/scoring.py
+33258413038e8ebe1c16106c26f9617c87f0be13babad7a49767c609268cf449 | 16077 | /home/user/afc-development/stage12-pilot-prep/SCORING-METHODOLOGY.md | scoring_methodology/SCORING-METHODOLOGY.md
+a3ad5192d2700ffb6bda1d76892fa08c487ec0b20e22c89e886957da34138f25 | 20319 | /home/user/afc-development/stage12-pilot-prep/DATASET-DESIGN.md | scoring_methodology/DATASET-DESIGN.md
+
+--- reference_sources (full originals, byte-identical copies) ---
+5951c328936d35603b0d6d0e0178c76c69834dbee6ab21abfc50a7036b134832 | 120472 | /home/user/afc-development/stage12-pilot-finalreview3/fixtures/ground_truth_pilot.json | reference_sources/ground_truth_pilot.json
+e0923efb047cf56b24c43b899fbb4ee79b8accfe2c1de011fb74f27d4fa3a569 | 399191 | /home/user/afc-development/stage12-pilot-finalreview3/results/pilot_results.json | reference_sources/pilot_results.json
+
+=========================================================================
+VERIFICATION SUMMARY
+=========================================================================
+- Byte-identical copies (PDFs, processor JSONs, docs, full sources): 15 / 15 (0 mismatches)
+- Extracted GT records faithful to full GT original: 5 / 5 (0 mismatches)
+- Extracted validation details faithful to full pilot_results.json: 5 / 5 (0 mismatches)
+- Originals unchanged after collection: confirmed (read-only collection)
+
+=========================================================================
+NOT FOUND
+=========================================================================
+No requested evidence item was NOT FOUND. All five invoices had all four
+items available (PDF, processor JSON, GT record, validation detail).
+
+Note: The source PDFs were NOT in the Stage 1.1 source root (invoice-v1-work);
+they were in the pilot workspace pdfs/ directory. This is documented above,
+not counted as a missing file.

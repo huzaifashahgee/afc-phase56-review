@@ -1,0 +1,98 @@
+{
+  "id": "VT-04",
+  "category": "vat_discount_variation",
+  "out_of_scope": false,
+  "file": "pilot_VT-04.pdf",
+  "layout": "standard_table",
+  "supplier_name": "Cobalt Trading LLC",
+  "supplier_address": "13 Trade Lane, Jebel Ali FZ, UAE",
+  "supplier_trn": "100334455667304",
+  "invoice_number": "INV-2026-0304",
+  "invoice_date": "2026-12-03",
+  "expected_invoice_date_iso": "2026-12-03",
+  "due_date": "2027-01-15",
+  "currency": "AED",
+  "po_number": "PO-VT04",
+  "subtotal": "475.00",
+  "discount": "0.00",
+  "vat_amount": "16.25",
+  "vat_label": "VAT (mixed)",
+  "total": "491.25",
+  "true_total": null,
+  "true_vat": null,
+  "paid_amount": null,
+  "amount_due": "491.25",
+  "balance_due": "491.25",
+  "line_items": [
+    {
+      "description": "Item 1",
+      "quantity": "2",
+      "unit_price": "100.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "10.00",
+      "line_total": "210.00",
+      "serial_number": "1"
+    },
+    {
+      "description": "Item 2",
+      "quantity": "1",
+      "unit_price": "100.00",
+      "discount": "0.00",
+      "tax_rate": "10",
+      "tax_amount": null,
+      "line_total": "100.00",
+      "serial_number": "2"
+    },
+    {
+      "description": "Item 3",
+      "quantity": "1",
+      "unit_price": "50.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "2.50",
+      "line_total": "52.50",
+      "serial_number": "3"
+    },
+    {
+      "description": "Item 4",
+      "quantity": "2",
+      "unit_price": "25.00",
+      "discount": "0.00",
+      "tax_rate": "10",
+      "tax_amount": null,
+      "line_total": "50.00",
+      "serial_number": "4"
+    },
+    {
+      "description": "Item 5",
+      "quantity": "1",
+      "unit_price": "75.00",
+      "discount": "0.00",
+      "tax_rate": "5",
+      "tax_amount": "3.75",
+      "line_total": "78.75",
+      "serial_number": "5"
+    }
+  ],
+  "expected_missing_fields": [
+    "paid_amount"
+  ],
+  "expected_ambiguous_fields": [],
+  "expected_not_applicable_fields": [],
+  "expected_checks": {
+    "line_1_arithmetic": "PASS",
+    "line_2_arithmetic": "PASS",
+    "line_3_arithmetic": "PASS",
+    "line_4_arithmetic": "PASS",
+    "line_5_arithmetic": "PASS",
+    "subtotal_reconciliation": "PASS",
+    "discount_reconciliation": "PASS",
+    "vat_reconciliation": "AMBIGUOUS",
+    "total_reconciliation": "PASS",
+    "amount_due_consistency": "PASS"
+  },
+  "intentionally_wrong": [],
+  "expected_review_required": true,
+  "notes": "Mixed 5%/10% line rates; VAT reconciliation AMBIGUOUS."
+}

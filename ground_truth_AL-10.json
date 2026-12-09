@@ -1,0 +1,77 @@
+{
+  "id": "AL-10",
+  "category": "alternative_layout",
+  "out_of_scope": false,
+  "file": "pilot_AL-10.pdf",
+  "layout": "compact_table",
+  "supplier_name": "Jay Distributors LLC",
+  "supplier_address": "15 Commercial Boulevard, Jebel Ali FZ, UAE",
+  "supplier_trn": "100556677889010",
+  "invoice_number": "INV-2026-0210",
+  "invoice_date": "2026-12-01",
+  "expected_invoice_date_iso": "2026-12-01",
+  "due_date": "2027-01-15",
+  "currency": "AED",
+  "po_number": "PO-AL10",
+  "subtotal": "310.00",
+  "discount": null,
+  "vat_amount": "15.50",
+  "vat_label": "VAT (5%)",
+  "total": "325.50",
+  "true_total": null,
+  "true_vat": null,
+  "paid_amount": null,
+  "amount_due": "325.50",
+  "balance_due": "325.50",
+  "line_items": [
+    {
+      "description": "Item 1",
+      "quantity": "2",
+      "unit_price": "100.00",
+      "discount": null,
+      "tax_rate": "5",
+      "tax_amount": "10.00",
+      "line_total": "210.00",
+      "serial_number": "1"
+    },
+    {
+      "description": "Item 2",
+      "quantity": "1",
+      "unit_price": "50.00",
+      "discount": null,
+      "tax_rate": "5",
+      "tax_amount": "2.50",
+      "line_total": "52.50",
+      "serial_number": "2"
+    },
+    {
+      "description": "Item 3",
+      "quantity": "3",
+      "unit_price": "20.00",
+      "discount": null,
+      "tax_rate": "5",
+      "tax_amount": "3.00",
+      "line_total": "63.00",
+      "serial_number": "3"
+    }
+  ],
+  "expected_missing_fields": [
+    "discount",
+    "paid_amount"
+  ],
+  "expected_ambiguous_fields": [],
+  "expected_not_applicable_fields": [],
+  "expected_checks": {
+    "line_1_arithmetic": "PASS",
+    "line_2_arithmetic": "PASS",
+    "line_3_arithmetic": "PASS",
+    "subtotal_reconciliation": "PASS",
+    "discount_reconciliation": "SKIPPED",
+    "vat_reconciliation": "PASS",
+    "total_reconciliation": "AMBIGUOUS",
+    "amount_due_consistency": "PASS"
+  },
+  "intentionally_wrong": [],
+  "expected_review_required": true,
+  "notes": "Compact table; no discount column."
+}
