@@ -80,4 +80,9 @@ The scoring layer is available and its ground-truth dependence is now verified. 
 
 ### Evidence availability limitation
 
-The repository tree currently contains only five source PDFs (AL-04, AL-05, AL-09, AL-10, VT-04), not the remaining 45 source PDFs. Consequently, the requested remaining-PDF audit cannot be completed from the current repository evidence. Do not claim all 50 source documents have been inspected. The remaining PDFs or a complete evidence archive must be made available before that exit criterion can pass.
+The repository evidence bundle intentionally contains only the five disputed source PDFs (AL-04, AL-05, AL-09, AL-10, VT-04). The MANIFEST and PILOT-EXECUTION-REPORT identify the original pilot workspace at `/home/user/afc-development/stage12-pilot-finalreview3/pdfs/` as containing the full 50-PDF set. Those remaining 45 PDFs are not present as individual files in the connected GitHub repository, and this chat's GitHub connector cannot read that local Arena workspace path. Consequently, the remaining-PDF audit cannot be completed from the current connected evidence. Do not claim all 50 source documents have been inspected. A read-only evidence export of the remaining 45 PDFs (or an accessible archive) is required before that exit criterion can pass.
+
+
+### Evidence-source clarification
+
+The five-PDF scope is a deliberate disputed-invoice evidence collection, not proof that the other 45 pilot PDFs were deleted or never existed. The execution report and manifest record the original 50-PDF pilot workspace. The current blocker is access: that local workspace is not exposed through the connected GitHub repository. The original 50-PDF source set must be exported read-only from the recorded pilot workspace to complete the full-document audit.
