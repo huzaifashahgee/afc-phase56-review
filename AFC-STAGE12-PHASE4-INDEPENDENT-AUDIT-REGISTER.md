@@ -2,6 +2,7 @@
 
 **Status:** READ-ONLY AUDIT / ACCEPTANCE HOLD  
 **Prepared:** 2026-12-09  
+**Audit addendum:** 2026-12-09 — scorer source review  
 **Scope:** Completed 50-invoice pilot; detailed evidence currently available for five disputed invoices.  
 **Rule:** This register is additive. It does not amend source PDFs, ground truth, processor outputs, pilot results, or scoring code.
 
@@ -15,7 +16,7 @@ The pilot execution completed (49 in-scope invoices, one out-of-scope invoice, z
 |---|---|---|---|---|---|---|
 | AFC-P4-AUD-001 | High | Ground truth / layout | AL-04, AL-05, AL-09, AL-10, VT-04 PDFs and GT | All five reviewed PDFs lack a serial-number column, while GT expects serial values 1..n. | Correct expectations in a separately versioned adjudicated GT; retain original GT unchanged. | Confirmed |
 | AFC-P4-AUD-002 | High | Scoring logic | scoring.py derive_line_cell_expectation(); DATASET-DESIGN.md | Serial-number NOT_APPLICABLE is keyed only to layout == alt_no_serial, not actual column presence. | Make layout/column applicability explicit and consistent in dataset specification and scorer; add tests for each layout. | Confirmed |
-| AFC-P4-AUD-003 | Medium | Score recalculation | Original M4 1,403/1,568; 21 serial cells in five reviewed PDFs | Excluding only these 21 proven inapplicable cells gives 1,403/1,547 = 90.69%, not the previously stated 90.82%. This is only a partial adjustment; other invoices remain unaudited. | Recompute from all per-cell records after all PDFs/layouts are adjudicated. Preserve original score. | Partial / provisional |
+| AFC-P4-AUD-003 | High | Score recalculation / scorer semantics | scoring.py derive_line_cell_expectation(); five reviewed PDFs and GT | The earlier 1,403/1,547 = 90.69% partial adjustment is withdrawn. The five GT files store non-null serial_number values, so the scorer returns EXTRACTED before checking layout. A no-serial layout alone does not exclude these cells. | Recalculate only after creating separately versioned adjudicated GT with serial_number null/NOT_APPLICABLE where source PDFs lack the column, and/or revising scorer to model column presence explicitly. Do not publish an adjusted M4 figure yet. | Confirmed scorer behaviour; adjustment withdrawn |
 | AFC-P4-AUD-004 | High | Dataset description / GT | AL-10 PDF; ground_truth_AL-10.json; processor output | PDF has a Disc column with blank cells. GT note says no discount column and expects MISSING; processor reports NOT_APPLICABLE. A blank cell in an existing column is not equivalent to a nonexistent column. | Adjudicate blank-cell policy; correct description and GT note/status expectation separately from processor fix. | Confirmed |
 | AFC-P4-AUD-005 | High | Extraction | AL-04, AL-05, AL-09, AL-10, VT-04 | PO numbers and VAT amounts are printed but absent from processor outputs; other missed fields include due date, amount/balance due, tax rates and tax amounts. | Add extraction defect records with source coordinates and test cases; fix only after source implementation review. | Confirmed for five reviewed invoices |
 | AFC-P4-AUD-006 | High | Extraction / date mapping | AL-09 | Processor invoice_date resolves to 2026-06-17, the printed due date; GT invoice date is 18.05.2026. | Investigate field-anchor/label association and add regression test. | Confirmed |
@@ -38,7 +39,7 @@ The pilot execution completed (49 in-scope invoices, one out-of-scope invoice, z
 
 Keep these three views separate:
 1. **Original measured scorecard:** M1 87.20%; M2 100%; M3 100% (n=1); M4 89.48%; M5 96.15%; original M6/M7 values unchanged.
-2. **Known partial M4 adjustment:** 1,403/1,547 = 90.69%, excluding only 21 serial cells verified in the five source PDFs. Not a final score.
+2. **M4 adjustment:** WITHDRAWN. Although 21 cells in the five reviewed PDFs are visibly inapplicable, the current scorer still treats the non-null GT serial values as EXTRACTED. No adjusted score is valid until GT/scorer expectations are corrected.
 3. **Final adjudicated scorecard:** NOT YET CALCULATED. Requires source review of all 50 PDFs, final GT adjudication, and validator/scorer review.
 
 Do not claim an adjusted M5 or false-PASS rate until every affected validation result has been checked against the validator implementation and the methodology. In particular, the VT-04 arithmetic concern is a ground-truth/methodology conflict requiring source-level confirmation, not yet a proven count of two false PASS results.
@@ -48,7 +49,7 @@ Do not claim an adjusted M5 or false-PASS rate until every affected validation r
 - [ ] Inventory all 50 source PDFs and verify their hashes against the pilot manifest.
 - [ ] Inspect all PDFs for actual table columns, including serial-number and discount/tax columns.
 - [ ] Reconcile all 50 GT records with source evidence; create a new adjudicated GT version without overwriting originals.
-- [ ] Inspect Stage 1.1 validator source for line arithmetic, missing inputs, VAT and total reconciliation.
+- [ ] Inspect Stage 1.1 validator source for line arithmetic, missing inputs, VAT and total reconciliation. The preparation ZIP is present in the repo but has not yet been successfully unpacked through the available connector interface.
 - [ ] Inspect scorer source and add tests for every layout/column applicability rule.
 - [ ] Recompute metrics from adjudicated GT and original processor outputs; independently verify denominators.
 - [ ] Establish and approve formal acceptance criteria.
@@ -57,3 +58,26 @@ Do not claim an adjusted M5 or false-PASS rate until every affected validation r
 ## Preservation / change log
 
 At the time this register was prepared, no source code, original ground truth, PDFs, pilot outputs, or scoring results were modified. This document is a new audit artifact only.
+
+
+## Audit addendum — scorer implementation review (2026-12-09)
+
+The complete committed `scoring.py` was retrieved and inspected. This adds three important findings:
+
+| ID | Severity | Area | Finding | Required action |
+|---|---|---|---|---|
+| AFC-P4-AUD-011 | High | M4 scorer | `derive_line_cell_expectation()` returns EXTRACTED immediately whenever GT `serial_number` is non-null. It consults `layout == "alt_no_serial"` only when the GT serial value is null. Therefore the five reviewed GT files (which contain serial values) are scored as expected-extracted even though their PDFs have no serial column. Merely changing the layout label will not fix the denominator. | Adjudicate serial values to null/NOT_APPLICABLE for no-column documents, or implement explicit per-column applicability. Add unit tests covering both null and populated GT serial values across layouts. |
+| AFC-P4-AUD-012 | High | M6 false-PASS metric | `score_checks()` counts a false PASS only when processor actual result is PASS and GT expected result is non-PASS. If GT incorrectly expects PASS, an unsafe processor PASS is counted as a correct match. Thus M6's reported zero is conditional on GT correctness and cannot independently establish safety. | Validate all expected check outcomes against source PDFs and validator rules before interpreting M6. Add an independent safety assertion for prohibited PASS outcomes when required inputs are missing. |
+| AFC-P4-AUD-013 | High | Review-miss metric | `detect_review_miss()` also uses GT expected checks and expected missing/ambiguous fields to decide whether a review trigger should exist. Incorrect GT can suppress detection of a genuine review miss. | Recompute review-miss only after GT adjudication; independently test review-trigger logic with deliberately corrupted GT cases. |
+
+### Correction to the prior partial M4 statement
+
+The 90.69% figure is withdrawn. It was arithmetic over a proposed reduced denominator, but the current scorer's actual expectation derivation shows that non-null serial values remain scored as EXTRACTED regardless of layout. The correct action is to correct the GT/scorer applicability model first, then rerun scoring offline against the preserved processor outputs. No adjusted M4 percentage is currently approved.
+
+### Validation source audit status
+
+The scoring layer is available and its ground-truth dependence is now verified. The Stage 1.1 processor/validator source is not included as a directly browsable source file in the repository tree; it is contained in the committed preparation ZIP. The connector can retrieve the ZIP as base64 text, but this runtime did not successfully unpack it. Therefore the implementation-level handling of missing tax amounts, VAT coverage and total reconciliation remains unverified. The five per-invoice validation JSONs prove observed outputs, not the internal source-code cause.
+
+### Evidence availability limitation
+
+The repository tree currently contains only five source PDFs (AL-04, AL-05, AL-09, AL-10, VT-04), not the remaining 45 source PDFs. Consequently, the requested remaining-PDF audit cannot be completed from the current repository evidence. Do not claim all 50 source documents have been inspected. The remaining PDFs or a complete evidence archive must be made available before that exit criterion can pass.
